@@ -86,21 +86,23 @@ export function Navbar() {
           </button>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden md:flex items-center gap-1 bg-[#4D694E]/10 border border-[#4D694E]/20 rounded-full p-1">
+          <div className="hidden md:flex items-center gap-1 sm:gap-1.5">
             {NAV_ITEMS.map((item) => {
               const isActive = activeTab === item.label && pathname === '/';
               return (
                 <button
                   key={item.label}
                   onClick={() => handleNavClick(item.href, item.label)}
-                  className={`relative px-4 py-1.5 text-xs font-medium rounded-full transition-colors duration-200 ${
-                    isActive ? 'text-[#2B3E2C] font-bold' : 'text-[#2B3E2C]/80 hover:text-[#4D694E]'
+                  className={`relative px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4D694E] ${
+                    isActive
+                      ? 'text-[#2B3E2C] font-semibold dark:text-[#F4FAF3]'
+                      : 'text-[#2B3E2C]/80 hover:text-[#4D694E] hover:bg-[#4D694E]/8 dark:text-[#A9BBA6] dark:hover:text-[#82D173] dark:hover:bg-[#82D173]/10'
                   }`}
                 >
                   {isActive && (
                     <motion.div
                       layoutId="activeNavTab"
-                      className="absolute inset-0 bg-[#FFF3D5] rounded-full border border-[#4D694E]/30 shadow-sm"
+                      className="absolute inset-0 bg-[#4D694E]/12 dark:bg-[#82D173]/15 rounded-full border border-[#4D694E]/25 dark:border-[#82D173]/30 shadow-xs"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}

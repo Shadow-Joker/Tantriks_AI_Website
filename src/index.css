@@ -266,9 +266,10 @@ html.dark [class*="from-[#F4E7C5]"]:not(a):not(button):not(span) {
 }
 
 /* Active Nav Tab in Dark Mode */
-html.dark .absolute.inset-0[class*="bg-[#FFF3D5]"] {
-  background-color: #1F1919 !important;
-  border-color: rgba(130, 209, 115, 0.4) !important;
+html.dark .absolute.inset-0[class*="bg-[#FFF3D5]"],
+html.dark .absolute.inset-0[class*="bg-[#4D694E]"] {
+  background-color: rgba(130, 209, 115, 0.16) !important;
+  border-color: rgba(130, 209, 115, 0.35) !important;
 }
 
 /* Category & Badge Tags in Dark Mode */
