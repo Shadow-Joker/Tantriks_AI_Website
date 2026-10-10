@@ -13,23 +13,17 @@ export function Hero() {
 
   return (
     <section className="relative overflow-hidden">
-      {/* Soft atmospheric mesh gradient background */}
-      <div className="absolute inset-0 mesh-gradient-hero pointer-events-none -z-10" />
-
-      {/* Background ambient lighting */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[550px] bg-gradient-to-b from-[#4D694E]/15 via-[#4D694E]/5 to-transparent dark:from-[#82D173]/12 dark:via-[#82D173]/5 dark:to-transparent blur-3xl pointer-events-none -z-10" />
-
       {/* Starting Screen: Pure Hero Typography & CTA Content Stack (Full First Viewport) */}
       <div className="min-h-[calc(100dvh-5rem)] flex flex-col justify-center items-center max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-24 md:pt-28 pb-10 z-20">
-        {/* 2. Headline with Static 3D Glow Typography */}
+        {/* 2. Headline */}
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-display tracking-tight text-[#2B3E2C] dark:text-[#F4FAF3] leading-[1.08] mb-6 text-glow-hero"
+          className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-display tracking-tight text-[#2B3E2C] dark:text-[#F4FAF3] leading-[1.08] mb-6"
         >
           We don&apos;t just build AI —{' '}
-          <span className="bg-gradient-to-r from-[#4D694E] via-[#364C37] to-[#2B3E2C] dark:from-[#82D173] dark:via-[#A9ECA0] dark:to-[#F4FAF3] bg-clip-text text-transparent text-glow-gradient-clip">
+          <span className="bg-gradient-to-r from-[#4D694E] via-[#364C37] to-[#2B3E2C] dark:from-[#82D173] dark:via-[#A9ECA0] dark:to-[#F4FAF3] bg-clip-text text-transparent">
             we craft magic.
           </span>
         </motion.h1>

@@ -445,22 +445,6 @@ html.dark span[class*="bg-[#4D694E]"][class*="rounded-full"] {
    Multi-layered CSS text-shadow for tactile elevation & luminous depth
    ========================================================================== */
 
-/* Hero Headline - Layered elevation with soft ambient aura */
-.text-glow-hero {
-  text-shadow:
-    0 1px 1px rgba(255, 255, 255, 0.7),
-    0 2px 4px rgba(43, 62, 44, 0.16),
-    0 0 16px rgba(77, 105, 78, 0.14),
-    0 0 32px rgba(27, 94, 95, 0.08);
-}
-
-html.dark .text-glow-hero {
-  text-shadow:
-    0 1px 2px rgba(255, 255, 255, 0.22),
-    0 2px 8px rgba(0, 0, 0, 0.8),
-    0 0 18px rgba(130, 209, 115, 0.32),
-    0 0 42px rgba(130, 209, 115, 0.14);
-}
 
 /* Gradient-Clipped Accent Text (Drop-shadow for bg-clip-text) */
 .text-glow-gradient-clip {
@@ -528,49 +512,6 @@ html.dark .text-glow-accent {
    Layered radial gradients blending naturally into existing surfaces
    ========================================================================== */
 
-/* Hero Atmospheric Mesh */
-.mesh-gradient-hero {
-  background-image:
-    radial-gradient(
-      ellipse at 15% 20%,
-      rgba(77, 105, 78, 0.10) 0%,
-      transparent 52%
-    ),
-    radial-gradient(
-      ellipse at 85% 25%,
-      rgba(201, 179, 126, 0.12) 0%,
-      transparent 48%
-    ),
-    radial-gradient(
-      ellipse at 50% 85%,
-      rgba(27, 94, 95, 0.08) 0%,
-      transparent 46%
-    );
-}
-
-html.dark .mesh-gradient-hero {
-  background-image:
-    radial-gradient(
-      ellipse at 15% 20%,
-      rgba(27, 94, 95, 0.18) 0%,
-      transparent 52%
-    ),
-    radial-gradient(
-      ellipse at 85% 25%,
-      rgba(92, 58, 110, 0.15) 0%,
-      transparent 48%
-    ),
-    radial-gradient(
-      ellipse at 50% 50%,
-      rgba(130, 209, 115, 0.12) 0%,
-      transparent 44%
-    ),
-    radial-gradient(
-      ellipse at 50% 90%,
-      rgba(167, 139, 186, 0.09) 0%,
-      transparent 45%
-    );
-}
 
 /* Product Reveal Studio Mesh */
 .mesh-gradient-studio {
