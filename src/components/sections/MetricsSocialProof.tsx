@@ -24,7 +24,7 @@ export function MetricsSocialProof() {
               className="p-8 rounded-3xl bg-[#FFF3D5] border border-[#4D694E]/25 relative overflow-hidden group hover:border-[#4D694E]/50 transition-colors duration-300 shadow-sm flex flex-col justify-between"
             >
               <div>
-                <div className="text-4xl sm:text-5xl font-bold font-mono tracking-tight mb-4 bg-gradient-to-r from-[#4D694E] to-[#2B3E2C] bg-clip-text text-transparent text-glow-gradient-clip">
+                <div className="text-4xl sm:text-5xl font-bold font-mono tracking-tight mb-4 bg-gradient-to-r from-[#4D694E] to-[#2B3E2C] bg-clip-text text-transparent">
                   0{index + 1}
                 </div>
                 <div className="text-lg sm:text-xl font-bold font-display text-[#2B3E2C] mb-2">

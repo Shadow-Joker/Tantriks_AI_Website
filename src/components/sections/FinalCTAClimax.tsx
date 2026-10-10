@@ -12,12 +12,6 @@ export function FinalCTAClimax() {
 
   return (
     <section id="contact" className="relative py-28 md:py-40 overflow-hidden border-t border-[#4D694E]/20">
-      {/* Soft atmospheric mesh gradient background */}
-      <div className="absolute inset-0 mesh-gradient-cta pointer-events-none -z-10" />
-
-      {/* Visual Climax Ambient Luminous Core */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[450px] bg-gradient-to-r from-[#4D694E]/20 via-[#364C37]/15 to-[#4D694E]/20 blur-[140px] pointer-events-none rounded-full" />
-
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
         {/* Eyebrow tag */}
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4D694E]/10 border border-[#4D694E]/30 text-[#2B3E2C] font-semibold text-xs font-mono uppercase tracking-widest mb-6">
@@ -25,10 +19,10 @@ export function FinalCTAClimax() {
           Tantriks AI
         </div>
 
-        {/* Climax Headline with Static 3D Glow Typography */}
-        <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-display tracking-tight text-[#2B3E2C] leading-[1.1] mb-8 text-glow-cta">
+        {/* Climax Headline */}
+        <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-display tracking-tight text-[#2B3E2C] leading-[1.1] mb-8">
           Partner with Tantriks AI and{' '}
-          <span className="bg-gradient-to-r from-[#4D694E] via-[#364C37] to-[#2B3E2C] bg-clip-text text-transparent text-glow-gradient-clip">
+          <span className="bg-gradient-to-r from-[#4D694E] via-[#364C37] to-[#2B3E2C] bg-clip-text text-transparent">
             unlock the magic of intelligent automation.
           </span>
         </h2>
