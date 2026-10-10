@@ -372,7 +372,7 @@ export function HeroParallaxEngine() {
               <span className="w-1 h-1 rounded-full bg-[#4D694E] dark:bg-[#82D173]" />
               <span className="text-[9px] text-[#4D694E] dark:text-[#82D173] font-bold">99.9% Uptime</span>
             </div>
-            <div className="text-xs font-bold text-[#2B3E2C] dark:text-[#F4FAF3] font-mono">
+            <div className="text-xs font-bold text-[#2B3E2C] dark:text-[#F4FAF3] font-mono text-glow-accent">
               Built For Your Business
             </div>
           </div>
@@ -407,7 +407,7 @@ export function HeroParallaxEngine() {
                 <span className="w-0.5 bg-[#4D694E] dark:bg-[#82D173] rounded-full animate-[pulse_0.8s_ease-in-out_infinite_0.4s] h-1" />
               </div>
             </div>
-            <div className="text-xs font-bold text-[#2B3E2C] dark:text-[#F4FAF3] font-mono">
+            <div className="text-xs font-bold text-[#2B3E2C] dark:text-[#F4FAF3] font-mono text-glow-accent">
               Working Alongside Team
             </div>
           </div>

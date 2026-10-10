@@ -8,7 +8,7 @@ export function MetricsSocialProof() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
-          <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold font-display tracking-tight text-[#2B3E2C] mb-6">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold font-display tracking-tight text-[#2B3E2C] mb-6 text-glow-section">
             Why Tantriks AI?
           </h2>
           <p className="text-base sm:text-lg text-[#2B3E2C]/80 leading-relaxed max-w-[60ch] mx-auto">
@@ -24,7 +24,7 @@ export function MetricsSocialProof() {
               className="p-8 rounded-3xl bg-[#FFF3D5] border border-[#4D694E]/25 relative overflow-hidden group hover:border-[#4D694E]/50 transition-colors duration-300 shadow-sm flex flex-col justify-between"
             >
               <div>
-                <div className="text-4xl sm:text-5xl font-bold font-mono tracking-tight mb-4 bg-gradient-to-r from-[#4D694E] to-[#2B3E2C] bg-clip-text text-transparent">
+                <div className="text-4xl sm:text-5xl font-bold font-mono tracking-tight mb-4 bg-gradient-to-r from-[#4D694E] to-[#2B3E2C] bg-clip-text text-transparent text-glow-gradient-clip">
                   0{index + 1}
                 </div>
                 <div className="text-lg sm:text-xl font-bold font-display text-[#2B3E2C] mb-2">

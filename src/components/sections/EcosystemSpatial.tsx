@@ -13,6 +13,9 @@ const iconMap: Record<string, typeof Cpu> = {
 export function EcosystemSpatial() {
   return (
     <section id="industries" className="relative py-24 md:py-36 border-t border-[#4D694E]/20 overflow-hidden">
+      {/* Soft atmospheric mesh gradient background */}
+      <div className="absolute inset-0 mesh-gradient-features pointer-events-none -z-10" />
+
       {/* Background ambient radial */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-[#4D694E]/10 blur-[160px] pointer-events-none -z-10" />
 
@@ -22,7 +25,7 @@ export function EcosystemSpatial() {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4D694E]/10 border border-[#4D694E]/30 text-[#2B3E2C] font-semibold text-xs font-mono uppercase tracking-widest mb-4">
             Sector Solutions
           </div>
-          <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold font-display tracking-tight text-[#2B3E2C] mb-6">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold font-display tracking-tight text-[#2B3E2C] mb-6 text-glow-section">
             Intelligence Across Industries
           </h2>
           <p className="text-base sm:text-lg text-[#2B3E2C]/80 leading-relaxed max-w-[65ch] mx-auto">

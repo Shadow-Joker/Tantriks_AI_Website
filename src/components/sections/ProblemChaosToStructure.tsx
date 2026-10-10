@@ -10,13 +10,16 @@ export function ProblemChaosToStructure() {
 
   return (
     <section id="about" className="relative py-24 md:py-32 overflow-hidden border-t border-[#4D694E]/15">
+      {/* Soft atmospheric mesh gradient background */}
+      <div className="absolute inset-0 mesh-gradient-features pointer-events-none -z-10" />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Editorial Statement */}
         <div className="max-w-3xl mb-12 md:mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4D694E]/10 border border-[#4D694E]/30 text-[#2B3E2C] font-semibold text-xs font-mono uppercase tracking-widest mb-4">
             About Tantriks AI
           </div>
-          <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold font-display tracking-tight text-[#2B3E2C] mb-6">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold font-display tracking-tight text-[#2B3E2C] mb-6 text-glow-section">
             AI Built Around Your Business.
           </h2>
           <p className="text-base sm:text-lg text-[#2B3E2C]/85 leading-relaxed max-w-[65ch] mb-4">
