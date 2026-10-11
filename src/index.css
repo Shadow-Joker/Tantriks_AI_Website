@@ -93,12 +93,11 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 25px 50px -12px rgba(43, 62, 44, 0.15), 0 0 25px rgba(77, 105, 78, 0.1);
 }
 
-/* Ambient canvas background grid */
-.bg-grid-pattern {
-  background-size: 48px 48px;
-  background-image: 
-    linear-gradient(to right, rgba(77, 105, 78, 0.075) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(77, 105, 78, 0.075) 1px, transparent 1px);
+/* Ambient canvas background dotted mesh */
+.bg-grid-pattern,
+.bg-dot-pattern {
+  background-size: 28px 28px;
+  background-image: radial-gradient(rgba(77, 105, 78, 0.16) 1.25px, transparent 1.25px);
 }
 
 .bg-radial-gradient {
@@ -231,12 +230,11 @@ html.dark .glass-panel-elevated {
   box-shadow: inset 0 1px 0 rgba(130, 209, 115, 0.25), 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 25px rgba(130, 209, 115, 0.15);
 }
 
-/* Dark Canvas Ambient Grid & Radials */
-html.dark .bg-grid-pattern {
-  background-size: 48px 48px;
-  background-image: 
-    linear-gradient(to right, rgba(130, 209, 115, 0.085) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(130, 209, 115, 0.085) 1px, transparent 1px);
+/* Dark Canvas Ambient Dotted Mesh & Radials */
+html.dark .bg-grid-pattern,
+html.dark .bg-dot-pattern {
+  background-size: 28px 28px;
+  background-image: radial-gradient(rgba(130, 209, 115, 0.18) 1.25px, transparent 1.25px);
 }
 
 html.dark .bg-radial-gradient {
