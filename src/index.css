@@ -328,22 +328,52 @@ html.dark [class*="bg-[#4D694E]/5"] {
 }
 
 /* Text Utility Overrides in Dark Mode */
-html.dark [class*="text-[#2B3E2C]"]:not([class*="text-[#2B3E2C]/"]):not([class*="group-hover:text-[#FFF3D5]"]) {
+html.dark [class*="text-[#2B3E2C]"]:not([class*="group-hover:text-[#FFF3D5]"]) {
   color: #F4FAF3 !important;
 }
 
+/* Base override for any opacity variant of dark olive text */
+html.dark [class*="text-[#2B3E2C]/"]:not([class*="group-hover:text-[#FFF3D5]"]) {
+  color: #D2DFD0 !important;
+}
+
+/* High-emphasis body and subtitle variants (95%, 90%, 85%) - crisp, high-contrast readable soft cream/sage */
+html.dark [class*="text-[#2B3E2C]/95"],
+html.dark [class*="text-[#2B3E2C]/90"],
+html.dark [class*="text-[#2B3E2C]/85"] {
+  color: #E2ECE0 !important;
+}
+
+/* Medium-emphasis body and secondary text (80%, 75%) */
 html.dark [class*="text-[#2B3E2C]/80"],
-html.dark [class*="text-[#2B3E2C]/75"],
-html.dark [class*="text-[#2B3E2C]/70"] {
+html.dark [class*="text-[#2B3E2C]/75"] {
+  color: #C5D6C2 !important;
+}
+
+/* Muted labels and meta elements (70%, 65%) */
+html.dark [class*="text-[#2B3E2C]/70"],
+html.dark [class*="text-[#2B3E2C]/65"] {
   color: #A9BBA6 !important;
 }
 
+/* Low-emphasis / subtle text (60%, 50%) */
 html.dark [class*="text-[#2B3E2C]/60"],
 html.dark [class*="text-[#2B3E2C]/50"] {
-  color: #7E927B !important;
+  color: #8EA28A !important;
+}
+
+/* De-emphasized micro text (40%, 30%, 20%) */
+html.dark [class*="text-[#2B3E2C]/40"],
+html.dark [class*="text-[#2B3E2C]/30"],
+html.dark [class*="text-[#2B3E2C]/20"] {
+  color: #72856E !important;
 }
 
 html.dark [class*="text-[#4D694E]"] {
+  color: #82D173 !important;
+}
+
+html.dark [class*="text-[#364C37]"] {
   color: #82D173 !important;
 }
 

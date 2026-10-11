@@ -22,10 +22,10 @@ export function ProblemChaosToStructure() {
           <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold font-display tracking-tight text-[#2B3E2C] mb-6 text-glow-section">
             AI Built Around Your Business.
           </h2>
-          <p className="text-base sm:text-lg text-[#2B3E2C]/85 leading-relaxed max-w-[65ch] mb-4">
+          <p className="text-base sm:text-lg text-[#2B3E2C]/85 dark:text-[#E2ECE0] leading-relaxed max-w-[65ch] mb-4">
             Every business works differently. Instead of forcing your team into generic software, Tantriks AI creates intelligent systems around your unique workflows, challenges, and goals.
           </p>
-          <p className="text-sm sm:text-base text-[#2B3E2C]/75 leading-relaxed max-w-[65ch]">
+          <p className="text-sm sm:text-base text-[#2B3E2C]/75 dark:text-[#C5D6C2] leading-relaxed max-w-[65ch]">
             We combine artificial intelligence, automation, software engineering, and human-centered design to create technology that fits naturally into the way your organization operates.
           </p>
         </div>
