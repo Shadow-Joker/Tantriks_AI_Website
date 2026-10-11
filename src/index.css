@@ -151,14 +151,6 @@
   }
 }
 
-/* Custom cursor hide default only on desktop pointer */
-@media (pointer: fine) {
-  .custom-cursor-active,
-  .custom-cursor-active a,
-  .custom-cursor-active button {
-    cursor: none !important;
-  }
-}
 
 /* ==========================================================================
    DARK THEME PALETTE: SMOKY BLACK (#0F0A0A) & MANTIS (#82D173)

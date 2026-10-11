@@ -1,6 +1,5 @@
 import { useState, lazy, Suspense } from 'react';
 import { motion, useScroll, useSpring } from 'motion/react';
-import { CustomCursor } from './components/cursor/CustomCursor';
 import { Navbar } from './components/navigation/Navbar';
 import { Footer } from './components/footer/Footer';
 import { useRouter } from './router/Router';
@@ -134,9 +133,6 @@ export default function App() {
         style={{ scaleX }}
         className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#4D694E] via-[#2B3E2C] to-[#1F2D20] origin-left z-50 shadow-[0_0_8px_rgba(77,105,78,0.4)]"
       />
-
-      {/* Desktop Custom Cursor */}
-      <CustomCursor />
 
       {/* Primary Sticky Translucent Navigation */}
       <Navbar />
