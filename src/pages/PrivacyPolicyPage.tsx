@@ -103,7 +103,7 @@ export function PrivacyPolicyPage() {
             Depending on your jurisdiction, you may have rights regarding your personal information, including the right to request access, correction, deletion, or restriction of your data.
           </p>
           <p>
-            To exercise any applicable rights or make inquiries concerning your data, please contact our privacy representative at <a href="mailto:tantriksai2026@gmail.com" className="text-[#4D694E] underline font-semibold">tantriksai2026@gmail.com</a>.
+            To exercise any applicable rights or make inquiries concerning your data, please contact our privacy representative at <a href="mailto:info@tantriks.co.in" className="text-[#4D694E] underline font-semibold">info@tantriks.co.in</a>.
           </p>
         </>
       ),
@@ -131,7 +131,7 @@ export function PrivacyPolicyPage() {
       title: 'Contact Us',
       content: (
         <p>
-          If you have questions, feedback, or concerns regarding this Privacy Policy or our data handling practices, please write to us at <a href="mailto:tantriksai2026@gmail.com" className="text-[#4D694E] underline font-semibold">tantriksai2026@gmail.com</a>.
+          If you have questions, feedback, or concerns regarding this Privacy Policy or our data handling practices, please write to us at <a href="mailto:info@tantriks.co.in" className="text-[#4D694E] underline font-semibold">info@tantriks.co.in</a>.
         </p>
       ),
     },

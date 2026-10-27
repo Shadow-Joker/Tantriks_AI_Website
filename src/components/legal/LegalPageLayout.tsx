@@ -187,11 +187,11 @@ export function LegalPageLayout({
                 </p>
               </div>
               <a
-                href="mailto:tantriksai2026@gmail.com"
+                href="mailto:info@tantriks.co.in"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-semibold text-[#FFF3D5] bg-[#4D694E] hover:bg-[#364C37] transition-colors shadow-sm"
               >
                 <Mail className="w-4 h-4" />
-                <span>tantriksai2026@gmail.com</span>
+                <span>info@tantriks.co.in</span>
               </a>
             </div>
           </main>

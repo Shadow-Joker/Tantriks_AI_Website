@@ -12,28 +12,28 @@ export function Footer() {
             <div className="flex items-center gap-2 mb-3">
               <img
                 src={tantriksLogo}
-                alt="Tantriks AI Logo"
+                alt="Tantriks AI Solutions Logo"
                 className="w-8 h-8 sm:w-9 sm:h-9 object-contain drop-shadow-[0_0_10px_rgba(77,105,78,0.25)] dark:drop-shadow-[0_0_12px_rgba(130,209,115,0.4)]"
               />
               <span className="font-display font-bold text-[#2B3E2C] text-base tracking-tight">
-                Tantriks AI
+                Tantriks AI Solutions
               </span>
             </div>
 
             <p className="font-display italic text-[#4D694E] font-medium text-xs mb-3">
-              &ldquo;We don&apos;t just build AI &mdash; we craft magic.&rdquo;
+              &ldquo;Your business. Your workflows. Your voice AI.&rdquo;
             </p>
 
             <p className="text-[#2B3E2C]/80 leading-relaxed max-w-sm mb-6">
-              Custom AI, intelligent automation, agents, and enterprise software built around your business.
+              Intelligent voice AI systems designed around the way your business works. Tailored architecture, deep ecosystem integration, and rapid 21-day deployment.
             </p>
 
             {/* Direct Contact Links */}
             <div className="space-y-2 font-mono text-[11px] text-[#2B3E2C]/80">
               <div className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-[#4D694E]" />
-                <a href="mailto:tantriksai2026@gmail.com" className="hover:text-[#4D694E] transition-colors">
-                  tantriksai2026@gmail.com
+                <a href="mailto:info@tantriks.co.in" className="hover:text-[#4D694E] transition-colors">
+                  info@tantriks.co.in
                 </a>
               </div>
               <div className="flex items-center gap-2">
@@ -47,14 +47,14 @@ export function Footer() {
 
           {/* Solutions Column */}
           <div>
-            <div className="text-[#2B3E2C] font-bold font-display text-sm mb-4">Solutions</div>
+            <div className="text-[#2B3E2C] font-bold font-display text-sm mb-4">Voice AI Solutions</div>
             <ul className="space-y-2.5">
               {[
-                { name: 'AI Assistants', href: '/#services' },
-                { name: 'AI Agents', href: '/#services' },
-                { name: 'Automation', href: '/#services' },
-                { name: 'Enterprise Software', href: '/#services' },
-                { name: 'Document Understanding', href: '/#services' },
+                { name: 'Voice AI Product', href: '/#product' },
+                { name: 'n8n Integration', href: '/#integrations' },
+                { name: '21-Day Pathway', href: '/#pathway' },
+                { name: 'Demo Access', href: '/#demo' },
+                { name: 'Bespoke Workflows', href: '/#product' },
               ].map((item) => (
                 <li key={item.name}>
                   <Link href={item.href} className="hover:text-[#4D694E] transition-colors">
@@ -71,8 +71,8 @@ export function Footer() {
             <ul className="space-y-2.5">
               {[
                 { name: 'About', href: '/#about' },
-                { name: 'Mission', href: '/#why-us' },
-                { name: 'Vision', href: '/#why-us' },
+                { name: 'Why Tantriks', href: '/#why-tantriks' },
+                { name: '21-Day Pathway', href: '/#pathway' },
                 { name: 'Contact', href: '/#contact' },
                 { name: 'Support', href: '/support' },
               ].map((item) => (
@@ -87,12 +87,12 @@ export function Footer() {
 
           {/* Resources Column */}
           <div>
-            <div className="text-[#2B3E2C] font-bold font-display text-sm mb-4">Resources</div>
+            <div className="text-[#2B3E2C] font-bold font-display text-sm mb-4">Ecosystem</div>
             <ul className="space-y-2.5">
               {[
-                { name: 'Services', href: '/#services' },
-                { name: 'Industries', href: '/#industries' },
-                { name: 'Solutions', href: '/#services' },
+                { name: 'Voice AI Architecture', href: '/#product' },
+                { name: 'Connected Ecosystem', href: '/#integrations' },
+                { name: 'Demo Experience', href: '/#demo' },
                 { name: 'Support Center', href: '/support' },
               ].map((item) => (
                 <li key={item.name}>
@@ -127,10 +127,10 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-[#4D694E]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-[#2B3E2C]/70 font-mono text-[11px]">
           <div>
-            &copy; {new Date().getFullYear()} Tantriks AI. All rights reserved.
+            &copy; {new Date().getFullYear()} Tantriks AI Solutions. All rights reserved.
           </div>
           <div className="text-[#2B3E2C]/80">
-            Intelligent software, automation, and AI agents.
+            Voice AI, Built Around Your Business.
           </div>
         </div>
       </div>

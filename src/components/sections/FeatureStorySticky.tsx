@@ -25,19 +25,25 @@ export function FeatureStorySticky() {
   const activeChapter = FEATURE_CHAPTERS[activeChapterIndex] || FEATURE_CHAPTERS[0];
 
   return (
-    <section id="process" className="relative py-24 md:py-36 border-t border-[#4D694E]/15">
+    <section id="pathway" className="relative py-24 md:py-36 border-t border-[#4D694E]/15">
+      {/* Anchor for backward compatibility */}
+      <div id="process" className="sr-only" />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
+        {/* Section Header - Section 5 from draft */}
         <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4D694E]/10 border border-[#4D694E]/30 text-[#2B3E2C] font-semibold text-xs font-mono uppercase tracking-widest mb-4">
-            Our Process
+            Built at an Accelerated Pace
           </div>
           <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold font-display tracking-tight text-[#2B3E2C] mb-6 text-glow-section">
-            From Idea to Intelligent System.
+            We&apos;re Moving Fast. Your Business Can Catch Up.
           </h2>
           <p className="text-base sm:text-lg text-[#2B3E2C]/85 leading-relaxed max-w-[65ch] mx-auto">
-            A disciplined, human-centered engineering approach designed to deliver custom AI systems that fit naturally into your organization.
+            AI is advancing rapidly, and so are we. We aim to bring prospective clients from their initial conversation to substantive, deployment-stage discussions within <strong>21 days of first contact</strong>.
           </p>
+          <div className="mt-4 inline-block px-4 py-1.5 rounded-full bg-[#4D694E]/10 border border-[#4D694E]/25 text-xs sm:text-sm font-semibold text-[#2B3E2C]">
+            We build at speed. Let&apos;s get your business moving with us.
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
@@ -66,16 +72,16 @@ export function FeatureStorySticky() {
               <div className="relative flex-1 flex flex-col items-center justify-center my-4 z-10 text-center px-4">
                 <div className="w-full p-6 rounded-2xl bg-[#F4E7C5] border border-[#4D694E]/30 space-y-4 shadow-sm text-left">
                   <div className="text-[11px] font-mono text-[#4D694E] font-bold uppercase tracking-wider">
-                    CORE PHILOSOPHY
+                    21-DAY DEPLOYMENT PATHWAY
                   </div>
                   <div className="font-display text-lg sm:text-xl font-bold text-[#2B3E2C] leading-snug space-y-1">
-                    <p>&ldquo;Technology should adapt to people.</p>
-                    <p className="text-[#4D694E]">AI should adapt to businesses.</p>
-                    <p>And software should work the way you do.&rdquo;</p>
+                    <p>&ldquo;From First Contact</p>
+                    <p className="text-[#4D694E]">to Deployment Discussions</p>
+                    <p>in 21 Days.&rdquo;</p>
                   </div>
                   <div className="pt-3 border-t border-[#4D694E]/20 flex items-center justify-between text-xs font-mono text-[#2B3E2C]/80">
-                    <span>Tantriks Principle</span>
-                    <span className="text-[#4D694E] font-semibold">Human-Centered</span>
+                    <span>Accelerated Pathway</span>
+                    <span className="text-[#4D694E] font-semibold">Tantriks Speed</span>
                   </div>
                 </div>
               </div>

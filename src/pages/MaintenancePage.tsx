@@ -48,7 +48,7 @@ export function MaintenancePage() {
           </Link>
 
           <a
-            href="mailto:tantriksai2026@gmail.com"
+            href="mailto:info@tantriks.co.in"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full text-sm font-medium text-[#2B3E2C] bg-[#F4E7C5] hover:bg-[#EBDDB6] border border-[#4D694E]/30 transition-all"
           >
             <Sparkles className="w-4 h-4 text-[#4D694E]" />

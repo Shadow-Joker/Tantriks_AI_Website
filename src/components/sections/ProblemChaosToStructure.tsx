@@ -17,16 +17,16 @@ export function ProblemChaosToStructure() {
         {/* Editorial Statement */}
         <div className="max-w-3xl mb-12 md:mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4D694E]/10 border border-[#4D694E]/30 text-[#2B3E2C] font-semibold text-xs font-mono uppercase tracking-widest mb-4">
-            About Tantriks AI
+            About Tantriks AI Solutions
           </div>
           <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold font-display tracking-tight text-[#2B3E2C] mb-6 text-glow-section">
-            AI Built Around Your Business.
+            Voice AI, Built Around Your Business.
           </h2>
           <p className="text-base sm:text-lg text-[#2B3E2C]/85 dark:text-[#E2ECE0] leading-relaxed max-w-[65ch] mb-4">
-            Every business works differently. Instead of forcing your team into generic software, Tantriks AI creates intelligent systems around your unique workflows, challenges, and goals.
+            At Tantriks AI Solutions, we build intelligent voice AI systems designed around the way your business works. From the underlying AI models to the systems that power them, we focus on creating tailored solutions that fit your requirements rather than forcing you to adapt to a one-size-fits-all product.
           </p>
           <p className="text-sm sm:text-base text-[#2B3E2C]/75 dark:text-[#C5D6C2] leading-relaxed max-w-[65ch]">
-            We combine artificial intelligence, automation, software engineering, and human-centered design to create technology that fits naturally into the way your organization operates.
+            Our approach combines rapid development, flexible architecture and extensive integration capabilities to help businesses move beyond conventional workflows and embrace the next generation of AI-powered interactions.
           </p>
         </div>
 
@@ -36,12 +36,12 @@ export function ProblemChaosToStructure() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 mb-8 border-b border-[#4D694E]/20">
             <div>
               <div className="text-xs font-mono uppercase tracking-wider text-[#4D694E] font-bold">
-                {isStructured ? 'THE SOLUTION' : 'THE PROBLEM'}
+                {isStructured ? 'OUR VOICE AI PRODUCT' : 'THE PROBLEM'}
               </div>
               <div className="text-lg font-bold text-[#2B3E2C] font-display">
                 {isStructured
-                  ? 'Intelligence, engineered for your workflow.'
-                  : "Your business isn't generic. Your technology shouldn't be either."}
+                  ? 'More Than a Voice. An Intelligent System.'
+                  : "Your business isn't generic. Your voice AI shouldn't be either."}
               </div>
             </div>
 
@@ -116,9 +116,9 @@ export function ProblemChaosToStructure() {
                       <span className="text-[10px] font-mono text-[#4D694E] font-bold">PAIN POINT 01</span>
                       <AlertTriangle className="w-4 h-4 text-[#4D694E] animate-bounce" />
                     </div>
-                    <div className="text-sm font-bold text-[#2B3E2C]">Repetitive Work</div>
+                    <div className="text-sm font-bold text-[#2B3E2C]">Rigid Configurations</div>
                     <div className="mt-3 text-xs font-mono text-[#2B3E2C] bg-[#F4E7C5] border border-[#4D694E]/20 px-2.5 py-1.5 rounded">
-                      Teams spend valuable time on tasks that could be automated.
+                      One-size-fits-all voice software forces your business to adapt to its limitations.
                     </div>
                   </div>
 
@@ -127,9 +127,9 @@ export function ProblemChaosToStructure() {
                       <span className="text-[10px] font-mono text-[#364C37] font-bold">PAIN POINT 02</span>
                       <RefreshCw className="w-4 h-4 text-[#364C37]" />
                     </div>
-                    <div className="text-sm font-bold text-[#2B3E2C]">Complex AI Adoption</div>
+                    <div className="text-sm font-bold text-[#2B3E2C]">Isolated Responses</div>
                     <div className="mt-3 text-xs font-mono text-[#2B3E2C] bg-[#F4E7C5] border border-[#364C37]/20 px-2.5 py-1.5 rounded">
-                      Powerful AI can be expensive, complicated, and difficult to integrate.
+                      Conventional voice tools simply respond to speech without connecting to business operations.
                     </div>
                   </div>
 
@@ -138,9 +138,9 @@ export function ProblemChaosToStructure() {
                       <span className="text-[10px] font-mono text-[#2B3E2C] font-bold">PAIN POINT 03 &amp; 04</span>
                       <AlertTriangle className="w-4 h-4 text-[#2B3E2C]" />
                     </div>
-                    <div className="text-sm font-bold text-[#2B3E2C]">Generic Tools &amp; Silos</div>
+                    <div className="text-sm font-bold text-[#2B3E2C]">Disconnected Tools &amp; Silos</div>
                     <div className="mt-3 text-xs font-mono text-[#2B3E2C] bg-[#F4E7C5] border border-[#2B3E2C]/20 px-2.5 py-1.5 rounded">
-                      Off-the-shelf tools miss needed capabilities and don&apos;t connect to existing workflows.
+                      Generic tools miss critical capabilities and cannot integrate with workflows, n8n, or APIs.
                     </div>
                   </div>
                 </div>
@@ -148,7 +148,7 @@ export function ProblemChaosToStructure() {
                 {/* Bottom Ticker */}
                 <div className="mt-8 px-4 py-2 rounded-full bg-[#4D694E]/10 border border-[#4D694E]/30 text-xs font-mono text-[#2B3E2C] flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#4D694E] animate-ping" />
-                  CHALLENGE: Off-the-shelf platforms force your business to adapt to technology.
+                  CHALLENGE: We don&apos;t believe voice AI should be limited by rigid, off-the-shelf configurations.
                 </div>
               </motion.div>
             ) : (
@@ -179,34 +179,34 @@ export function ProblemChaosToStructure() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl relative z-10">
                   <div className="p-5 rounded-xl bg-[#FFF3D5] border border-[#4D694E]/30 shadow-sm">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-[10px] font-mono text-[#4D694E] font-bold">AUTOMATE &amp; INTEGRATE</span>
+                      <span className="text-[10px] font-mono text-[#4D694E] font-bold">WORKFLOW INTEGRATION</span>
                       <CheckCircle2 className="w-4 h-4 text-[#4D694E]" />
                     </div>
-                    <div className="text-sm font-bold text-[#2B3E2C]">Bespoke Workflow Sync</div>
+                    <div className="text-sm font-bold text-[#2B3E2C]">More Than a Voice</div>
                     <div className="mt-3 text-xs font-mono text-[#2B3E2C] bg-[#F4E7C5] border border-[#4D694E]/20 px-2.5 py-1.5 rounded">
-                      Automate repetitive tasks and integrate AI directly into existing systems.
+                      Enabling intelligent voice interactions that connect with your existing business processes.
                     </div>
                   </div>
 
                   <div className="p-5 rounded-xl bg-[#FFF3D5] border border-[#4D694E]/30 shadow-sm">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-[10px] font-mono text-[#4D694E] font-bold">DECISION &amp; AGENTS</span>
+                      <span className="text-[10px] font-mono text-[#4D694E] font-bold">INFRASTRUCTURE</span>
                       <Cpu className="w-4 h-4 text-[#4D694E]" />
                     </div>
-                    <div className="text-sm font-bold text-[#2B3E2C]">Intelligent AI Agents</div>
+                    <div className="text-sm font-bold text-[#2B3E2C]">Tantriks Cloud Hosting</div>
                     <div className="mt-3 text-xs font-mono text-[#2B3E2C] bg-[#F4E7C5] border border-[#4D694E]/20 px-2.5 py-1.5 rounded">
-                      Improve decision-making and deploy AI agents alongside your team.
+                      Developed and hosted on Tantriks infrastructure, tailored for your intended use case.
                     </div>
                   </div>
 
                   <div className="p-5 rounded-xl bg-[#FFF3D5] border border-[#364C37]/30 shadow-sm">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-[10px] font-mono text-[#364C37] font-bold">EVOLVING SOFTWARE</span>
+                      <span className="text-[10px] font-mono text-[#364C37] font-bold">CONNECTED ECOSYSTEM</span>
                       <Zap className="w-4 h-4 text-[#364C37]" />
                     </div>
-                    <div className="text-sm font-bold text-[#2B3E2C]">Scalable Custom Systems</div>
+                    <div className="text-sm font-bold text-[#2B3E2C]">APIs &amp; Supporting UIs</div>
                     <div className="mt-3 text-xs font-mono text-[#2B3E2C] bg-[#F4E7C5] border border-[#364C37]/20 px-2.5 py-1.5 rounded">
-                      Create software that evolves continuously as your business grows.
+                      Voice interactions, API connectivity, and supporting interfaces built for your exact problem.
                     </div>
                   </div>
                 </div>
@@ -214,7 +214,7 @@ export function ProblemChaosToStructure() {
                 {/* Bottom Ticker */}
                 <div className="mt-8 px-4 py-2 rounded-full bg-[#4D694E]/15 border border-[#4D694E]/30 text-xs font-mono text-[#2B3E2C] flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#4D694E] animate-pulse" />
-                  &ldquo;Instead of adapting your business to technology, we adapt technology to your business.&rdquo;
+                  &ldquo;Not just AI that works on its own. AI designed to work with your business.&rdquo;
                 </div>
               </motion.div>
             )}

@@ -148,7 +148,7 @@ export function TermsConditionsPage() {
       title: 'Contact',
       content: (
         <p>
-          For legal inquiries, contracts, or notices regarding these Terms &amp; Conditions, please email us at <a href="mailto:tantriksai2026@gmail.com" className="text-[#4D694E] underline font-semibold">tantriksai2026@gmail.com</a>.
+          For legal inquiries, contracts, or notices regarding these Terms &amp; Conditions, please email us at <a href="mailto:info@tantriks.co.in" className="text-[#4D694E] underline font-semibold">info@tantriks.co.in</a>.
         </p>
       ),
     },

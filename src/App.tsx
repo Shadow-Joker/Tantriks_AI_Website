@@ -31,8 +31,8 @@ const PaymentFailedPage = lazy(() => import('./pages/PaymentFailedPage').then((m
 
 function LandingPage() {
   usePageMetadata(
-    "Tantriks AI | We don't just build AI — we craft magic",
-    'Tantriks AI builds custom AI systems, intelligent automation, AI agents, and enterprise software designed around unique workflows.'
+    'Tantriks AI Solutions | Voice AI, Built Around Your Business',
+    'At Tantriks AI Solutions, we build intelligent voice AI systems designed around the way your business works. From first contact to deployment discussions in 21 days.'
   );
 
   return (

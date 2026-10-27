@@ -7,57 +7,57 @@ import tantriksLogo from '../../assets/tantriks-hub-mark.svg';
 
 const TERMINAL_COMMANDS = [
   {
-    cmd: "tantriks.craftMagic('bespoke_enterprise_workflow')",
-    badge: 'VERIFIED',
-    telemetry: 'custom systems // zero friction',
+    cmd: "tantriks.initVoiceStream({ sampleRate: '48kHz', latency: '12ms' })",
+    badge: 'VOICE AI LIVE',
+    telemetry: 'conversational intelligence // zero friction',
   },
   {
-    cmd: "tantriks.deployAgent({ team: 'Operations', latency: '12ms' })",
-    badge: 'DEPLOYED',
-    telemetry: 'autonomous sync // 99.98% uptime',
+    cmd: "tantriks.connectWorkflow({ engine: 'n8n', status: 'synchronized' })",
+    badge: 'CONNECTED',
+    telemetry: 'ecosystem automation // multi-system sync',
   },
   {
-    cmd: "tantriks.syncKnowledgeBase({ store: 'hybrid_mesh', status: 'live' })",
-    badge: 'SYNCHRONIZED',
-    telemetry: 'real-time inference // active',
+    cmd: "tantriks.deploySystem({ infrastructure: 'Tantriks Cloud', security: 'Isolated' })",
+    badge: 'TAILORED',
+    telemetry: 'client-specific architecture // active',
   },
   {
-    cmd: "tantriks.orchestrateMesh({ friction: 0, scale: 'infinite' })",
-    badge: 'OPTIMIZED',
-    telemetry: 'neural pipeline // calibrated',
+    cmd: "tantriks.pathway21Days({ milestone: 'deployment_discussions', status: 'ready' })",
+    badge: 'ACCELERATED',
+    telemetry: 'first contact to deployment // 21 days',
   },
 ];
 
 const WORKFLOW_NODES = [
   {
     id: 0,
-    nodeNumber: 'Node 01: Ingestion',
-    title: 'Workflow Understanding',
-    detail: 'Unique Business Logic',
-    badge: 'Bespoke',
+    nodeNumber: 'Node 01: Speech & Logic',
+    title: 'Intelligent Voice Interactions',
+    detail: 'Tailored to Your Workflows',
+    badge: 'Voice AI',
     icon: Terminal,
-    metric: '1,420 ev/s',
-    metricLabel: 'Stream Active',
+    metric: '12ms Latency',
+    metricLabel: 'Audio Stream Active',
   },
   {
     id: 1,
-    nodeNumber: 'Node 02: Intelligence',
-    title: 'AI Agents & Automation',
-    detail: 'Working Alongside Your Team',
-    badge: 'Active',
+    nodeNumber: 'Node 02: Infrastructure',
+    title: 'Tantriks Cloud Systems',
+    detail: 'Tailored Access & Functionality',
+    badge: 'Secure',
     icon: Sparkles,
-    metric: '4 Agents Live',
-    metricLabel: 'Neural Core Online',
+    metric: '99.98% Uptime',
+    metricLabel: 'Tantriks Core Online',
   },
   {
     id: 2,
-    nodeNumber: 'Node 03: Integration',
-    title: 'Enterprise System Sync',
-    detail: 'Natural Operational Fit',
-    badge: 'Ready',
+    nodeNumber: 'Node 03: Integrations',
+    title: 'Ecosystem & n8n Sync',
+    detail: 'Automating Cross-System Processes',
+    badge: 'Connected',
     icon: ShieldCheck,
-    metric: '14ms Latency',
-    metricLabel: '100% Synced',
+    metric: 'n8n + APIs',
+    metricLabel: 'Workflows Synced',
   },
 ];
 
@@ -186,7 +186,7 @@ export function HeroParallaxEngine() {
               <div className="flex items-center gap-1.5 ml-2">
                 <img src={tantriksLogo} alt="" className="w-3.5 h-3.5 object-contain" />
                 <span className="text-[11px] font-mono text-[#2B3E2C] dark:text-[#F4FAF3] font-medium">
-                  tantriks-ai // bespoke-workflow-mesh
+                  tantriks-ai // voice-systems-architecture
                 </span>
               </div>
             </div>
@@ -197,7 +197,7 @@ export function HeroParallaxEngine() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4D694E] dark:bg-[#82D173] opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#4D694E] dark:bg-[#82D173]" />
                 </span>
-                Custom AI Active
+                Voice AI Active
               </span>
               <span className="text-[11px] font-mono text-[#2B3E2C]/80 dark:text-[#82D173]/80 flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#4D694E] dark:bg-[#82D173] animate-pulse" />

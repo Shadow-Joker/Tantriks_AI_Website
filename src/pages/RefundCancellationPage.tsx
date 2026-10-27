@@ -40,7 +40,7 @@ export function RefundCancellationPage() {
       title: 'Refund Requests',
       content: (
         <p>
-          To request a refund, please send a written request including your invoice number, account details, and the reason for your request to <a href="mailto:tantriksai2026@gmail.com" className="text-[#4D694E] underline font-semibold">tantriksai2026@gmail.com</a>. All requests are reviewed within [Insert business review timeline, e.g., 5-7 business days].
+          To request a refund, please send a written request including your invoice number, account details, and the reason for your request to <a href="mailto:info@tantriks.co.in" className="text-[#4D694E] underline font-semibold">info@tantriks.co.in</a>. All requests are reviewed within [Insert business review timeline, e.g., 5-7 business days].
         </p>
       ),
     },
@@ -90,7 +90,7 @@ export function RefundCancellationPage() {
       title: 'Contact Us',
       content: (
         <p>
-          If you have any questions regarding cancellations, invoicing, or refunds, please reach out to our billing team at <a href="mailto:tantriksai2026@gmail.com" className="text-[#4D694E] underline font-semibold">tantriksai2026@gmail.com</a>.
+          If you have any questions regarding cancellations, invoicing, or refunds, please reach out to our billing team at <a href="mailto:info@tantriks.co.in" className="text-[#4D694E] underline font-semibold">info@tantriks.co.in</a>.
         </p>
       ),
     },

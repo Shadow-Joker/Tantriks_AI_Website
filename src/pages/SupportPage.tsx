@@ -28,14 +28,14 @@ const FAQ_DATA: FAQItem[] = [
     category: 'Getting Started',
     question: 'How do I get started with Tantriks AI?',
     answer:
-      'Getting started begins with an initial workflow discovery. Reach out through our contact page or email us directly at tantriksai2026@gmail.com. We analyze your existing operational bottlenecks, design a tailored architecture, and construct an intelligent agent or software prototype tailored specifically to your business.',
+      'Getting started begins with an initial conversation. Reach out through our contact page or email us directly at info@tantriks.co.in. We explore your operational requirements, discuss voice AI integration possibilities, and move towards a substantive deployment pathway within 21 days.',
   },
   {
     id: 'faq-2',
     category: 'Getting Started',
     question: 'How can I contact support?',
     answer:
-      'You can reach our support and client services team directly by emailing tantriksai2026@gmail.com. We prioritize production incident reports and inquiries from active client deployments.',
+      'You can reach our support and client services team directly by emailing info@tantriks.co.in. We prioritize production incident reports and inquiries from active client deployments.',
   },
   {
     id: 'faq-3',
@@ -264,7 +264,7 @@ export function SupportPage() {
             Talk to our support team. We&apos;re here to assist with any custom engineering or platform questions.
           </p>
           <a
-            href="mailto:tantriksai2026@gmail.com"
+            href="mailto:info@tantriks.co.in"
             className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-semibold text-[#FFF3D5] bg-[#4D694E] hover:bg-[#364C37] transition-all shadow-[0_0_25px_rgba(77,105,78,0.3)] hover:shadow-[0_0_35px_rgba(77,105,78,0.5)]"
           >
             <Mail className="w-4 h-4" />

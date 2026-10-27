@@ -132,7 +132,7 @@ export function PaymentFailedPage() {
             </LoadingButton>
 
             <a
-              href="mailto:tantriksai2026@gmail.com"
+              href="mailto:info@tantriks.co.in"
               className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs font-medium text-[#2B3E2C] bg-[#FFF3D5] hover:bg-[#EBDDB6] border border-[#4D694E]/30 transition-all"
             >
               <Mail className="w-3.5 h-3.5 text-[#4D694E]" />
@@ -143,8 +143,8 @@ export function PaymentFailedPage() {
           {/* Support Reassurance Statement */}
           <p className="text-xs text-[#2B3E2C]/75 leading-relaxed">
             If the problem continues, please contact our support team at{' '}
-            <a href="mailto:tantriksai2026@gmail.com" className="text-[#4D694E] underline font-semibold">
-              tantriksai2026@gmail.com
+            <a href="mailto:info@tantriks.co.in" className="text-[#4D694E] underline font-semibold">
+              info@tantriks.co.in
             </a>
             . No funds were debited for this attempt.
           </p>

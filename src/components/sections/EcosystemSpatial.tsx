@@ -12,7 +12,10 @@ const iconMap: Record<string, typeof Cpu> = {
 
 export function EcosystemSpatial() {
   return (
-    <section id="industries" className="relative py-24 md:py-36 border-t border-[#4D694E]/20 overflow-hidden">
+    <section id="integrations" className="relative py-24 md:py-36 border-t border-[#4D694E]/20 overflow-hidden">
+      {/* Anchor for backward compatibility */}
+      <div id="industries" className="sr-only" />
+
       {/* Soft atmospheric mesh gradient background */}
       <div className="absolute inset-0 mesh-gradient-features pointer-events-none -z-10" />
 
@@ -20,17 +23,20 @@ export function EcosystemSpatial() {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-[#4D694E]/10 blur-[160px] pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
+        {/* Section Header - Section 3 from draft */}
         <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4D694E]/10 border border-[#4D694E]/30 text-[#2B3E2C] font-semibold text-xs font-mono uppercase tracking-widest mb-4">
-            Sector Solutions
+            Extensive Integration &bull; Extensive Customisation
           </div>
           <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold font-display tracking-tight text-[#2B3E2C] mb-6 text-glow-section">
-            Intelligence Across Industries
+            Your Ecosystem, Connected.
           </h2>
-          <p className="text-base sm:text-lg text-[#2B3E2C]/80 leading-relaxed max-w-[65ch] mx-auto">
-            Intelligent systems and automation designed around the unique challenges, compliance requirements, and operational realities of diverse sectors.
+          <p className="text-base sm:text-lg text-[#2B3E2C]/85 leading-relaxed max-w-[65ch] mx-auto">
+            Every business operates differently. Your AI should reflect that. Tantriks connects voice AI to work alongside your existing applications, APIs, automation platforms like n8n, and core business processes.
           </p>
+          <div className="mt-4 inline-block px-4 py-1.5 rounded-full bg-[#4D694E]/10 border border-[#4D694E]/25 text-xs sm:text-sm font-semibold text-[#2B3E2C]">
+            Not just AI that works on its own. AI designed to work with your business.
+          </div>
         </div>
 
         {/* Spatial Bento Grid with Distinct Depth Variations - Balanced 2x2 Layout */}
