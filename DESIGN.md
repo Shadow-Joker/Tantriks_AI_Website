@@ -106,8 +106,9 @@ Headings are regular weight, not bold; the serif supplies the character.
 
 ## 9. Navigation and page structure
 
-The navbar follows an enterprise mega-menu pattern. Categories live in `src/lib/navigation.ts`, and the landing
-page sections appear in the same order:
+The header is the same compact bar on every screen size: logo on the left; search, theme switch and a menu
+button on the right. Nothing else sits in the bar, to keep it uncluttered. Menu categories live in
+`src/lib/navigation.ts`, and the landing page sections appear in the same order:
 
 | Nav category | Section id | Contents |
 |---|---|---|
@@ -120,7 +121,7 @@ page sections appear in the same order:
 | More | `#more` | Why Tantriks, FAQ (`#faq`) |
 | Contact sales | `#contact` | Final call to action |
 
-- Right side: Search (also Cmd/Ctrl+K), Learn, Support, Contact sales, theme switch, **Get started** (primary).
-- Mega panel: summary column on the left, icon links in groups, and a dark "Hear it for yourself" card when a
-  category has two groups.
-- Mobile: a full-width drawer with one accordion per category.
+- The menu button opens a full-width panel. Large screens show all six categories as columns with icon links;
+  small screens show one accordion per category.
+- The panel's footer holds Learn, Support, Contact sales and the **Get started** button.
+- Search opens from the icon or Cmd/Ctrl+K.
