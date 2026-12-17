@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="420 60 760 600" width="760" height="600" role="img" aria-label="Tantriks AI logo">
+  <defs>
+    <g id="wing">
+      <path d="M432 184 Q432 169 448 169 L722 169 C640 182 562 222 508 280 C474 316 448 340 436 368 L432 368 Z"
+            fill="none" stroke="#D4A24C" stroke-width="13" stroke-linejoin="round"/>
+    </g>
+    <g id="foot">
+      <path d="M586 532 C598 592 640 630 664 648 L470 650 C524 632 574 592 586 532 Z"
+            fill="none" stroke="#C9CDD3" stroke-width="12" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <!-- gold T wings -->
+  <use href="#wing"/>
+  <use href="#wing" transform="translate(1600,0) scale(-1,1)"/>
+
+  <!-- silver A: outer + inner chevron -->
+  <path d="M800 72 L1022 502 L1004 502 L800 112 L596 502 L578 502 Z" fill="#C9CDD3"/>
+  <path d="M800 148 L990 500 L972 500 L800 184 L628 500 L610 500 Z" fill="#C9CDD3"/>
+
+  <!-- silver feet -->
+  <use href="#foot"/>
+  <use href="#foot" transform="translate(1600,0) scale(-1,1)"/>
+
+  <!-- gold star with long tail (true cut-out, transparent inside) -->
+  <path fill-rule="evenodd" fill="#D4A24C" d="M800 250 C802 322 836 370 886 394 C842 414 812 452 804 520 L800 640 L796 520 C788 452 758 414 714 394 C764 370 798 322 800 250 Z M800 304 C803 346 822 374 852 394 C824 410 806 436 800 474 C794 436 776 410 748 394 C778 374 797 346 800 304 Z"/>
+</svg>

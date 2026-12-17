@@ -13,7 +13,7 @@ export function RefundCancellationPage() {
       title: 'Cancellation',
       content: (
         <p>
-          Clients may request project cancellation by submitting written notice to our operational team. For custom software engineering and bespoke AI agent builds, cancellation terms are subject to the project milestones, deliverables, and terms outlined in your specific contract agreement.
+          Clients may request project cancellation by submitting written notice to our operational team. For custom software engineering and custom AI agent builds, cancellation terms are subject to the project milestones, deliverables, and terms outlined in your specific contract agreement.
         </p>
       ),
     },
@@ -31,7 +31,7 @@ export function RefundCancellationPage() {
       title: 'Refund Eligibility',
       content: (
         <p>
-          Refund eligibility depends on the type of service engaged. Because bespoke AI models, agent swarms, and custom enterprise software require dedicated engineering resources, refunds are evaluated on a case-by-case basis within [Insert applicable refund period, e.g., 14 days] of project initiation, subject to milestone completion.
+          Refund eligibility depends on the type of service engaged. Because custom AI models, agent workflows, and custom enterprise software require dedicated engineering resources, refunds are evaluated on a case-by-case basis within [Insert applicable refund period, e.g., 14 days] of project initiation, subject to milestone completion.
         </p>
       ),
     },
@@ -40,7 +40,7 @@ export function RefundCancellationPage() {
       title: 'Refund Requests',
       content: (
         <p>
-          To request a refund, please send a written request including your invoice number, account details, and the reason for your request to <a href="mailto:info@tantriks.co.in" className="text-[#4D694E] underline font-semibold">info@tantriks.co.in</a>. All requests are reviewed within [Insert business review timeline, e.g., 5-7 business days].
+          To request a refund, please send a written request including your invoice number, account details, and the reason for your request to <a href="mailto:info@tantriks.co.in" className="text-[var(--accent)] underline underline-offset-4 font-semibold">info@tantriks.co.in</a>. All requests are reviewed within [Insert business review timeline, e.g., 5-7 business days].
         </p>
       ),
     },
@@ -90,7 +90,7 @@ export function RefundCancellationPage() {
       title: 'Contact Us',
       content: (
         <p>
-          If you have any questions regarding cancellations, invoicing, or refunds, please reach out to our billing team at <a href="mailto:info@tantriks.co.in" className="text-[#4D694E] underline font-semibold">info@tantriks.co.in</a>.
+          If you have any questions regarding cancellations, invoicing, or refunds, please reach out to our billing team at <a href="mailto:info@tantriks.co.in" className="text-[var(--accent)] underline underline-offset-4 font-semibold">info@tantriks.co.in</a>.
         </p>
       ),
     },

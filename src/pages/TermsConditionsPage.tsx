@@ -1,5 +1,6 @@
 import { usePageMetadata } from '../hooks/usePageMetadata';
 import { LegalPageLayout, type LegalSection } from '../components/legal/LegalPageLayout';
+import { Link } from '../router/Link';
 
 export function TermsConditionsPage() {
   usePageMetadata(
@@ -13,7 +14,7 @@ export function TermsConditionsPage() {
       title: 'Acceptance of Terms',
       content: (
         <p>
-          By accessing or using the Tantriks AI website, bespoke AI systems, intelligent automation agents, or enterprise software, you agree to be bound by these Terms &amp; Conditions and all applicable laws. If you do not agree with any part of these terms, you must discontinue using our services.
+          By accessing or using the Tantriks AI website, custom AI systems, intelligent automation agents, or enterprise software, you agree to be bound by these Terms &amp; Conditions and all applicable laws. If you do not agree with any part of these terms, you must discontinue using our services.
         </p>
       ),
     },
@@ -49,7 +50,7 @@ export function TermsConditionsPage() {
       title: 'AI-Generated Content',
       content: (
         <p>
-          Our services utilize artificial intelligence models to synthesize data, automate communication, and process workflows. While we implement safeguards and validation pipelines, AI-generated outputs should be reviewed by qualified human personnel where critical business decisions, clinical, or financial outcomes are involved.
+          Our services use artificial intelligence models to synthesize data, automate communication, and process workflows. While we implement safeguards and validation pipelines, AI-generated outputs should be reviewed by qualified human personnel where critical business decisions, clinical, or financial outcomes are involved.
         </p>
       ),
     },
@@ -58,7 +59,7 @@ export function TermsConditionsPage() {
       title: 'Intellectual Property',
       content: (
         <p>
-          All proprietary algorithms, brand assets, code libraries, and website content belonging to Tantriks AI remain our exclusive intellectual property. Custom bespoke deliverables developed specifically for clients under signed agreements are governed by the terms of those individual client contracts.
+          All proprietary algorithms, brand assets, code libraries, and website content belonging to Tantriks AI remain our exclusive intellectual property. Custom deliverables developed specifically for clients under signed agreements are governed by the terms of those individual client contracts.
         </p>
       ),
     },
@@ -85,7 +86,7 @@ export function TermsConditionsPage() {
       title: 'Refunds and Cancellations',
       content: (
         <p>
-          Cancellation and refund requests are governed by our dedicated <a href="/refund-cancellation" className="text-[#4D694E] underline font-semibold">Refund &amp; Cancellation Policy</a>. Custom development work already rendered is generally non-refundable unless expressly stated in your contract.
+          Cancellation and refund requests are governed by our dedicated <Link href="/refund-cancellation" className="text-[var(--accent)] underline underline-offset-4 font-semibold">Refund &amp; Cancellation Policy</Link>. Custom development work already rendered is generally non-refundable unless expressly stated in your contract.
         </p>
       ),
     },
@@ -148,7 +149,7 @@ export function TermsConditionsPage() {
       title: 'Contact',
       content: (
         <p>
-          For legal inquiries, contracts, or notices regarding these Terms &amp; Conditions, please email us at <a href="mailto:info@tantriks.co.in" className="text-[#4D694E] underline font-semibold">info@tantriks.co.in</a>.
+          For legal inquiries, contracts, or notices regarding these Terms &amp; Conditions, please email us at <a href="mailto:info@tantriks.co.in" className="text-[var(--accent)] underline underline-offset-4 font-semibold">info@tantriks.co.in</a>.
         </p>
       ),
     },

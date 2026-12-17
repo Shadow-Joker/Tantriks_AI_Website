@@ -18,14 +18,14 @@ export function LoadingButton({
   ...props
 }: LoadingButtonProps) {
   const baseStyles =
-    'relative inline-flex items-center justify-center font-semibold text-xs rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4D694E] select-none';
+    'relative inline-flex items-center justify-center font-semibold text-sm rounded-[2px] min-h-[44px] px-6 transition-colors duration-150 select-none cursor-pointer';
 
   const variantStyles =
     variant === 'primary'
-      ? 'text-[#FFF3D5] bg-[#4D694E] hover:bg-[#364C37] shadow-[0_0_20px_rgba(77,105,78,0.3)] disabled:bg-[#4D694E]/60'
+      ? 'text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] disabled:opacity-60'
       : variant === 'secondary'
-      ? 'text-[#2B3E2C] bg-[#F4E7C5] hover:bg-[#EBDDB6] border border-[#4D694E]/30 disabled:opacity-60'
-      : 'text-[#2B3E2C] bg-transparent hover:bg-[#4D694E]/10 border border-[#4D694E]/25 disabled:opacity-60';
+      ? 'text-[var(--ink)] bg-[var(--surface)] hover:bg-[var(--surface-subtle)] border border-[var(--border-strong)] disabled:opacity-60'
+      : 'text-[var(--ink)] bg-transparent hover:bg-[var(--accent-soft)] border border-[var(--border-strong)] disabled:opacity-60';
 
   const isDisabled = disabled || isLoading;
 
@@ -38,19 +38,17 @@ export function LoadingButton({
       } ${className}`}
       {...props}
     >
-      {/* Visual content container */}
       <span
-        className={`inline-flex items-center justify-center gap-2 transition-opacity duration-200 ${
+        className={`inline-flex items-center justify-center gap-2 transition-opacity duration-150 ${
           isLoading ? 'opacity-0' : 'opacity-100'
         }`}
       >
         {children}
       </span>
 
-      {/* Loading state absolute overlay to maintain strict button dimensions without jumping */}
       {isLoading && (
-        <span className="absolute inset-0 flex items-center justify-center gap-2 text-current animate-fadeIn">
-          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+        <span className="absolute inset-0 flex items-center justify-center gap-2 text-current">
+          <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
           <span>{loadingText || children}</span>
         </span>
       )}

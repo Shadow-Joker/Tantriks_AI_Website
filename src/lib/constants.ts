@@ -12,209 +12,233 @@ export const NAV_ITEMS = [
 export const HOW_WE_WORK_STEPS: FeatureChapter[] = [
   {
     id: 'first-contact',
-    headline: 'First Contact.',
-    tagline: 'Step 01: Workflow & requirement discovery',
-    description: 'We explore how your business operates, unpacking unique workflows, operational bottlenecks, and the specific problem your voice AI needs to solve.',
+    headline: 'First contact',
+    tagline: 'Step 01: Workflow and requirement discovery',
+    description:
+      'We study how your business runs today, map your operational bottlenecks, and define the exact task your voice AI must handle.',
     metrics: [
-      { label: 'Timeline', value: 'Days 1-3' },
+      { label: 'Timeline', value: 'Days 1 to 3' },
       { label: 'Focus', value: 'Workflows' },
     ],
-    accentColor: '#4D694E',
+    accentColor: '#111111',
   },
   {
     id: 'architect',
-    headline: 'Architect.',
-    tagline: 'Step 02: Tailored voice AI & infrastructure',
-    description: 'From the underlying AI models to Tantriks infrastructure, we architect a tailored voice system shaped around your specific use case and requirements.',
+    headline: 'Architect',
+    tagline: 'Step 02: Tailored voice AI and infrastructure',
+    description:
+      'From the speech models to Tantriks Cloud hosting, we design a dedicated voice system built around your exact use case and access rules.',
     metrics: [
-      { label: 'Architecture', value: 'Bespoke' },
+      { label: 'Architecture', value: 'Dedicated' },
       { label: 'Hosting', value: 'Tantriks Cloud' },
     ],
-    accentColor: '#2B3E2C',
+    accentColor: '#244A2D',
   },
   {
     id: 'integrate',
-    headline: 'Integrate.',
-    tagline: 'Step 03: Ecosystem & n8n automation connectivity',
-    description: 'We connect your voice AI to existing applications, APIs, automation platforms like n8n, and internal processes to ensure seamless workflow synchronization.',
+    headline: 'Integrate',
+    tagline: 'Step 03: Ecosystem and n8n automation connectivity',
+    description:
+      'We connect your voice AI to existing applications, APIs, n8n automation flows, and internal processes so every call updates your systems in real time.',
     metrics: [
       { label: 'Integrations', value: 'n8n + APIs' },
-      { label: 'Fit', value: 'Natural' },
+      { label: 'Sync', value: 'Real time' },
     ],
-    accentColor: '#4D694E',
+    accentColor: '#111111',
   },
   {
     id: 'experience',
-    headline: 'Experience.',
+    headline: 'Experience',
     tagline: 'Step 04: Hands-on demonstration before commitment',
-    description: 'Prospective clients receive access to a hands-on demonstration, experiencing voice interactions and exploring selected functionality firsthand.',
+    description:
+      'Prospective clients receive limited-period access to a live demonstration to test voice interactions and evaluate core capabilities firsthand.',
     metrics: [
-      { label: 'Trial', value: 'Hands-On' },
-      { label: 'Access', value: 'Limited Period' },
+      { label: 'Access', value: 'Hands-on demo' },
+      { label: 'Period', value: 'Limited trial' },
     ],
-    accentColor: '#364C37',
+    accentColor: '#244A2D',
   },
   {
     id: 'deployment-discussions',
-    headline: '21-Day Pathway.',
+    headline: '21-day pathway',
     tagline: 'Step 05: Substantive deployment discussions',
-    description: 'We aim to bring you from initial conversation to substantive, deployment-stage discussions within 21 days of first contact, with a clearly defined pathway.',
+    description:
+      'We bring prospective clients from initial conversation to substantive deployment discussions within 21 days of first contact.',
     metrics: [
-      { label: 'Speed', value: '21 Days' },
-      { label: 'Outcome', value: 'Deployment Roadmap' },
+      { label: 'Pace', value: '21 days' },
+      { label: 'Outcome', value: 'Deployment plan' },
     ],
-    accentColor: '#4D694E',
+    accentColor: '#111111',
   },
 ];
 
-// Alias for backwards compatibility with FeatureStorySticky imports
 export const FEATURE_CHAPTERS = HOW_WE_WORK_STEPS;
 
 export const INDUSTRY_MODULES: EcosystemModule[] = [
   {
     id: 'core-apps',
-    title: 'Applications & Databases',
+    title: 'Applications and databases',
     category: 'Ecosystem',
-    description: 'Voice AI working alongside your CRM, ERP, customer databases, and operational software that your organization already relies on.',
-    latency: 'Real-Time Sync',
+    description:
+      'Voice AI runs alongside your CRM, ERP, customer databases, and daily operational software.',
+    latency: 'Real-time sync',
     status: 'operational',
     icon: 'Database',
-    stats: 'Core Systems',
+    stats: 'Core systems',
   },
   {
     id: 'n8n-automation',
-    title: 'n8n Workflow Automation',
+    title: 'n8n workflow automation',
     category: 'Integration',
-    description: 'Using n8n as part of our integration ecosystem to connect multi-step automated workflows, background tasks, and cross-system triggers.',
-    latency: 'Event-Driven',
+    description:
+      'Use n8n inside the integration stack to connect multi-step automated workflows, background jobs, and cross-system triggers.',
+    latency: 'Event-driven',
     status: 'operational',
     icon: 'Network',
-    stats: 'n8n Pipelines',
+    stats: 'n8n pipelines',
   },
   {
     id: 'custom-apis',
-    title: 'Custom APIs & Webhooks',
+    title: 'Custom APIs and webhooks',
     category: 'Connectivity',
-    description: 'Bidirectional API connectivity allowing voice AI to fetch live account data, execute transactions, and trigger business actions in real time.',
-    latency: 'Sub-15ms',
+    description:
+      'Two-way API connections let the voice AI fetch live account records, run transactions, and trigger internal actions during a call.',
+    latency: 'Under 15 ms',
     status: 'operational',
     icon: 'Cpu',
-    stats: 'Two-Way APIs',
+    stats: 'Two-way APIs',
   },
   {
     id: 'tailored-interfaces',
-    title: 'Deep Customisation & Interfaces',
+    title: 'Deep customisation and interfaces',
     category: 'Customisation',
-    description: 'Tailored system behavior, conversational personality, custom web dashboards, and supporting interfaces shaped for your exact operational environment.',
-    latency: 'Tailored Fit',
+    description:
+      'Custom system behavior, conversational tone, web dashboards, and supporting interfaces shaped around your operating environment.',
+    latency: 'Custom fit',
     status: 'operational',
     icon: 'ShieldCheck',
-    stats: 'Client-Specific',
+    stats: 'Client-specific',
   },
 ];
 
-// Alias for EcosystemSpatial
 export const ECOSYSTEM_MODULES = INDUSTRY_MODULES;
 
 export const WHY_TANTRIKS_DIFFERENTIATORS = [
   {
-    title: 'Tailored Voice AI',
-    description: 'Designed around the way your business works rather than forcing you to adapt to a generic, one-size-fits-all voice tool.',
-    highlight: 'Bespoke Architecture',
+    title: 'Tailored voice AI',
+    description:
+      'Built around the way your business works instead of forcing your team to adapt to a generic voice product.',
+    highlight: 'Dedicated architecture',
   },
   {
-    title: 'More Than a Voice',
-    description: 'An intelligent system that connects with your existing business workflows, databases, and operational processes.',
-    highlight: 'Workflow-Integrated',
+    title: 'Connected to operations',
+    description:
+      'An intelligent voice system wired directly into your existing workflows, databases, and internal processes.',
+    highlight: 'Workflow-integrated',
   },
   {
-    title: 'Extensive Integration & n8n',
-    description: 'Deep system integration across applications, APIs, and automation platforms like n8n to connect multi-step business logic.',
-    highlight: 'Ecosystem Connected',
+    title: 'Deep integration with n8n and APIs',
+    description:
+      'Direct system connectivity across business applications, custom APIs, and n8n automation pipelines.',
+    highlight: 'Ecosystem connected',
   },
   {
-    title: 'Hands-On Demo Access',
-    description: 'Experience voice interactions and explore selected functionality firsthand before making any commitment.',
-    highlight: 'Live Demonstration',
+    title: 'Hands-on demo access',
+    description:
+      'Test live voice interactions and selected capabilities directly before committing to a full build.',
+    highlight: 'Live demonstration',
   },
   {
-    title: '21-Day Deployment Pathway',
-    description: 'We move fast. We aim to bring you from first contact to substantive deployment-stage discussions in 21 days.',
-    highlight: 'Accelerated Pace',
+    title: '21-day deployment pathway',
+    description:
+      'We move quickly from initial contact to substantive deployment discussions within 21 days.',
+    highlight: '21-day pace',
   },
 ];
 
 export const TANTRIKS_SERVICES = [
   {
     id: 's01',
-    title: 'Intelligent Voice AI Systems',
-    description: 'Voice AI solutions built to become part of your business workflows, enabling natural, intelligent voice interactions that connect with your existing tools.',
-    tag: 'Voice AI Core',
+    title: 'Intelligent voice AI systems',
+    description:
+      'Voice AI built directly into your business workflows for natural voice interactions connected to your existing tools.',
+    tag: 'Voice AI core',
   },
   {
     id: 's02',
-    title: 'n8n Workflow Automation',
-    description: 'Extensive workflow automation connecting applications, APIs, and business processes using n8n to execute multi-step logic from voice triggers.',
-    tag: 'n8n & APIs',
+    title: 'n8n workflow automation',
+    description:
+      'Workflow automation that links applications, APIs, and business processes through n8n triggers fired from live voice calls.',
+    tag: 'n8n and APIs',
   },
   {
     id: 's03',
-    title: 'Tantriks Cloud Infrastructure',
-    description: 'Developed and securely hosted on Tantriks infrastructure, with access, data governance, and functionality shaped around your intended use case.',
+    title: 'Tantriks Cloud infrastructure',
+    description:
+      'Developed and hosted on Tantriks infrastructure with access, data controls, and capabilities shaped around your use case.',
     tag: 'Infrastructure',
   },
   {
     id: 's04',
-    title: 'API & Webhook Connectivity',
-    description: 'Seamless two-way API connectivity linking voice AI to your internal CRM, ERP, and databases for real-time information retrieval and updates.',
+    title: 'API and webhook connectivity',
+    description:
+      'Two-way API connectivity linking voice AI to your CRM, ERP, and databases for live data lookup and record updates.',
     tag: 'Connectivity',
   },
   {
     id: 's05',
-    title: 'Hands-On Demonstration Access',
-    description: 'Limited-period interactive demonstration access allowing prospective clients to experience the voice technology and evaluate real capabilities.',
-    tag: 'Hands-On Demo',
+    title: 'Hands-on demonstration access',
+    description:
+      'Limited-period interactive demonstration access so prospective clients can test the voice technology and evaluate real behavior.',
+    tag: 'Hands-on demo',
   },
   {
     id: 's06',
-    title: 'Bespoke Workflow Systems',
-    description: 'Custom-engineered solutions built for the specific problem you need to solve, avoiding the constraints of rigid off-the-shelf software.',
-    tag: 'Tailored Fit',
+    title: 'Custom workflow systems',
+    description:
+      'Custom-engineered software built for the exact operational problem you need to solve without rigid off-the-shelf limits.',
+    tag: 'Custom fit',
   },
   {
     id: 's07',
-    title: 'Verification Call Automation',
-    description: 'Automated verification, customer check-ins, and transactional calling workflows that eliminate manual friction and speed up operations.',
-    tag: 'Voice Operations',
+    title: 'Verification call automation',
+    description:
+      'Automated verification calls, customer check-ins, and transactional voice flows that cut manual follow-up work.',
+    tag: 'Voice operations',
   },
   {
     id: 's08',
-    title: 'Customer Service Voice Agents',
-    description: 'Intelligent voice agents capable of handling complex customer inquiries, providing support, and syncing conversation summaries with your team.',
-    tag: 'Customer Support',
+    title: 'Customer service voice agents',
+    description:
+      'Voice agents that handle customer inquiries, resolve support requests, and write structured call summaries back to your team.',
+    tag: 'Customer support',
   },
   {
     id: 's09',
-    title: 'Inbound Call Routing & Reception',
-    description: 'Smart voice receptionists that understand caller intent, answer common questions, and route calls accurately into your business processes.',
-    tag: 'Inbound Voice',
+    title: 'Inbound call routing and reception',
+    description:
+      'Voice receptionists that identify caller intent, answer routine questions, and route calls straight into the right queue.',
+    tag: 'Inbound voice',
   },
   {
     id: 's10',
-    title: 'Supporting Web Interfaces & Dashboards',
-    description: 'Custom supporting interfaces and dashboards built to provide full visibility, call logs, analytics, and control over your voice AI system.',
-    tag: 'Supporting Interfaces',
+    title: 'Supporting web interfaces and dashboards',
+    description:
+      'Custom web interfaces and dashboards built for call logs, operational visibility, analytics, and system controls.',
+    tag: 'Supporting UI',
   },
   {
     id: 's11',
-    title: 'Deep Behavioural Customisation',
-    description: 'Fine-tuned conversational behavior, tone, domain terminology, and interaction flows designed around your organizational culture.',
-    tag: 'Custom Behaviour',
+    title: 'Behavioural customisation',
+    description:
+      'Conversational tone, domain terminology, and dialogue flows tuned to match your team and customers.',
+    tag: 'Custom behaviour',
   },
   {
     id: 's12',
-    title: '21-Day Accelerated Deployment',
-    description: 'Our rapid development methodology brings you from initial discovery to substantive deployment-stage discussions in 21 days of first contact.',
-    tag: '21-Day Pathway',
+    title: '21-day deployment pathway',
+    description:
+      'Rapid engineering cadence moving from initial discovery to substantive deployment discussions within 21 days of first contact.',
+    tag: '21-day pathway',
   },
 ];
