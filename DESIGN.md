@@ -83,6 +83,12 @@ Headings are regular weight, not bold; the serif supplies the character.
 - Easing `cubic-bezier(.2,.8,.2,1)`; durations 200–450ms.
 - Keyframes: `rise` (14px up + fade), `blur-in`, `ping`, `marquee`.
 - Reduced motion: collapse durations, disable shimmer/marquee.
+- **Engine:** GSAP + ScrollTrigger (`src/lib/gsap.ts`, `useGSAP` with a `scope`) for scroll-driven and looping
+  motion; `motion/react` for UI state (menus, accordions, dialogs). Wrap GSAP work in
+  `gsap.matchMedia('(prefers-reduced-motion: no-preference)')`.
+- **Product cards:** one staggered clip-path reveal per grid (`ScrollTrigger.batch`), a looping diagram per card
+  that only plays while on screen, and a pointer tilt + spotlight on fine pointers.
+- **Solutions:** the sample-call transcript replays line by line when the industry changes.
 
 ## 7. Do / Don't
 
@@ -93,4 +99,28 @@ Headings are regular weight, not bold; the serif supplies the character.
 
 ## 8. Brand assets
 
-The Tantriks logo mark (`public/favicon.svg`, `src/assets/tantriks-hub-mark.svg`) keeps its brand green. It is the only chromatic element on the page; leave it as-is unless the brand changes.
+- Logo: gold/silver mark (`src/assets/tantriks-ai-mark.svg`, also `public/favicon.svg`) plus the calligraphic
+  wordmark (`src/assets/tantriks-ai-wordmark.svg`), rendered together by `BrandLogo`.
+- The mark keeps its gold and silver in both themes; the wordmark is a CSS mask filled with `--ink`.
+- These are the only chromatic elements on the page.
+
+## 9. Navigation and page structure
+
+The navbar follows an enterprise mega-menu pattern. Categories live in `src/lib/navigation.ts`, and the landing
+page sections appear in the same order:
+
+| Nav category | Section id | Contents |
+|---|---|---|
+| Explore | `#explore` | Hero, why a custom build (`#about`) |
+| Products | `#products` | Six animated product cards, then the live demo (`#product`, `#demo`) |
+| Solutions | `#solutions` | Industry tabs with a sample call |
+| (Learn) | `#pathway` | The 21-day pathway |
+| Pricing | `#pricing` | Demo access, pilot build, full deployment (quoted, no list prices) |
+| Partners | `#partners` | Integrations and n8n ecosystem |
+| More | `#more` | Why Tantriks, FAQ (`#faq`) |
+| Contact sales | `#contact` | Final call to action |
+
+- Right side: Search (also Cmd/Ctrl+K), Learn, Support, Contact sales, theme switch, **Get started** (primary).
+- Mega panel: summary column on the left, icon links in groups, and a dark "Hear it for yourself" card when a
+  category has two groups.
+- Mobile: a full-width drawer with one accordion per category.

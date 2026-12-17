@@ -14,6 +14,10 @@ import { FeatureStorySticky } from './components/sections/FeatureStorySticky';
 import { EcosystemSpatial } from './components/sections/EcosystemSpatial';
 import { MetricsSocialProof } from './components/sections/MetricsSocialProof';
 import { FinalCTAClimax } from './components/sections/FinalCTAClimax';
+import { ProductCards } from './components/sections/ProductCards';
+import { SolutionsSection } from './components/sections/SolutionsSection';
+import { PricingSection } from './components/sections/PricingSection';
+import { FaqSection } from './components/sections/FaqSection';
 
 // Sub-pages (Code-split for lightweight initial bundle)
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
@@ -36,12 +40,23 @@ function LandingPage() {
 
   return (
     <>
-      <Hero />
-      <ProblemChaosToStructure />
+      {/* Order follows the navbar: Explore, Products, Solutions, Pricing, Partners, More */}
+      <div id="explore">
+        <Hero />
+        <ProblemChaosToStructure />
+      </div>
+      <ProductCards />
       <ProductRevealStudio />
+      <SolutionsSection />
       <FeatureStorySticky />
-      <EcosystemSpatial />
-      <MetricsSocialProof />
+      <PricingSection />
+      <div id="partners">
+        <EcosystemSpatial />
+      </div>
+      <div id="more">
+        <MetricsSocialProof />
+        <FaqSection />
+      </div>
       <FinalCTAClimax />
     </>
   );
