@@ -1,9 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { usePageMetadata } from '../hooks/usePageMetadata';
 import { Mail, CheckCircle2, AlertCircle, RefreshCw, ArrowLeft, Send, Check } from 'lucide-react';
 import { Link } from '../router/Link';
 
 type VerifyState = 'DEFAULT' | 'EMAIL_SENT' | 'RESENDING' | 'VERIFIED' | 'EXPIRED' | 'ERROR';
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function VerifyEmailPage() {
   usePageMetadata(
@@ -13,27 +15,54 @@ export function VerifyEmailPage() {
 
   const [state, setState] = useState<VerifyState>('DEFAULT');
   const [email, setEmail] = useState('team@yourcompany.com');
+  const [emailDraft, setEmailDraft] = useState('team@yourcompany.com');
+  const [emailError, setEmailError] = useState<string | null>(null);
   const [isEditingEmail, setIsEditingEmail] = useState(false);
   const [countdown, setCountdown] = useState(30);
   const [canResend, setCanResend] = useState(false);
+  const resendTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (countdown > 0 && !canResend) {
-      const timer = setTimeout(() => setCountdown(countdown - 1), 1000);
-      return () => clearTimeout(timer);
-    } else {
+      const timer = window.setTimeout(() => setCountdown((c) => c - 1), 1000);
+      return () => window.clearTimeout(timer);
+    } else if (countdown <= 0 && !canResend) {
       setCanResend(true);
     }
   }, [countdown, canResend]);
 
+  useEffect(() => {
+    return () => {
+      if (resendTimerRef.current !== null) {
+        window.clearTimeout(resendTimerRef.current);
+      }
+    };
+  }, []);
+
   const handleResend = () => {
-    if (!canResend) return;
+    if (!canResend && state !== 'EXPIRED' && state !== 'ERROR') return;
     setState('RESENDING');
-    setTimeout(() => {
+    if (resendTimerRef.current !== null) {
+      window.clearTimeout(resendTimerRef.current);
+    }
+    resendTimerRef.current = window.setTimeout(() => {
       setState('EMAIL_SENT');
       setCountdown(30);
       setCanResend(false);
-    }, 1200);
+    }, 1000);
+  };
+
+  const handleSaveEmail = () => {
+    const trimmed = emailDraft.trim();
+    if (!EMAIL_PATTERN.test(trimmed)) {
+      setEmailError('Enter a valid email address.');
+      return;
+    }
+    setEmail(trimmed);
+    setEmailError(null);
+    setIsEditingEmail(false);
+    setCountdown(30);
+    setCanResend(false);
   };
 
   const handleOpenEmail = () => {
@@ -41,121 +70,136 @@ export function VerifyEmailPage() {
   };
 
   return (
-    <div className="pt-32 pb-24 md:pt-40 md:pb-36 bg-transparent text-[#2B3E2C] dark:text-[#F4FAF3] min-h-screen flex flex-col justify-center relative">
+    <div className="pt-28 pb-20 md:pt-36 md:pb-28 bg-[var(--bg)] text-[var(--ink)] min-h-screen flex flex-col justify-center">
       <div className="max-w-md mx-auto px-4 sm:px-6 w-full">
-        {/* Back Link */}
-        <div className="mb-8 text-center sm:text-left">
+        <div className="mb-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-mono text-[#4D694E] hover:text-[#2B3E2C] transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-mono text-[var(--accent)] hover:underline underline-offset-4 transition-colors min-h-[44px]"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Back to Home</span>
           </Link>
         </div>
 
-        {/* Auth Card Container */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-[#F4E7C5] border border-[#4D694E]/25 shadow-sm text-center relative overflow-hidden">
-          {/* Minimal Animated Email / Verification Visual */}
-          <div className="relative w-20 h-20 mx-auto mb-6 flex items-center justify-center">
-            <div className="absolute inset-0 rounded-full bg-[#4D694E]/15 animate-ping opacity-30" />
-            <div className="w-16 h-16 rounded-2xl bg-[#FFF3D5] border border-[#4D694E]/30 flex items-center justify-center text-[#4D694E] shadow-sm relative z-10">
-              {state === 'VERIFIED' ? (
-                <CheckCircle2 className="w-8 h-8 text-[#4D694E]" />
-              ) : state === 'EXPIRED' || state === 'ERROR' ? (
-                <AlertCircle className="w-8 h-8 text-[#4D694E]" />
-              ) : state === 'RESENDING' ? (
-                <RefreshCw className="w-8 h-8 text-[#4D694E] animate-spin" />
-              ) : (
-                <Mail className="w-8 h-8 text-[#4D694E]" />
-              )}
-            </div>
+        <div className="p-8 sm:p-10 rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)] text-center">
+          <div className="w-14 h-14 rounded-xl bg-[var(--bg)] border border-[var(--border-strong)] flex items-center justify-center text-[var(--accent)] mx-auto mb-6">
+            {state === 'VERIFIED' ? (
+              <CheckCircle2 className="w-7 h-7" aria-hidden="true" />
+            ) : state === 'EXPIRED' || state === 'ERROR' ? (
+              <AlertCircle className="w-7 h-7" aria-hidden="true" />
+            ) : state === 'RESENDING' ? (
+              <RefreshCw className="w-7 h-7 animate-spin" aria-hidden="true" />
+            ) : (
+              <Mail className="w-7 h-7" aria-hidden="true" />
+            )}
           </div>
 
-          {/* Title and Description based on state */}
           {state === 'VERIFIED' ? (
             <>
-              <h1 className="text-2xl sm:text-3xl font-bold font-display text-[#2B3E2C] mb-3">
+              <h1 className="text-2xl sm:text-3xl font-bold font-display text-[var(--ink)] mb-3">
                 Email Verified!
               </h1>
-              <p className="text-sm text-[#2B3E2C]/80 leading-relaxed mb-8">
+              <p className="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed mb-8">
                 Your email has been successfully verified. You can now access your Tantriks AI workspace.
               </p>
               <Link
                 href="/"
-                className="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-full text-xs font-semibold text-[#FFF3D5] bg-[#4D694E] hover:bg-[#364C37] shadow-sm transition-all"
+                className="w-full h-11 inline-flex items-center justify-center px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors"
               >
                 Go to Dashboard
               </Link>
             </>
           ) : state === 'EXPIRED' ? (
             <>
-              <h1 className="text-2xl sm:text-3xl font-bold font-display text-[#2B3E2C] mb-3">
+              <h1 className="text-2xl sm:text-3xl font-bold font-display text-[var(--ink)] mb-3">
                 Verification Link Expired
               </h1>
-              <p className="text-sm text-[#2B3E2C]/80 leading-relaxed mb-8">
+              <p className="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed mb-8">
                 The verification token has expired for security reasons. Please request a new link to continue.
               </p>
               <button
+                type="button"
                 onClick={handleResend}
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs font-semibold text-[#FFF3D5] bg-[#4D694E] hover:bg-[#364C37] shadow-sm transition-all"
+                className="w-full h-11 inline-flex items-center justify-center gap-2 px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
               >
-                <Send className="w-3.5 h-3.5" />
+                <Send className="w-4 h-4" aria-hidden="true" />
                 <span>Request New Link</span>
               </button>
             </>
           ) : state === 'ERROR' ? (
             <>
-              <h1 className="text-2xl sm:text-3xl font-bold font-display text-[#2B3E2C] mb-3">
+              <h1 className="text-2xl sm:text-3xl font-bold font-display text-[var(--ink)] mb-3">
                 Verification Error
               </h1>
-              <p className="text-sm text-[#2B3E2C]/80 leading-relaxed mb-8">
+              <p className="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed mb-8">
                 We were unable to verify this token. Please ensure you clicked the latest link in your email.
               </p>
               <button
+                type="button"
                 onClick={handleResend}
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs font-semibold text-[#FFF3D5] bg-[#4D694E] hover:bg-[#364C37] shadow-sm transition-all"
+                className="w-full h-11 inline-flex items-center justify-center gap-2 px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
               >
-                <RefreshCw className="w-3.5 h-3.5" />
+                <RefreshCw className="w-4 h-4" aria-hidden="true" />
                 <span>Try Again</span>
               </button>
             </>
           ) : (
             <>
-              <h1 className="text-2xl sm:text-3xl font-bold font-display text-[#2B3E2C] mb-3">
+              <h1 className="text-2xl sm:text-3xl font-bold font-display text-[var(--ink)] mb-3">
                 Verify your email
               </h1>
-              <p className="text-sm text-[#2B3E2C]/80 leading-relaxed mb-3">
+              <p className="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed mb-4">
                 We&apos;ve sent a verification link to your email address. Please check your inbox to continue.
               </p>
 
               {/* Email Address Display / Change */}
               <div className="mb-6">
                 {isEditingEmail ? (
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl bg-[#FFF3D5] border border-[#4D694E]/30 text-xs text-[#2B3E2C] focus:outline-none focus:ring-1 focus:ring-[#4D694E]"
-                    />
-                    <button
-                      onClick={() => {
-                        setIsEditingEmail(false);
-                        setCountdown(30);
-                        setCanResend(false);
-                      }}
-                      className="px-3 py-2 bg-[#4D694E] text-[#FFF3D5] rounded-xl text-xs font-semibold"
-                    >
-                      <Check className="w-3.5 h-3.5" />
-                    </button>
+                  <div className="space-y-2 text-left">
+                    <label htmlFor="verify-email-input" className="block text-xs font-mono text-[var(--ink-muted)]">
+                      Email address
+                    </label>
+                    <div className="flex items-center gap-2">
+                      <input
+                        id="verify-email-input"
+                        type="email"
+                        autoComplete="email"
+                        value={emailDraft}
+                        aria-invalid={Boolean(emailError)}
+                        aria-describedby={emailError ? 'verify-email-error' : undefined}
+                        onChange={(e) => {
+                          setEmailDraft(e.target.value);
+                          if (emailError) setEmailError(null);
+                        }}
+                        className="w-full h-11 px-3 rounded-lg bg-[var(--bg)] border border-[var(--border-strong)] text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--accent)]"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleSaveEmail}
+                        aria-label="Save email address"
+                        className="h-11 px-4 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] rounded-lg text-sm font-semibold cursor-pointer shrink-0"
+                      >
+                        <Check className="w-4 h-4" />
+                      </button>
+                    </div>
+                    {emailError && (
+                      <p id="verify-email-error" role="alert" className="text-xs text-[var(--danger-ink)]">
+                        {emailError}
+                      </p>
+                    )}
                   </div>
                 ) : (
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FFF3D5] border border-[#4D694E]/20 text-xs font-mono text-[#2B3E2C]">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[var(--bg)] border border-[var(--border-strong)] text-xs font-mono text-[var(--ink)]">
                     <span>{email}</span>
                     <button
-                      onClick={() => setIsEditingEmail(true)}
-                      className="text-[11px] text-[#4D694E] underline hover:text-[#2B3E2C]"
+                      type="button"
+                      onClick={() => {
+                        setEmailDraft(email);
+                        setEmailError(null);
+                        setIsEditingEmail(true);
+                      }}
+                      className="text-xs text-[var(--accent)] underline underline-offset-4 cursor-pointer"
                     >
                       Change
                     </button>
@@ -163,29 +207,29 @@ export function VerifyEmailPage() {
                 )}
               </div>
 
-              {/* Primary Action: Open Email */}
               <div className="space-y-3">
                 <button
+                  type="button"
                   onClick={handleOpenEmail}
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs font-semibold text-[#FFF3D5] bg-[#4D694E] hover:bg-[#364C37] shadow-sm transition-all"
+                  className="w-full h-11 inline-flex items-center justify-center gap-2 px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
                 >
-                  <Mail className="w-4 h-4" />
+                  <Mail className="w-4 h-4" aria-hidden="true" />
                   <span>Open Email</span>
                 </button>
 
-                {/* Resend Action with Countdown */}
                 <button
+                  type="button"
                   onClick={handleResend}
                   disabled={!canResend || state === 'RESENDING'}
-                  className={`w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs font-medium border transition-all ${
-                    canResend
-                      ? 'bg-[#FFF3D5] text-[#2B3E2C] border-[#4D694E]/30 hover:border-[#4D694E]'
-                      : 'bg-[#FFF3D5]/50 text-[#2B3E2C]/50 border-[#4D694E]/15 cursor-not-allowed'
+                  className={`w-full h-11 inline-flex items-center justify-center gap-2 px-6 rounded-[2px] text-sm font-medium border transition-colors ${
+                    canResend && state !== 'RESENDING'
+                      ? 'bg-[var(--bg)] text-[var(--ink)] border-[var(--border-strong)] hover:border-[var(--accent)] cursor-pointer'
+                      : 'bg-[var(--bg)]/50 text-[var(--ink-muted)] border-[var(--border)] cursor-not-allowed'
                   }`}
                 >
                   {state === 'RESENDING' ? (
                     <>
-                      <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                      <RefreshCw className="w-4 h-4 animate-spin" aria-hidden="true" />
                       <span>Sending link...</span>
                     </>
                   ) : canResend ? (
@@ -198,20 +242,21 @@ export function VerifyEmailPage() {
             </>
           )}
 
-          {/* Developer / QA State Previewer Bar */}
-          <div className="mt-8 pt-6 border-t border-[#4D694E]/20 text-left">
-            <div className="text-[10px] font-mono uppercase tracking-wider text-[#2B3E2C]/60 mb-2">
+          {/* State Previewer Bar */}
+          <div className="mt-8 pt-6 border-t border-[var(--border)] text-left">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-[var(--ink-muted)] mb-2">
               Preview UI State:
             </div>
             <div className="flex flex-wrap gap-1.5">
               {(['DEFAULT', 'RESENDING', 'VERIFIED', 'EXPIRED', 'ERROR'] as VerifyState[]).map((s) => (
                 <button
                   key={s}
+                  type="button"
                   onClick={() => setState(s)}
-                  className={`px-2 py-1 rounded text-[10px] font-mono transition-colors ${
+                  className={`px-2.5 py-1.5 rounded-md text-[11px] font-mono transition-colors cursor-pointer ${
                     state === s
-                      ? 'bg-[#4D694E] text-[#FFF3D5] font-bold'
-                      : 'bg-[#FFF3D5] text-[#2B3E2C]/70 hover:bg-[#EBDDB6]'
+                      ? 'bg-[var(--accent)] text-[var(--accent-ink)] font-bold'
+                      : 'bg-[var(--bg)] text-[var(--ink-muted)] border border-[var(--border)] hover:text-[var(--ink)]'
                   }`}
                 >
                   {s}

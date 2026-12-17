@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { usePageMetadata } from '../hooks/usePageMetadata';
 import {
   KeyRound,
@@ -26,6 +26,8 @@ type ResetStatus =
   | 'WEAK_PASSWORD'
   | 'SERVER_ERROR';
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function ResetPasswordPage() {
   usePageMetadata(
     'Reset Password',
@@ -38,6 +40,15 @@ export function ResetPasswordPage() {
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const submitTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (submitTimerRef.current !== null) {
+        window.clearTimeout(submitTimerRef.current);
+      }
+    };
+  }, []);
 
   // Requirements checks
   const hasMinLength = newPassword.length >= 8;
@@ -48,15 +59,16 @@ export function ResetPasswordPage() {
 
   const handleRequestSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || !email.includes('@')) {
+    if (!EMAIL_PATTERN.test(email.trim())) {
       setStatus('INVALID_EMAIL');
       return;
     }
 
     setStatus('LOADING');
-    setTimeout(() => {
+    if (submitTimerRef.current !== null) window.clearTimeout(submitTimerRef.current);
+    submitTimerRef.current = window.setTimeout(() => {
       setStatus('SUCCESS');
-    }, 1200);
+    }, 1000);
   };
 
   const handleTokenSubmit = (e: React.FormEvent) => {
@@ -71,53 +83,50 @@ export function ResetPasswordPage() {
     }
 
     setStatus('LOADING');
-    setTimeout(() => {
+    if (submitTimerRef.current !== null) window.clearTimeout(submitTimerRef.current);
+    submitTimerRef.current = window.setTimeout(() => {
       setStatus('SUCCESS');
-    }, 1200);
+    }, 1000);
   };
 
   return (
-    <div className="pt-32 pb-24 md:pt-40 md:pb-36 bg-transparent text-[#2B3E2C] dark:text-[#F4FAF3] min-h-screen flex flex-col justify-center relative">
+    <div className="pt-28 pb-20 md:pt-36 md:pb-28 bg-[var(--bg)] text-[var(--ink)] min-h-screen flex flex-col justify-center">
       <div className="max-w-md mx-auto px-4 sm:px-6 w-full">
-        {/* Back Link */}
-        <div className="mb-8 text-center sm:text-left">
+        <div className="mb-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-mono text-[#4D694E] hover:text-[#2B3E2C] transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-mono text-[var(--accent)] hover:underline underline-offset-4 transition-colors min-h-[44px]"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Back to Home</span>
           </Link>
         </div>
 
-        {/* Card Container */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-[#F4E7C5] border border-[#4D694E]/25 shadow-sm relative overflow-hidden">
-          {/* Top Icon Badge */}
-          <div className="w-14 h-14 rounded-2xl bg-[#FFF3D5] border border-[#4D694E]/30 flex items-center justify-center text-[#4D694E] shadow-sm mb-6 mx-auto">
+        <div className="p-8 sm:p-10 rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)]">
+          <div className="w-14 h-14 rounded-xl bg-[var(--bg)] border border-[var(--border-strong)] flex items-center justify-center text-[var(--accent)] mb-6 mx-auto">
             {status === 'SUCCESS' ? (
-              <CheckCircle2 className="w-7 h-7 text-[#4D694E]" />
+              <CheckCircle2 className="w-7 h-7" aria-hidden="true" />
             ) : mode === 'TOKEN' ? (
-              <Lock className="w-7 h-7 text-[#4D694E]" />
+              <Lock className="w-7 h-7" aria-hidden="true" />
             ) : (
-              <KeyRound className="w-7 h-7 text-[#4D694E]" />
+              <KeyRound className="w-7 h-7" aria-hidden="true" />
             )}
           </div>
 
-          {/* Mode 1: REQUEST RESET LINK */}
           {mode === 'REQUEST' && (
             <>
               {status === 'SUCCESS' ? (
-                <div className="text-center">
-                  <h1 className="text-2xl sm:text-3xl font-bold font-display text-[#2B3E2C] mb-3">
+                <div className="text-center" role="status">
+                  <h1 className="text-2xl sm:text-3xl font-bold font-display text-[var(--ink)] mb-3">
                     Check your inbox
                   </h1>
-                  <p className="text-sm text-[#2B3E2C]/80 leading-relaxed mb-6">
+                  <p className="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed mb-6">
                     We&apos;ve sent a password reset link to{' '}
-                    <span className="font-semibold text-[#2B3E2C]">{email || 'your email address'}</span>.
+                    <span className="font-semibold text-[var(--ink)]">{email || 'your email address'}</span>.
                   </p>
                   <Link
                     href="/"
-                    className="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-full text-xs font-semibold text-[#FFF3D5] bg-[#4D694E] hover:bg-[#364C37] shadow-sm transition-all"
+                    className="w-full h-11 inline-flex items-center justify-center px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors"
                   >
                     Back to Sign In
                   </Link>
@@ -125,46 +134,57 @@ export function ResetPasswordPage() {
               ) : (
                 <>
                   <div className="text-center mb-6">
-                    <h1 className="text-2xl sm:text-3xl font-bold font-display text-[#2B3E2C] mb-2">
+                    <h1 className="text-2xl sm:text-3xl font-bold font-display text-[var(--ink)] mb-2">
                       Reset your password
                     </h1>
-                    <p className="text-sm text-[#2B3E2C]/80 leading-relaxed">
+                    <p className="text-sm text-[var(--ink-muted)] leading-relaxed">
                       Enter the email address associated with your account and we&apos;ll send you a link to reset your password.
                     </p>
                   </div>
 
                   {status === 'INVALID_EMAIL' && (
-                    <div className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center gap-2 text-xs text-red-900">
-                      <AlertCircle className="w-4 h-4 shrink-0 text-red-700" />
+                    <div
+                      id="reset-email-error"
+                      role="alert"
+                      className="mb-4 p-3 rounded-lg bg-[var(--danger-bg)] border border-[var(--danger-border)] flex items-center gap-2 text-xs text-[var(--danger-ink)]"
+                    >
+                      <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>Please provide a valid email address.</span>
                     </div>
                   )}
 
                   {status === 'SERVER_ERROR' && (
-                    <div className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center gap-2 text-xs text-red-900">
-                      <AlertCircle className="w-4 h-4 shrink-0 text-red-700" />
+                    <div
+                      role="alert"
+                      className="mb-4 p-3 rounded-lg bg-[var(--danger-bg)] border border-[var(--danger-border)] flex items-center gap-2 text-xs text-[var(--danger-ink)]"
+                    >
+                      <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>An unexpected server error occurred. Please try again.</span>
                     </div>
                   )}
 
-                  <form onSubmit={handleRequestSubmit} className="space-y-4">
+                  <form onSubmit={handleRequestSubmit} noValidate className="space-y-4">
                     <div>
-                      <label className="block text-xs font-mono font-medium text-[#2B3E2C]/80 mb-1.5">
+                      <label htmlFor="reset-email" className="block text-xs font-mono font-semibold text-[var(--ink-secondary)] mb-1.5">
                         Email address
                       </label>
                       <div className="relative">
                         <input
+                          id="reset-email"
                           type="email"
                           required
+                          autoComplete="email"
                           value={email}
+                          aria-invalid={status === 'INVALID_EMAIL'}
+                          aria-describedby={status === 'INVALID_EMAIL' ? 'reset-email-error' : undefined}
                           onChange={(e) => {
                             setEmail(e.target.value);
                             if (status === 'INVALID_EMAIL') setStatus('IDLE');
                           }}
                           placeholder="name@company.com"
-                          className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#FFF3D5] border border-[#4D694E]/30 text-xs text-[#2B3E2C] placeholder-[#2B3E2C]/40 focus:outline-none focus:ring-2 focus:ring-[#4D694E]"
+                          className="w-full h-11 pl-10 pr-4 rounded-lg bg-[var(--bg)] border border-[var(--border-strong)] text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent)]"
                         />
-                        <Mail className="w-4 h-4 text-[#4D694E] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                        <Mail className="w-4 h-4 text-[var(--accent)] absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
                       </div>
                     </div>
 
@@ -172,7 +192,7 @@ export function ResetPasswordPage() {
                       type="submit"
                       isLoading={status === 'LOADING'}
                       loadingText="Sending Reset Link..."
-                      className="w-full py-3.5"
+                      className="w-full"
                     >
                       <span>Send Reset Link</span>
                     </LoadingButton>
@@ -182,38 +202,38 @@ export function ResetPasswordPage() {
             </>
           )}
 
-          {/* Mode 2: TOKEN NEW PASSWORD CREATION */}
           {mode === 'TOKEN' && (
             <>
               {status === 'EXPIRED_TOKEN' ? (
                 <div className="text-center">
-                  <h1 className="text-2xl font-bold font-display text-[#2B3E2C] mb-2">
+                  <h1 className="text-2xl font-bold font-display text-[var(--ink)] mb-2">
                     Reset Link Expired
                   </h1>
-                  <p className="text-sm text-[#2B3E2C]/80 leading-relaxed mb-6">
+                  <p className="text-sm text-[var(--ink-muted)] leading-relaxed mb-6">
                     This password reset link is invalid or has expired. Please request a new one.
                   </p>
                   <button
+                    type="button"
                     onClick={() => {
                       setMode('REQUEST');
                       setStatus('IDLE');
                     }}
-                    className="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-full text-xs font-semibold text-[#FFF3D5] bg-[#4D694E] hover:bg-[#364C37] shadow-sm transition-all"
+                    className="w-full h-11 inline-flex items-center justify-center px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
                   >
                     Request New Link
                   </button>
                 </div>
               ) : status === 'SUCCESS' ? (
-                <div className="text-center">
-                  <h1 className="text-2xl font-bold font-display text-[#2B3E2C] mb-2">
+                <div className="text-center" role="status">
+                  <h1 className="text-2xl font-bold font-display text-[var(--ink)] mb-2">
                     Password Updated!
                   </h1>
-                  <p className="text-sm text-[#2B3E2C]/80 leading-relaxed mb-6">
+                  <p className="text-sm text-[var(--ink-muted)] leading-relaxed mb-6">
                     Your password has been reset successfully. You can now sign in with your new credentials.
                   </p>
                   <Link
                     href="/"
-                    className="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-full text-xs font-semibold text-[#FFF3D5] bg-[#4D694E] hover:bg-[#364C37] shadow-sm transition-all"
+                    className="w-full h-11 inline-flex items-center justify-center px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors"
                   >
                     Back to Sign In
                   </Link>
@@ -221,46 +241,61 @@ export function ResetPasswordPage() {
               ) : (
                 <>
                   <div className="text-center mb-6">
-                    <h1 className="text-2xl font-bold font-display text-[#2B3E2C] mb-2">
+                    <h1 className="text-2xl font-bold font-display text-[var(--ink)] mb-2">
                       Create a new password
                     </h1>
-                    <p className="text-sm text-[#2B3E2C]/80 leading-relaxed">
+                    <p className="text-sm text-[var(--ink-muted)] leading-relaxed">
                       Choose a secure password to protect your account.
                     </p>
                   </div>
 
                   {status === 'PASSWORD_MISMATCH' && (
-                    <div className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center gap-2 text-xs text-red-900">
-                      <AlertCircle className="w-4 h-4 shrink-0 text-red-700" />
+                    <div
+                      id="reset-password-error"
+                      role="alert"
+                      className="mb-4 p-3 rounded-lg bg-[var(--danger-bg)] border border-[var(--danger-border)] flex items-center gap-2 text-xs text-[var(--danger-ink)]"
+                    >
+                      <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>Passwords do not match. Please verify both fields.</span>
                     </div>
                   )}
 
                   {status === 'WEAK_PASSWORD' && (
-                    <div className="mb-4 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center gap-2 text-xs text-amber-900">
-                      <AlertCircle className="w-4 h-4 shrink-0 text-amber-700" />
+                    <div
+                      id="reset-password-error"
+                      role="alert"
+                      className="mb-4 p-3 rounded-lg bg-[var(--warning-bg)] border border-[var(--warning-border)] flex items-center gap-2 text-xs text-[var(--warning-ink)]"
+                    >
+                      <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>Please meet all password requirements below.</span>
                     </div>
                   )}
 
-                  <form onSubmit={handleTokenSubmit} className="space-y-4">
+                  <form onSubmit={handleTokenSubmit} noValidate className="space-y-4">
                     <div>
-                      <label className="block text-xs font-mono font-medium text-[#2B3E2C]/80 mb-1.5">
+                      <label htmlFor="new-password" className="block text-xs font-mono font-semibold text-[var(--ink-secondary)] mb-1.5">
                         New password
                       </label>
                       <div className="relative">
                         <input
+                          id="new-password"
                           type={showPassword ? 'text' : 'password'}
                           required
+                          autoComplete="new-password"
                           value={newPassword}
-                          onChange={(e) => setNewPassword(e.target.value)}
+                          aria-invalid={status === 'WEAK_PASSWORD'}
+                          onChange={(e) => {
+                            setNewPassword(e.target.value);
+                            if (status === 'WEAK_PASSWORD' || status === 'PASSWORD_MISMATCH') setStatus('IDLE');
+                          }}
                           placeholder="At least 8 characters"
-                          className="w-full pl-4 pr-10 py-3 rounded-xl bg-[#FFF3D5] border border-[#4D694E]/30 text-xs text-[#2B3E2C] focus:outline-none focus:ring-2 focus:ring-[#4D694E]"
+                          className="w-full h-11 pl-4 pr-11 rounded-lg bg-[var(--bg)] border border-[var(--border-strong)] text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--accent)]"
                         />
                         <button
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
-                          className="absolute right-3 top-1/2 -translate-y-1/2 text-[#4D694E]"
+                          aria-label={showPassword ? 'Hide password' : 'Show password'}
+                          className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-[var(--accent)] cursor-pointer"
                         >
                           {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                         </button>
@@ -268,35 +303,41 @@ export function ResetPasswordPage() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-mono font-medium text-[#2B3E2C]/80 mb-1.5">
+                      <label htmlFor="confirm-password" className="block text-xs font-mono font-semibold text-[var(--ink-secondary)] mb-1.5">
                         Confirm new password
                       </label>
                       <input
+                        id="confirm-password"
                         type={showPassword ? 'text' : 'password'}
                         required
+                        autoComplete="new-password"
                         value={confirmPassword}
-                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        aria-invalid={status === 'PASSWORD_MISMATCH'}
+                        onChange={(e) => {
+                          setConfirmPassword(e.target.value);
+                          if (status === 'PASSWORD_MISMATCH') setStatus('IDLE');
+                        }}
                         placeholder="Re-enter your password"
-                        className="w-full px-4 py-3 rounded-xl bg-[#FFF3D5] border border-[#4D694E]/30 text-xs text-[#2B3E2C] focus:outline-none focus:ring-2 focus:ring-[#4D694E]"
+                        className="w-full h-11 px-4 rounded-lg bg-[var(--bg)] border border-[var(--border-strong)] text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--accent)]"
                       />
                     </div>
 
                     {/* Password Strength Checklist */}
-                    <div className="p-4 rounded-xl bg-[#FFF3D5] border border-[#4D694E]/20 space-y-1.5 text-[11px] font-mono">
-                      <div className={`flex items-center gap-1.5 ${hasMinLength ? 'text-[#4D694E] font-semibold' : 'text-[#2B3E2C]/60'}`}>
-                        <Check className="w-3.5 h-3.5" />
+                    <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--border)] space-y-1.5 text-xs font-mono">
+                      <div className={`flex items-center gap-2 ${hasMinLength ? 'text-[var(--accent)] font-semibold' : 'text-[var(--ink-muted)]'}`}>
+                        <Check className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>At least 8 characters</span>
                       </div>
-                      <div className={`flex items-center gap-1.5 ${hasUppercase ? 'text-[#4D694E] font-semibold' : 'text-[#2B3E2C]/60'}`}>
-                        <Check className="w-3.5 h-3.5" />
+                      <div className={`flex items-center gap-2 ${hasUppercase ? 'text-[var(--accent)] font-semibold' : 'text-[var(--ink-muted)]'}`}>
+                        <Check className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>One uppercase letter</span>
                       </div>
-                      <div className={`flex items-center gap-1.5 ${hasNumber ? 'text-[#4D694E] font-semibold' : 'text-[#2B3E2C]/60'}`}>
-                        <Check className="w-3.5 h-3.5" />
+                      <div className={`flex items-center gap-2 ${hasNumber ? 'text-[var(--accent)] font-semibold' : 'text-[var(--ink-muted)]'}`}>
+                        <Check className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>One number</span>
                       </div>
-                      <div className={`flex items-center gap-1.5 ${hasSpecial ? 'text-[#4D694E] font-semibold' : 'text-[#2B3E2C]/60'}`}>
-                        <Check className="w-3.5 h-3.5" />
+                      <div className={`flex items-center gap-2 ${hasSpecial ? 'text-[var(--accent)] font-semibold' : 'text-[var(--ink-muted)]'}`}>
+                        <Check className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>One special symbol</span>
                       </div>
                     </div>
@@ -305,7 +346,7 @@ export function ResetPasswordPage() {
                       type="submit"
                       isLoading={status === 'LOADING'}
                       loadingText="Updating Password..."
-                      className="w-full py-3.5"
+                      className="w-full"
                     >
                       <span>Update Password</span>
                     </LoadingButton>
@@ -315,43 +356,65 @@ export function ResetPasswordPage() {
             </>
           )}
 
-          {/* QA Mode Switcher Bar */}
-          <div className="mt-8 pt-6 border-t border-[#4D694E]/20 text-left">
-            <div className="text-[10px] font-mono uppercase tracking-wider text-[#2B3E2C]/60 mb-2">
+          {/* Mode Switcher Bar */}
+          <div className="mt-8 pt-6 border-t border-[var(--border)] text-left">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-[var(--ink-muted)] mb-2">
               Preview Mode &amp; State:
             </div>
             <div className="flex flex-wrap gap-1.5">
               <button
+                type="button"
                 onClick={() => {
                   setMode('REQUEST');
                   setStatus('IDLE');
                 }}
-                className={`px-2 py-1 rounded text-[10px] font-mono ${
-                  mode === 'REQUEST' ? 'bg-[#4D694E] text-[#FFF3D5]' : 'bg-[#FFF3D5] text-[#2B3E2C]'
+                className={`px-2.5 py-1.5 rounded-md text-[11px] font-mono cursor-pointer ${
+                  mode === 'REQUEST' && status !== 'EXPIRED_TOKEN' && status !== 'SERVER_ERROR'
+                    ? 'bg-[var(--accent)] text-[var(--accent-ink)] font-bold'
+                    : 'bg-[var(--bg)] text-[var(--ink-muted)] border border-[var(--border)]'
                 }`}
               >
                 Request View
               </button>
               <button
+                type="button"
                 onClick={() => {
                   setMode('TOKEN');
                   setStatus('IDLE');
                 }}
-                className={`px-2 py-1 rounded text-[10px] font-mono ${
-                  mode === 'TOKEN' ? 'bg-[#4D694E] text-[#FFF3D5]' : 'bg-[#FFF3D5] text-[#2B3E2C]'
+                className={`px-2.5 py-1.5 rounded-md text-[11px] font-mono cursor-pointer ${
+                  mode === 'TOKEN' && status !== 'EXPIRED_TOKEN'
+                    ? 'bg-[var(--accent)] text-[var(--accent-ink)] font-bold'
+                    : 'bg-[var(--bg)] text-[var(--ink-muted)] border border-[var(--border)]'
                 }`}
               >
                 Token View
               </button>
               <button
-                onClick={() => setStatus('EXPIRED_TOKEN')}
-                className="px-2 py-1 rounded text-[10px] font-mono bg-[#FFF3D5] text-[#2B3E2C]"
+                type="button"
+                onClick={() => {
+                  setMode('TOKEN');
+                  setStatus('EXPIRED_TOKEN');
+                }}
+                className={`px-2.5 py-1.5 rounded-md text-[11px] font-mono cursor-pointer ${
+                  status === 'EXPIRED_TOKEN'
+                    ? 'bg-[var(--accent)] text-[var(--accent-ink)] font-bold'
+                    : 'bg-[var(--bg)] text-[var(--ink-muted)] border border-[var(--border)]'
+                }`}
               >
                 Expired
               </button>
               <button
-                onClick={() => setStatus('SERVER_ERROR')}
-                className="px-2 py-1 rounded text-[10px] font-mono bg-[#FFF3D5] text-[#2B3E2C]"
+                type="button"
+                onClick={() => {
+                  setMode('REQUEST');
+                  setStatus('SERVER_ERROR');
+                }}
+                className={`px-2.5 py-1.5 rounded-md text-[11px] font-mono cursor-pointer ${
+                  status === 'SERVER_ERROR'
+                    ? 'bg-[var(--accent)] text-[var(--accent-ink)] font-bold'
+                    : 'bg-[var(--bg)] text-[var(--ink-muted)] border border-[var(--border)]'
+                }`}
               >
                 Server Error
               </button>

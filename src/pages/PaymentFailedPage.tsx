@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import { usePageMetadata } from '../hooks/usePageMetadata';
-import { AlertOctagon, RotateCcw, Mail, ArrowLeft, Shield } from 'lucide-react';
+import { AlertOctagon, RotateCcw, Mail, ArrowLeft, Shield, CheckCircle2 } from 'lucide-react';
 import { Link } from '../router/Link';
 import { LoadingButton } from '../components/loading/LoadingButton';
 
@@ -50,126 +50,144 @@ export function PaymentFailedPage() {
 
   const [reason, setReason] = useState<PaymentErrorReason>('FAILED');
   const [retrying, setRetrying] = useState(false);
+  const [retryStatus, setRetryStatus] = useState<string | null>(null);
+  const retryTimerRef = useRef<number | null>(null);
+
+  const referenceId = useMemo(
+    () => `TX-${Math.floor(100000 + Math.random() * 900000)}`,
+    []
+  );
+
+  useEffect(() => {
+    return () => {
+      if (retryTimerRef.current !== null) {
+        window.clearTimeout(retryTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleRetry = () => {
     setRetrying(true);
-    setTimeout(() => {
+    setRetryStatus(null);
+    if (retryTimerRef.current !== null) window.clearTimeout(retryTimerRef.current);
+    retryTimerRef.current = window.setTimeout(() => {
       setRetrying(false);
-      alert('Redirecting to the secure checkout portal...');
-    }, 1200);
+      setRetryStatus(
+        'Payment session check complete. Please contact info@tantriks.co.in if you need a fresh checkout link.'
+      );
+    }, 1000);
   };
 
   const current = REASON_DETAILS[reason];
 
   return (
-    <div className="pt-32 pb-24 md:pt-40 md:pb-36 bg-transparent text-[#2B3E2C] dark:text-[#F4FAF3] min-h-screen flex flex-col justify-center relative overflow-hidden">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-[#4D694E]/15 dark:bg-[#82D173]/15 blur-[140px] pointer-events-none rounded-full" />
-
-      <div className="max-w-xl mx-auto px-4 sm:px-6 text-center relative z-10 w-full">
-        {/* Back Link */}
-        <div className="mb-8 text-left">
+    <div className="pt-28 pb-20 md:pt-36 md:pb-28 bg-[var(--bg)] text-[var(--ink)] min-h-screen flex flex-col justify-center">
+      <div className="max-w-xl mx-auto px-4 sm:px-6 text-center w-full">
+        <div className="mb-6 text-left">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-mono text-[#4D694E] hover:text-[#2B3E2C] transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-mono text-[var(--accent)] hover:underline underline-offset-4 transition-colors min-h-[44px]"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Back to Home</span>
           </Link>
         </div>
 
-        {/* Card Container */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-[#F4E7C5] border border-[#4D694E]/30 shadow-sm relative">
-          {/* Large Geometric '!' Visual */}
-          <div className="relative w-24 h-24 mx-auto mb-6 flex items-center justify-center">
-            <div className="w-20 h-20 rounded-3xl bg-[#FFF3D5] border border-[#4D694E]/30 flex items-center justify-center text-[#4D694E] shadow-sm relative">
-              <span className="text-4xl font-mono font-bold text-[#4D694E]">!</span>
-            </div>
-            <div className="absolute -bottom-1 -right-1 p-1 rounded-full bg-[#2B3E2C] text-[#FFF3D5]">
-              <AlertOctagon className="w-4 h-4 text-[#FFF3D5]" />
-            </div>
+        <div className="p-8 sm:p-10 rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)]">
+          <div className="w-16 h-16 rounded-2xl bg-[var(--bg)] border border-[var(--border-strong)] flex items-center justify-center text-[var(--accent)] mx-auto mb-6">
+            <AlertOctagon className="w-8 h-8" aria-hidden="true" />
           </div>
 
-          {/* Headline */}
-          <h1 className="text-2xl sm:text-3xl font-bold font-display tracking-tight text-[#2B3E2C] mb-3">
+          <h1 className="text-2xl sm:text-3xl font-bold font-display tracking-tight text-[var(--ink)] mb-3">
             {current.title}
           </h1>
 
-          {/* Description */}
-          <p className="text-sm sm:text-base text-[#2B3E2C]/80 leading-relaxed mb-4">
+          <p className="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed mb-4">
             We couldn&apos;t process your payment. Please check your payment details and try again.
           </p>
 
-          <p className="text-xs text-[#2B3E2C]/70 mb-6 bg-[#FFF3D5] p-3 rounded-xl border border-[#4D694E]/20">
+          <p className="text-sm text-[var(--ink-muted)] mb-6 bg-[var(--bg)] p-3.5 rounded-xl border border-[var(--border)]">
             {current.hint}
           </p>
 
-          {/* Transaction Metadata Box (Zero sensitive card numbers) */}
-          <div className="p-4 rounded-xl bg-[#FFF3D5] border border-[#4D694E]/25 text-left mb-6 font-mono text-xs text-[#2B3E2C]/80 space-y-1.5">
-            <div className="flex justify-between">
-              <span className="text-[#2B3E2C]/60">Error Code:</span>
-              <span className="font-semibold text-[#4D694E]">{current.code}</span>
+          {/* Transaction Metadata Box */}
+          <div className="p-4 rounded-xl bg-[var(--bg)] border border-[var(--border-strong)] text-left mb-6 font-mono text-xs text-[var(--ink-secondary)] space-y-2">
+            <div className="flex justify-between gap-2">
+              <span className="text-[var(--ink-muted)]">Error Code:</span>
+              <span className="font-semibold text-[var(--accent)]">{current.code}</span>
             </div>
-            <div className="flex justify-between">
-              <span className="text-[#2B3E2C]/60">Status:</span>
-              <span className="text-amber-800 font-semibold">Declined / Uncaptured</span>
+            <div className="flex justify-between gap-2">
+              <span className="text-[var(--ink-muted)]">Status:</span>
+              <span className="text-[var(--warning-ink)] font-semibold">Declined / Uncaptured</span>
             </div>
-            <div className="flex justify-between">
-              <span className="text-[#2B3E2C]/60">Reference ID:</span>
-              <span>TX-{Math.floor(100000 + Math.random() * 900000)}</span>
+            <div className="flex justify-between gap-2">
+              <span className="text-[var(--ink-muted)]">Reference ID:</span>
+              <span>{referenceId}</span>
             </div>
           </div>
 
-          {/* Action Buttons */}
+          {retryStatus && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="mb-6 p-3.5 rounded-xl bg-[var(--accent-soft)] border border-[var(--border-strong)] text-xs text-[var(--ink)] flex items-start gap-2 text-left"
+            >
+              <CheckCircle2 className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" aria-hidden="true" />
+              <span>{retryStatus}</span>
+            </div>
+          )}
+
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
             <LoadingButton
               onClick={handleRetry}
               isLoading={retrying}
               loadingText="Connecting..."
-              className="w-full sm:w-auto flex-1 py-3.5"
+              className="w-full sm:w-auto flex-1"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <RotateCcw className="w-4 h-4" aria-hidden="true" />
               <span>Try Again</span>
             </LoadingButton>
 
             <a
-              href="mailto:tantriksai2026@gmail.com"
-              className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs font-medium text-[#2B3E2C] bg-[#FFF3D5] hover:bg-[#EBDDB6] border border-[#4D694E]/30 transition-all"
+              href="mailto:info@tantriks.co.in"
+              className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 h-11 px-6 rounded-[2px] text-sm font-semibold text-[var(--ink)] bg-[var(--bg)] hover:bg-[var(--surface-subtle)] border border-[var(--border-strong)] transition-colors"
             >
-              <Mail className="w-3.5 h-3.5 text-[#4D694E]" />
+              <Mail className="w-4 h-4 text-[var(--accent)]" aria-hidden="true" />
               <span>Contact Support</span>
             </a>
           </div>
 
-          {/* Support Reassurance Statement */}
-          <p className="text-xs text-[#2B3E2C]/75 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed">
             If the problem continues, please contact our support team at{' '}
-            <a href="mailto:tantriksai2026@gmail.com" className="text-[#4D694E] underline font-semibold">
-              tantriksai2026@gmail.com
+            <a href="mailto:info@tantriks.co.in" className="text-[var(--accent)] underline underline-offset-4 font-semibold">
+              info@tantriks.co.in
             </a>
             . No funds were debited for this attempt.
           </p>
 
-          {/* Safe Privacy Assurance */}
-          <div className="mt-6 pt-4 border-t border-[#4D694E]/15 flex items-center justify-center gap-2 text-[11px] font-mono text-[#2B3E2C]/60">
-            <Shield className="w-3.5 h-3.5 text-[#4D694E]" />
-            <span>Encrypted payment transmission &bull; Zero credentials stored</span>
+          <div className="mt-6 pt-4 border-t border-[var(--border)] flex items-center justify-center gap-2 text-xs font-mono text-[var(--ink-muted)]">
+            <Shield className="w-4 h-4 text-[var(--accent)]" aria-hidden="true" />
+            <span>Encrypted payment transmission · Zero credentials stored</span>
           </div>
 
-          {/* QA State Switcher Bar */}
-          <div className="mt-6 pt-4 border-t border-[#4D694E]/15 text-left">
-            <div className="text-[10px] font-mono uppercase tracking-wider text-[#2B3E2C]/60 mb-2">
+          <div className="mt-6 pt-4 border-t border-[var(--border)] text-left">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-[var(--ink-muted)] mb-2">
               Preview Error Reason:
             </div>
-            <div className="flex flex-wrap gap-1">
+            <div className="flex flex-wrap gap-1.5">
               {(['FAILED', 'DECLINED', 'NETWORK_ERROR', 'SESSION_EXPIRED', 'CANCELLED'] as PaymentErrorReason[]).map(
                 (r) => (
                   <button
                     key={r}
-                    onClick={() => setReason(r)}
-                    className={`px-2 py-1 rounded text-[10px] font-mono ${
+                    type="button"
+                    onClick={() => {
+                      setReason(r);
+                      setRetryStatus(null);
+                    }}
+                    className={`px-2.5 py-1.5 rounded-md text-[11px] font-mono cursor-pointer ${
                       reason === r
-                        ? 'bg-[#4D694E] text-[#FFF3D5] font-bold'
-                        : 'bg-[#FFF3D5] text-[#2B3E2C]/70 hover:bg-[#EBDDB6]'
+                        ? 'bg-[var(--accent)] text-[var(--accent-ink)] font-bold'
+                        : 'bg-[var(--bg)] text-[var(--ink-muted)] border border-[var(--border)] hover:text-[var(--ink)]'
                     }`}
                   >
                     {r.toLowerCase()}

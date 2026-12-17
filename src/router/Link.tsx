@@ -5,16 +5,19 @@ interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   href: string;
 }
 
-export function Link({ href, children, onClick, className, ...props }: LinkProps) {
+const UNSAFE_PROTOCOL_PATTERN = /^\s*(javascript|data|vbscript):/i;
+
+export function Link({ href, children, onClick, className, target, rel, ...props }: LinkProps) {
   const { navigate } = useRouter();
+  const safeHref = UNSAFE_PROTOCOL_PATTERN.test(href) ? '/' : href;
+  const computedRel = target === '_blank' ? (rel ? `${rel} noopener noreferrer` : 'noopener noreferrer') : rel;
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    // If external link, or modified click (cmd/ctrl/shift), let browser handle it
     if (
-      href.startsWith('http://') ||
-      href.startsWith('https://') ||
-      href.startsWith('mailto:') ||
-      href.startsWith('tel:') ||
+      safeHref.startsWith('http://') ||
+      safeHref.startsWith('https://') ||
+      safeHref.startsWith('mailto:') ||
+      safeHref.startsWith('tel:') ||
       e.ctrlKey ||
       e.metaKey ||
       e.shiftKey ||
@@ -26,11 +29,11 @@ export function Link({ href, children, onClick, className, ...props }: LinkProps
 
     e.preventDefault();
     if (onClick) onClick(e);
-    navigate(href);
+    navigate(safeHref);
   };
 
   return (
-    <a href={href} onClick={handleClick} className={className} {...props}>
+    <a href={safeHref} onClick={handleClick} className={className} target={target} rel={computedRel} {...props}>
       {children}
     </a>
   );

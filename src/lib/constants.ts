@@ -2,219 +2,243 @@ import type { FeatureChapter, EcosystemModule } from '../types';
 
 export const NAV_ITEMS = [
   { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'How We Work', href: '#process' },
-  { label: 'Industries', href: '#industries' },
+  { label: 'Voice AI Product', href: '#product' },
+  { label: 'Ecosystem & n8n', href: '#integrations' },
+  { label: '21-Day Pathway', href: '#pathway' },
   { label: 'Why Tantriks', href: '#why-tantriks' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export const HOW_WE_WORK_STEPS: FeatureChapter[] = [
   {
-    id: 'understand',
-    headline: 'Understand.',
-    tagline: 'Step 01: Deep exploration of your workflows',
-    description: 'We learn how your business works, identify bottlenecks, and understand the problems worth solving before writing a single line of code.',
+    id: 'first-contact',
+    headline: 'First contact',
+    tagline: 'Step 01: Workflow and requirement discovery',
+    description:
+      'We study how your business runs today, map your operational bottlenecks, and define the exact task your voice AI must handle.',
     metrics: [
-      { label: 'Approach', value: 'Bespoke' },
+      { label: 'Timeline', value: 'Days 1 to 3' },
       { label: 'Focus', value: 'Workflows' },
     ],
-    accentColor: '#4D694E',
+    accentColor: '#111111',
   },
   {
-    id: 'design',
-    headline: 'Design.',
-    tagline: 'Step 02: Human-centered architecture',
-    description: 'We design an AI or automation system tailored around your specific workflows, team structure, and operational objectives.',
+    id: 'architect',
+    headline: 'Architect',
+    tagline: 'Step 02: Tailored voice AI and infrastructure',
+    description:
+      'From the speech models to Tantriks Cloud hosting, we design a dedicated voice system built around your exact use case and access rules.',
     metrics: [
-      { label: 'UX Focus', value: 'Human' },
-      { label: 'Structure', value: 'Custom' },
+      { label: 'Architecture', value: 'Dedicated' },
+      { label: 'Hosting', value: 'Tantriks Cloud' },
     ],
-    accentColor: '#2B3E2C',
+    accentColor: '#244A2D',
   },
   {
-    id: 'build',
-    headline: 'Build.',
-    tagline: 'Step 03: Modern engineering & integration',
-    description: 'We engineer and integrate the solution using modern AI, intelligent automation, and robust enterprise software technologies.',
+    id: 'integrate',
+    headline: 'Integrate',
+    tagline: 'Step 03: Ecosystem and n8n automation connectivity',
+    description:
+      'We connect your voice AI to existing applications, APIs, n8n automation flows, and internal processes so every call updates your systems in real time.',
     metrics: [
-      { label: 'Stack', value: 'Modern AI' },
-      { label: 'Security', value: 'Enterprise' },
+      { label: 'Integrations', value: 'n8n + APIs' },
+      { label: 'Sync', value: 'Real time' },
     ],
-    accentColor: '#4D694E',
+    accentColor: '#111111',
   },
   {
-    id: 'deploy',
-    headline: 'Deploy.',
-    tagline: 'Step 04: Seamless environment rollout',
-    description: 'We integrate the system into your existing environment, connect your tools, and make it ready for dependable, real-world use.',
+    id: 'experience',
+    headline: 'Experience',
+    tagline: 'Step 04: Hands-on demonstration before commitment',
+    description:
+      'Prospective clients receive limited-period access to a live demonstration to test voice interactions and evaluate core capabilities firsthand.',
     metrics: [
-      { label: 'Integration', value: 'Direct' },
-      { label: 'Readiness', value: '100%' },
+      { label: 'Access', value: 'Hands-on demo' },
+      { label: 'Period', value: 'Limited trial' },
     ],
-    accentColor: '#364C37',
+    accentColor: '#244A2D',
   },
   {
-    id: 'evolve',
-    headline: 'Evolve.',
-    tagline: 'Step 05: Continuous improvement & scaling',
-    description: 'We continuously improve the system as your requirements, operational workflows, and business grow alongside emerging technology.',
+    id: 'deployment-discussions',
+    headline: '21-day pathway',
+    tagline: 'Step 05: Substantive deployment discussions',
+    description:
+      'We bring prospective clients from initial conversation to substantive deployment discussions within 21 days of first contact.',
     metrics: [
-      { label: 'Adaptability', value: 'Continuous' },
-      { label: 'Scale', value: 'Growing' },
+      { label: 'Pace', value: '21 days' },
+      { label: 'Outcome', value: 'Deployment plan' },
     ],
-    accentColor: '#4D694E',
+    accentColor: '#111111',
   },
 ];
 
-// Alias for backwards compatibility with FeatureStorySticky imports
 export const FEATURE_CHAPTERS = HOW_WE_WORK_STEPS;
 
 export const INDUSTRY_MODULES: EcosystemModule[] = [
   {
-    id: 'healthcare',
-    title: 'Healthcare',
-    category: 'Industry',
-    description: 'Intelligent systems for patient assistance, documentation processing, and administrative clinical workflows.',
-    latency: 'HIPAA-aware',
-    status: 'operational',
-    icon: 'Activity',
-    stats: 'Workflow AI',
-  },
-  {
-    id: 'enterprise-ops',
-    title: 'Enterprise Operations',
-    category: 'Industry',
-    description: 'Automated document understanding, cross-system data extraction, and scalable custom enterprise software.',
-    latency: 'High Scale',
+    id: 'core-apps',
+    title: 'Applications and databases',
+    category: 'Ecosystem',
+    description:
+      'Voice AI runs alongside your CRM, ERP, customer databases, and daily operational software.',
+    latency: 'Real-time sync',
     status: 'operational',
     icon: 'Database',
-    stats: 'Core Systems',
+    stats: 'Core systems',
   },
   {
-    id: 'customer-service',
-    title: 'Customer Service',
-    category: 'Industry',
-    description: 'AI receptionists, intelligent voice assistants, and custom chatbots handling 24/7 client inquiries.',
-    latency: 'Real-Time',
+    id: 'n8n-automation',
+    title: 'n8n workflow automation',
+    category: 'Integration',
+    description:
+      'Use n8n inside the integration stack to connect multi-step automated workflows, background jobs, and cross-system triggers.',
+    latency: 'Event-driven',
     status: 'operational',
     icon: 'Network',
-    stats: 'Voice & Chat',
+    stats: 'n8n pipelines',
   },
   {
-    id: 'business-automation',
-    title: 'Business Automation',
-    category: 'Industry',
-    description: 'n8n workflow pipelines, verification call automation, and intelligent lead qualification systems.',
-    latency: 'End-to-End',
+    id: 'custom-apis',
+    title: 'Custom APIs and webhooks',
+    category: 'Connectivity',
+    description:
+      'Two-way API connections let the voice AI fetch live account records, run transactions, and trigger internal actions during a call.',
+    latency: 'Under 15 ms',
+    status: 'operational',
+    icon: 'Cpu',
+    stats: 'Two-way APIs',
+  },
+  {
+    id: 'tailored-interfaces',
+    title: 'Deep customisation and interfaces',
+    category: 'Customisation',
+    description:
+      'Custom system behavior, conversational tone, web dashboards, and supporting interfaces shaped around your operating environment.',
+    latency: 'Custom fit',
     status: 'operational',
     icon: 'ShieldCheck',
-    stats: 'n8n & Agents',
+    stats: 'Client-specific',
   },
 ];
 
-// Alias for EcosystemSpatial
 export const ECOSYSTEM_MODULES = INDUSTRY_MODULES;
 
 export const WHY_TANTRIKS_DIFFERENTIATORS = [
   {
-    title: 'Custom-Built',
-    description: 'Every system is designed around your unique requirements rather than forcing your business into a generic template.',
-    highlight: 'Bespoke Architecture',
+    title: 'Tailored voice AI',
+    description:
+      'Built around the way your business works instead of forcing your team to adapt to a generic voice product.',
+    highlight: 'Dedicated architecture',
   },
   {
-    title: 'Human-Centered',
-    description: 'Technology should make people\'s work better, not make it harder. We design intelligent systems around real human workflows.',
-    highlight: 'Natural Experience',
+    title: 'Connected to operations',
+    description:
+      'An intelligent voice system wired directly into your existing workflows, databases, and internal processes.',
+    highlight: 'Workflow-integrated',
   },
   {
-    title: 'Intelligent Automation',
-    description: 'We combine AI with automation to reduce repetitive work and create more efficient operations.',
-    highlight: 'Workflow Automation',
+    title: 'Deep integration with n8n and APIs',
+    description:
+      'Direct system connectivity across business applications, custom APIs, and n8n automation pipelines.',
+    highlight: 'Ecosystem connected',
   },
   {
-    title: 'Enterprise Integration',
-    description: 'Our solutions are designed to work with the systems, tools, and workflows your organization already uses.',
-    highlight: 'Seamless Sync',
+    title: 'Hands-on demo access',
+    description:
+      'Test live voice interactions and selected capabilities directly before committing to a full build.',
+    highlight: 'Live demonstration',
   },
   {
-    title: 'Ever-Evolving Technology',
-    description: 'AI is constantly changing. We build systems that can evolve alongside your business and emerging technology.',
-    highlight: 'Future-Proof',
+    title: '21-day deployment pathway',
+    description:
+      'We move quickly from initial contact to substantive deployment discussions within 21 days.',
+    highlight: '21-day pace',
   },
 ];
 
 export const TANTRIKS_SERVICES = [
   {
     id: 's01',
-    title: 'AI Receptionists & Voice Assistants',
-    description: 'Intelligent voice-based assistants that can communicate with customers, handle inquiries, collect information, and automate routine conversations.',
-    tag: 'Voice AI',
+    title: 'Intelligent voice AI systems',
+    description:
+      'Voice AI built directly into your business workflows for natural voice interactions connected to your existing tools.',
+    tag: 'Voice AI core',
   },
   {
     id: 's02',
-    title: 'AI Chatbots',
-    description: 'Custom conversational AI experiences designed around your business, knowledge base, customers, and workflows.',
-    tag: 'Conversational',
+    title: 'n8n workflow automation',
+    description:
+      'Workflow automation that links applications, APIs, and business processes through n8n triggers fired from live voice calls.',
+    tag: 'n8n and APIs',
   },
   {
     id: 's03',
-    title: 'AI Farmers Helpline',
-    description: 'Intelligent agricultural assistance that helps farmers access useful information and support through AI-powered interactions.',
-    tag: 'Agriculture',
+    title: 'Tantriks Cloud infrastructure',
+    description:
+      'Developed and hosted on Tantriks infrastructure with access, data controls, and capabilities shaped around your use case.',
+    tag: 'Infrastructure',
   },
   {
     id: 's04',
-    title: 'AI Hairstylist & Dresser',
-    description: 'AI-powered experiences that help users explore hairstyles, dressing options, and personalized recommendations.',
-    tag: 'Personalized AI',
+    title: 'API and webhook connectivity',
+    description:
+      'Two-way API connectivity linking voice AI to your CRM, ERP, and databases for live data lookup and record updates.',
+    tag: 'Connectivity',
   },
   {
     id: 's05',
-    title: 'Verification Call Automation',
-    description: 'Automated verification and calling workflows that reduce manual effort and streamline operational processes.',
-    tag: 'Voice Operations',
+    title: 'Hands-on demonstration access',
+    description:
+      'Limited-period interactive demonstration access so prospective clients can test the voice technology and evaluate real behavior.',
+    tag: 'Hands-on demo',
   },
   {
     id: 's06',
-    title: 'Lead Generation',
-    description: 'AI-powered systems designed to identify, qualify, organize, and manage potential leads more efficiently.',
-    tag: 'Growth Automation',
+    title: 'Custom workflow systems',
+    description:
+      'Custom-engineered software built for the exact operational problem you need to solve without rigid off-the-shelf limits.',
+    tag: 'Custom fit',
   },
   {
     id: 's07',
-    title: 'E-commerce Assistants',
-    description: 'Intelligent shopping assistants that help customers discover products, answer questions, and navigate the buying journey.',
-    tag: 'E-commerce',
+    title: 'Verification call automation',
+    description:
+      'Automated verification calls, customer check-ins, and transactional voice flows that cut manual follow-up work.',
+    tag: 'Voice operations',
   },
   {
     id: 's08',
-    title: 'n8n Workflow Automation',
-    description: 'Intelligent workflow automation connecting tools, services, APIs, and business processes into efficient automated systems.',
-    tag: 'n8n & APIs',
+    title: 'Customer service voice agents',
+    description:
+      'Voice agents that handle customer inquiries, resolve support requests, and write structured call summaries back to your team.',
+    tag: 'Customer support',
   },
   {
     id: 's09',
-    title: 'Document Understanding',
-    description: 'AI systems that extract, understand, classify, and process information from complex business documents.',
-    tag: 'Intelligent Extraction',
+    title: 'Inbound call routing and reception',
+    description:
+      'Voice receptionists that identify caller intent, answer routine questions, and route calls straight into the right queue.',
+    tag: 'Inbound voice',
   },
   {
     id: 's10',
-    title: 'Translation',
-    description: 'AI-powered translation systems designed to make information and communication more accessible across languages.',
-    tag: 'Localization',
+    title: 'Supporting web interfaces and dashboards',
+    description:
+      'Custom web interfaces and dashboards built for call logs, operational visibility, analytics, and system controls.',
+    tag: 'Supporting UI',
   },
   {
     id: 's11',
-    title: 'Enterprise AI Agents',
-    description: 'Intelligent agents designed to perform specialized tasks, interact with business systems, and support complex organizational workflows.',
-    tag: 'Autonomous Agents',
+    title: 'Behavioural customisation',
+    description:
+      'Conversational tone, domain terminology, and dialogue flows tuned to match your team and customers.',
+    tag: 'Custom behaviour',
   },
   {
     id: 's12',
-    title: 'Enterprise Software',
-    description: 'Scalable custom software engineered around your organization\'s specific operational requirements.',
-    tag: 'Custom Software',
+    title: '21-day deployment pathway',
+    description:
+      'Rapid engineering cadence moving from initial discovery to substantive deployment discussions within 21 days of first contact.',
+    tag: '21-day pathway',
   },
 ];

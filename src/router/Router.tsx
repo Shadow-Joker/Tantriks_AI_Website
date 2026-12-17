@@ -14,42 +14,48 @@ export function useRouter() {
   return useContext(RouterContext);
 }
 
+const SAFE_HASH_PATTERN = /^#[A-Za-z_][\w-]*$/;
+
+function scrollToSafeHash(hash: string) {
+  if (!SAFE_HASH_PATTERN.test(hash)) return;
+  const element = document.getElementById(hash.slice(1));
+  if (element) {
+    element.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
 export function RouterProvider({ children }: { children: ReactNode }) {
   const [pathname, setPathname] = useState<string>(() => {
     return window.location.pathname || '/';
   });
 
   const navigate = useCallback((to: string) => {
-    // If it's an anchor on the same path, handle smooth scroll
+    // Anchor on current page
     if (to.startsWith('#')) {
-      const element = document.querySelector(to);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
+      scrollToSafeHash(to);
       return;
     }
 
-    // If target has path + hash (e.g. /#services) and we are not on /, update path
+    // Path + hash (e.g. /#product)
     if (to.startsWith('/#')) {
       const hash = to.slice(1);
       if (window.location.pathname !== '/') {
         window.history.pushState({}, '', '/');
         setPathname('/');
-        setTimeout(() => {
-          const element = document.querySelector(hash);
-          if (element) element.scrollIntoView({ behavior: 'smooth' });
-        }, 100);
+        requestAnimationFrame(() => {
+          setTimeout(() => scrollToSafeHash(hash), 80);
+        });
       } else {
-        const element = document.querySelector(hash);
-        if (element) element.scrollIntoView({ behavior: 'smooth' });
+        scrollToSafeHash(hash);
       }
       return;
     }
 
-    // Normal internal route change
-    if (to !== window.location.pathname) {
-      window.history.pushState({}, '', to);
-      setPathname(to);
+    // Internal route change
+    const normalized = to.startsWith('/') ? to : `/${to}`;
+    if (normalized !== window.location.pathname) {
+      window.history.pushState({}, '', normalized);
+      setPathname(normalized);
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     }
   }, []);

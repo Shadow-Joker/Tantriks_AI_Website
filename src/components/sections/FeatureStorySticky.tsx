@@ -1,21 +1,34 @@
 import { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { FEATURE_CHAPTERS } from '../../lib/constants';
+import {
+  PathwayTimelineGraphic,
+  HF_EASE_OUT,
+} from '../motion/HyperMotionGraphics';
 
 export function FeatureStorySticky() {
+  const prefersReduced = useReducedMotion();
   const [activeChapterIndex, setActiveChapterIndex] = useState(0);
   const chapterRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     const handleScroll = () => {
-      const viewportCenter = window.innerHeight / 2;
+      const viewportCenter = window.innerHeight * 0.45;
+      let closestIdx = 0;
+      let closestDist = Infinity;
 
       chapterRefs.current.forEach((el, index) => {
         if (!el) return;
         const rect = el.getBoundingClientRect();
-        if (rect.top <= viewportCenter && rect.bottom >= viewportCenter) {
-          setActiveChapterIndex(index);
+        const elCenter = rect.top + rect.height / 2;
+        const dist = Math.abs(elCenter - viewportCenter);
+        if (dist < closestDist) {
+          closestDist = dist;
+          closestIdx = index;
         }
       });
+
+      setActiveChapterIndex(closestIdx);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -24,106 +37,155 @@ export function FeatureStorySticky() {
 
   const activeChapter = FEATURE_CHAPTERS[activeChapterIndex] || FEATURE_CHAPTERS[0];
 
+  const scrollToStep = (idx: number) => {
+    setActiveChapterIndex(idx);
+    const el = chapterRefs.current[idx];
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
   return (
-    <section id="process" className="relative py-24 md:py-36 border-t border-[#4D694E]/15">
+    <section id="pathway" className="py-20 md:py-24 bg-[var(--bg-alt)]">
+      <div id="process" className="sr-only" />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4D694E]/10 border border-[#4D694E]/30 text-[#2B3E2C] font-semibold text-xs font-mono uppercase tracking-widest mb-4">
-            Our Process
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-12">
+          <div className="lg:col-span-6">
+            <p className="text-sm font-medium text-[var(--accent)] mb-2">
+              21-day deployment pathway
+            </p>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-display tracking-tight text-[var(--ink)] leading-[1.08]">
+              From initial conversation to deployment discussions
+            </h2>
           </div>
-          <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold font-display tracking-tight text-[#2B3E2C] mb-6">
-            From Idea to Intelligent System.
-          </h2>
-          <p className="text-base sm:text-lg text-[#2B3E2C]/85 leading-relaxed max-w-[65ch] mx-auto">
-            A disciplined, human-centered engineering approach designed to deliver custom AI systems that fit naturally into your organization.
-          </p>
+
+          <div className="lg:col-span-6 space-y-2">
+            <p className="text-base text-[var(--ink-secondary)] leading-relaxed">
+              We aim to bring prospective clients from their initial conversation to substantive deployment discussions within 21 days of first contact.
+            </p>
+            <p className="text-sm font-medium text-[var(--accent)]">
+              We build at speed so your business can move with modern AI.
+            </p>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          {/* LEFT: Large Sticky Product Visualization Stage */}
-          <div className="lg:col-span-6 lg:sticky lg:top-32 h-[440px] md:h-[540px] self-start">
-            <div className="w-full h-full bg-[#FFF3D5] rounded-3xl p-6 md:p-8 border border-[#4D694E]/25 flex flex-col justify-between relative overflow-hidden shadow-2xl">
-              {/* Dynamic Ambient Background Glow */}
-              <div
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full blur-[100px] pointer-events-none transition-colors duration-500 bg-[#4D694E]/15"
-              />
-
-              {/* Stage Top Bar */}
-              <div className="flex items-center justify-between z-10 border-b border-[#4D694E]/20 pb-4">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#4D694E] animate-pulse" />
-                  <span className="text-xs font-mono uppercase tracking-wider text-[#2B3E2C]/85">
-                    Stage {activeChapterIndex + 1}: {activeChapter.headline}
-                  </span>
-                </div>
-                <span className="text-xs font-mono text-[#FFF3D5] bg-[#4D694E] px-2.5 py-1 rounded-full border border-[#4D694E]/40 font-bold">
-                  Step 0{activeChapterIndex + 1} of 05
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* LEFT: Sticky Pathway Summary with Animated Timeline Progress */}
+          <div className="lg:col-span-5 lg:sticky lg:top-24">
+            <div className="rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)] p-6 sm:p-8 space-y-6">
+              <div className="flex items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
+                <span className="text-sm font-semibold text-[var(--ink)]">
+                  {activeChapter.headline}
+                </span>
+                <span className="text-xs font-mono text-[var(--accent-ink)] bg-[var(--accent)] px-3 py-1 rounded-[2px] font-semibold">
+                  Step 0{activeChapterIndex + 1} of 0{FEATURE_CHAPTERS.length}
                 </span>
               </div>
 
-              {/* Core Message Visual Storytelling Moment */}
-              <div className="relative flex-1 flex flex-col items-center justify-center my-4 z-10 text-center px-4">
-                <div className="w-full p-6 rounded-2xl bg-[#F4E7C5] border border-[#4D694E]/30 space-y-4 shadow-sm text-left">
-                  <div className="text-[11px] font-mono text-[#4D694E] font-bold uppercase tracking-wider">
-                    CORE PHILOSOPHY
-                  </div>
-                  <div className="font-display text-lg sm:text-xl font-bold text-[#2B3E2C] leading-snug space-y-1">
-                    <p>&ldquo;Technology should adapt to people.</p>
-                    <p className="text-[#4D694E]">AI should adapt to businesses.</p>
-                    <p>And software should work the way you do.&rdquo;</p>
-                  </div>
-                  <div className="pt-3 border-t border-[#4D694E]/20 flex items-center justify-between text-xs font-mono text-[#2B3E2C]/80">
-                    <span>Tantriks Principle</span>
-                    <span className="text-[#4D694E] font-semibold">Human-Centered</span>
-                  </div>
+              <PathwayTimelineGraphic
+                activeStep={activeChapterIndex}
+                totalSteps={FEATURE_CHAPTERS.length}
+              />
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeChapter.id}
+                  initial={prefersReduced ? false : { opacity: 0, filter: 'blur(4px)' }}
+                  animate={{ opacity: 1, filter: 'blur(0px)' }}
+                  exit={prefersReduced ? undefined : { opacity: 0, filter: 'blur(4px)' }}
+                  transition={{ duration: 0.16, ease: HF_EASE_OUT }}
+                  className="space-y-2"
+                >
+                  <p className="font-display text-xl font-bold text-[var(--ink)] leading-snug">
+                    &ldquo;From first contact to deployment discussions in 21 days.&rdquo;
+                  </p>
+                  <p className="text-sm text-[var(--ink-muted)] leading-relaxed">
+                    {activeChapter.tagline}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
+
+              <div className="space-y-2">
+                <span className="text-xs font-medium text-[var(--ink-muted)] block">
+                  Select pathway stage
+                </span>
+                <div className="grid grid-cols-5 gap-1.5" role="group" aria-label="Jump to pathway stage">
+                  {FEATURE_CHAPTERS.map((step, idx) => {
+                    const isActive = idx === activeChapterIndex;
+                    return (
+                      <button
+                        key={step.id}
+                        type="button"
+                        onClick={() => scrollToStep(idx)}
+                        aria-current={isActive ? 'step' : undefined}
+                        className={`h-10 rounded-[2px] font-mono text-xs font-semibold transition-colors cursor-pointer border ${
+                          isActive
+                            ? 'bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)]'
+                            : 'bg-[var(--bg)] text-[var(--ink-muted)] border-[var(--border)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]'
+                        }`}
+                      >
+                        0{idx + 1}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* Stage Bottom Benchmark Metrics */}
-              <div className="grid grid-cols-2 gap-4 pt-4 border-t border-[#4D694E]/20 z-10">
+              <div className="grid grid-cols-2 gap-4 pt-4 border-t border-[var(--border)]">
                 {activeChapter.metrics.map((m) => (
                   <div key={m.label}>
-                    <div className="text-[10px] font-mono uppercase text-[#2B3E2C]/70">{m.label}</div>
-                    <div className="text-lg font-bold font-mono text-[#2B3E2C]">{m.value}</div>
+                    <div className="text-xs text-[var(--ink-muted)]">{m.label}</div>
+                    <div className="text-base font-bold font-mono text-[var(--ink)] mt-0.5">
+                      {m.value}
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
           </div>
 
-          {/* RIGHT: Feature Narratives (Sticky Scroll Driven) */}
-          <div className="lg:col-span-6 space-y-28 lg:py-16">
-            {FEATURE_CHAPTERS.map((chapter, i) => (
-              <div
-                key={chapter.id}
-                ref={(el) => {
-                  chapterRefs.current[i] = el;
-                }}
-                className={`transition-opacity duration-300 ${
-                  activeChapterIndex === i ? 'opacity-100' : 'opacity-40'
-                }`}
-              >
-                <div className="text-xs font-mono uppercase tracking-widest text-[#4D694E] font-bold mb-3">
-                  0{i + 1} // METHODOLOGY
-                </div>
-                <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold font-display tracking-tight text-[#2B3E2C] mb-3">
-                  {chapter.headline}
-                </h3>
-                <h4 className="text-base font-semibold text-[#4D694E] mb-3">{chapter.tagline}</h4>
-                <p className="text-base text-[#2B3E2C]/80 leading-relaxed max-w-[55ch] mb-6">
-                  {chapter.description}
-                </p>
-                <div className="flex items-center gap-6 pt-2">
-                  {chapter.metrics.map((m) => (
-                    <div key={m.label} className="border-l-2 border-[#4D694E]/50 pl-3">
-                      <div className="text-xs font-mono text-[#2B3E2C]/70">{m.label}</div>
-                      <div className="text-base font-bold font-mono text-[#2B3E2C]">{m.value}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
+          {/* RIGHT: Sequential 5-Step Timeline Ledger */}
+          <div className="lg:col-span-7 divide-y divide-[var(--border-strong)] border-y border-[var(--border-strong)]">
+            {FEATURE_CHAPTERS.map((chapter, i) => {
+              const isActive = activeChapterIndex === i;
+              return (
+                <motion.div
+                  key={chapter.id}
+                  ref={(el) => {
+                    chapterRefs.current[i] = el;
+                  }}
+                  initial={prefersReduced ? false : { opacity: 0, filter: 'blur(4px)' }}
+                  whileInView={{ opacity: 1, filter: 'blur(0px)' }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.35, delay: i * 0.04, ease: HF_EASE_OUT }}
+                  onClick={() => setActiveChapterIndex(i)}
+                  className={`py-7 px-4 sm:px-6 transition-colors duration-150 cursor-pointer border-l-2 ${
+                    isActive
+                      ? 'bg-[var(--surface)] border-l-[var(--accent)]'
+                      : 'bg-transparent border-l-transparent hover:bg-[var(--surface)]/50'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-4 mb-2">
+                    <span className="text-xs font-mono font-semibold text-[var(--accent)]">
+                      Step 0{i + 1}
+                    </span>
+                    <span className="text-xs font-mono text-[var(--ink-muted)]">
+                      {chapter.metrics[0]?.value}
+                    </span>
+                  </div>
+                  <h3 className="text-2xl font-bold font-display text-[var(--ink)] mb-1">
+                    {chapter.headline}
+                  </h3>
+                  <p className="text-sm font-semibold text-[var(--ink-secondary)] mb-2.5">
+                    {chapter.tagline}
+                  </p>
+                  <p className="text-base text-[var(--ink-muted)] leading-relaxed max-w-[60ch]">
+                    {chapter.description}
+                  </p>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </div>

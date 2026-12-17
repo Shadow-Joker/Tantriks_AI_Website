@@ -1,5 +1,6 @@
 import { usePageMetadata } from '../hooks/usePageMetadata';
 import { LegalPageLayout, type LegalSection } from '../components/legal/LegalPageLayout';
+import { Link } from '../router/Link';
 
 export function PrivacyPolicyPage() {
   usePageMetadata(
@@ -29,7 +30,7 @@ export function PrivacyPolicyPage() {
         <>
           <p>Tantriks AI uses the information we collect solely for legitimate business purposes, including:</p>
           <ul className="list-disc pl-5 space-y-1">
-            <li>Designing, developing, and deploying bespoke AI agents, automation workflows, and software systems.</li>
+            <li>Designing, developing, and deploying custom AI agents, automation workflows, and software systems.</li>
             <li>Responding to inquiries, partnerships requests, and customer support communications.</li>
             <li>Maintaining the security, performance, and operational integrity of our services.</li>
             <li>Sending critical technical notices, updates, and administrative communications.</li>
@@ -81,7 +82,7 @@ export function PrivacyPolicyPage() {
       title: 'Cookies and Similar Technologies',
       content: (
         <p>
-          We use cookies and similar technologies to facilitate essential website operations, analyze interaction patterns, and preserve user preferences. You can manage your preferences at any time by visiting our dedicated <a href="/cookie-preferences" className="text-[#4D694E] underline font-semibold">Cookie Preferences</a> page.
+          We use cookies and similar technologies to facilitate essential website operations, analyze interaction patterns, and preserve user preferences. You can manage your preferences at any time by visiting our dedicated <Link href="/cookie-preferences" className="text-[var(--accent)] underline underline-offset-4 font-semibold">Cookie Preferences</Link> page.
         </p>
       ),
     },
@@ -90,7 +91,7 @@ export function PrivacyPolicyPage() {
       title: 'Third-Party Services',
       content: (
         <p>
-          Our services and website may contain references or integrations to third-party platforms, APIs, or tools. Tantriks AI is not responsible for the privacy practices or content of external providers, and we encourage you to review their respective privacy notices when utilizing external tools.
+          Our services and website may contain references or integrations to third-party platforms, APIs, or tools. Tantriks AI is not responsible for the privacy practices or content of external providers, and we encourage you to review their respective privacy notices when using external tools.
         </p>
       ),
     },
@@ -103,7 +104,7 @@ export function PrivacyPolicyPage() {
             Depending on your jurisdiction, you may have rights regarding your personal information, including the right to request access, correction, deletion, or restriction of your data.
           </p>
           <p>
-            To exercise any applicable rights or make inquiries concerning your data, please contact our privacy representative at <a href="mailto:tantriksai2026@gmail.com" className="text-[#4D694E] underline font-semibold">tantriksai2026@gmail.com</a>.
+            To exercise any applicable rights or make inquiries concerning your data, please contact our privacy representative at <a href="mailto:info@tantriks.co.in" className="text-[var(--accent)] underline underline-offset-4 font-semibold">info@tantriks.co.in</a>.
           </p>
         </>
       ),
@@ -131,7 +132,7 @@ export function PrivacyPolicyPage() {
       title: 'Contact Us',
       content: (
         <p>
-          If you have questions, feedback, or concerns regarding this Privacy Policy or our data handling practices, please write to us at <a href="mailto:tantriksai2026@gmail.com" className="text-[#4D694E] underline font-semibold">tantriksai2026@gmail.com</a>.
+          If you have questions, feedback, or concerns regarding this Privacy Policy or our data handling practices, please write to us at <a href="mailto:info@tantriks.co.in" className="text-[var(--accent)] underline underline-offset-4 font-semibold">info@tantriks.co.in</a>.
         </p>
       ),
     },

@@ -1,6 +1,8 @@
-import { motion } from 'motion/react';
+import { useState } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { ECOSYSTEM_MODULES } from '../../lib/constants';
-import { Cpu, Database, Network, Activity, ShieldCheck, ArrowUpRight } from 'lucide-react';
+import { Cpu, Database, Network, Activity, ShieldCheck, ArrowRight } from 'lucide-react';
+import { EcosystemHubGraphic, HF_EASE_OUT } from '../motion/HyperMotionGraphics';
 
 const iconMap: Record<string, typeof Cpu> = {
   Cpu,
@@ -11,81 +13,141 @@ const iconMap: Record<string, typeof Cpu> = {
 };
 
 export function EcosystemSpatial() {
+  const prefersReduced = useReducedMotion();
+  const [selectedId, setSelectedId] = useState(ECOSYSTEM_MODULES[0].id);
+  const selected = ECOSYSTEM_MODULES.find((m) => m.id === selectedId) || ECOSYSTEM_MODULES[0];
+  const SelectedIcon = iconMap[selected.icon] || Cpu;
+
   return (
-    <section id="industries" className="relative py-24 md:py-36 border-t border-[#4D694E]/20 overflow-hidden">
-      {/* Background ambient radial */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-[#4D694E]/10 blur-[160px] pointer-events-none -z-10" />
+    <section id="integrations" className="py-20 md:py-24 bg-[var(--bg)]">
+      <div id="industries" className="sr-only" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4D694E]/10 border border-[#4D694E]/30 text-[#2B3E2C] font-semibold text-xs font-mono uppercase tracking-widest mb-4">
-            Sector Solutions
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-12">
+          <div className="lg:col-span-6">
+            <p className="text-sm font-medium text-[var(--accent)] mb-2">
+              Integration and customisation
+            </p>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-display tracking-tight text-[var(--ink)] leading-[1.08]">
+              Your ecosystem, connected
+            </h2>
           </div>
-          <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold font-display tracking-tight text-[#2B3E2C] mb-6">
-            Intelligence Across Industries
-          </h2>
-          <p className="text-base sm:text-lg text-[#2B3E2C]/80 leading-relaxed max-w-[65ch] mx-auto">
-            Intelligent systems and automation designed around the unique challenges, compliance requirements, and operational realities of diverse sectors.
-          </p>
+
+          <div className="lg:col-span-6 space-y-2">
+            <p className="text-base text-[var(--ink-secondary)] leading-relaxed">
+              Every business runs differently. Tantriks connects voice AI with your existing applications, APIs, n8n automation pipelines, and core processes.
+            </p>
+            <p className="text-sm font-medium text-[var(--accent)]">
+              AI designed to work directly with your business systems.
+            </p>
+          </div>
         </div>
 
-        {/* Spatial Bento Grid with Distinct Depth Variations - Balanced 2x2 Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
-          {ECOSYSTEM_MODULES.map((module, index) => {
-            const IconComponent = iconMap[module.icon] || Cpu;
+        {/* Interactive Hub-and-Spoke SVG Motion Diagram + Detail Inspector */}
+        <div className="rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)] overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            {/* Left Selector Column */}
+            <div className="lg:col-span-5 divide-y divide-[var(--border)] border-b lg:border-b-0 lg:border-r border-[var(--border)]">
+              {ECOSYSTEM_MODULES.map((module) => {
+                const Icon = iconMap[module.icon] || Cpu;
+                const isSelected = module.id === selectedId;
+                return (
+                  <button
+                    key={module.id}
+                    type="button"
+                    onClick={() => setSelectedId(module.id)}
+                    aria-pressed={isSelected}
+                    className={`w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 transition-colors cursor-pointer ${
+                      isSelected
+                        ? 'bg-[var(--accent-soft)]'
+                        : 'hover:bg-[var(--surface-elevated)]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <div
+                        className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 border transition-colors ${
+                          isSelected
+                            ? 'bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)]'
+                            : 'bg-[var(--bg)] text-[var(--ink-secondary)] border-[var(--border)]'
+                        }`}
+                      >
+                        <Icon className="w-4 h-4" aria-hidden="true" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-xs font-medium text-[var(--accent)]">
+                          {module.category}
+                        </div>
+                        <div className="text-base font-bold font-display text-[var(--ink)] truncate">
+                          {module.title}
+                        </div>
+                      </div>
+                    </div>
+                    <ArrowRight
+                      className={`w-4 h-4 shrink-0 transition-transform duration-150 ${
+                        isSelected ? 'text-[var(--accent)] translate-x-0.5' : 'text-[var(--ink-muted)]'
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                );
+              })}
+            </div>
 
-            return (
-              <motion.div
-                key={module.id}
-                whileHover={{ y: -6 }}
-                transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                className={`p-6 md:p-8 rounded-2xl relative overflow-hidden transition-all duration-300 group ${
-                  index === 0
-                    ? 'border border-[#4D694E]/40 bg-gradient-to-br from-[#FFF3D5] via-[#F4E7C5] to-[#EBDDB6] shadow-sm'
-                    : index === 3
-                    ? 'border border-[#4D694E]/30 bg-gradient-to-br from-[#F4E7C5] via-[#FFF3D5] to-[#F4E7C5] shadow-sm'
-                    : 'border border-[#4D694E]/20 bg-[#F4E7C5]/70 shadow-sm'
-                }`}
-                data-cursor="INSPECT"
-              >
-                {/* Glow ambient highlight */}
-                <div className="absolute top-0 right-0 w-32 h-32 bg-[#4D694E]/5 rounded-full blur-2xl group-hover:bg-[#4D694E]/15 transition-all duration-500" />
+            {/* Right Animated Hub Diagram + Inspector */}
+            <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <EcosystemHubGraphic
+                items={ECOSYSTEM_MODULES}
+                selectedId={selectedId}
+                onSelect={setSelectedId}
+              />
 
-                {/* Top status indicator */}
-                <div className="flex items-center justify-between mb-5 z-10 relative">
-                  <div className="w-10 h-10 rounded-xl bg-[#FFF3D5] border border-[#4D694E]/30 flex items-center justify-center text-[#4D694E] group-hover:scale-110 group-hover:border-[#4D694E] transition-all duration-300">
-                    <IconComponent className="w-5 h-5" />
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={selected.id}
+                  initial={prefersReduced ? false : { opacity: 0, filter: 'blur(4px)' }}
+                  animate={{ opacity: 1, filter: 'blur(0px)' }}
+                  exit={prefersReduced ? undefined : { opacity: 0, filter: 'blur(4px)' }}
+                  transition={{ duration: 0.16, ease: HF_EASE_OUT }}
+                  className="space-y-5"
+                >
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <span className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-[var(--accent-soft)] text-xs font-semibold text-[var(--accent)]">
+                        <SelectedIcon className="w-3.5 h-3.5" aria-hidden="true" />
+                        {selected.category}
+                      </span>
+                      <span className="text-xs font-mono text-[var(--ink-muted)]">
+                        Application: <strong className="text-[var(--ink)]">{selected.latency}</strong>
+                      </span>
+                    </div>
+
+                    <h3 className="text-2xl font-bold font-display text-[var(--ink)]">
+                      {selected.title}
+                    </h3>
+
+                    <p className="text-base text-[var(--ink-secondary)] leading-relaxed max-w-[58ch]">
+                      {selected.description}
+                    </p>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-mono text-[#2B3E2C]/70 bg-[#FFF3D5] px-2 py-0.5 rounded border border-[#4D694E]/20">
-                      {module.category}
-                    </span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#4D694E] animate-pulse" />
-                  </div>
-                </div>
 
-                {/* Content */}
-                <div className="z-10 relative">
-                  <h3 className="text-xl font-bold font-display text-[#2B3E2C] mb-2 group-hover:text-[#4D694E] transition-colors">
-                    {module.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#2B3E2C]/75 leading-relaxed mb-6">
-                    {module.description}
-                  </p>
-
-                  {/* Module Telemetry Footer */}
-                  <div className="pt-4 border-t border-[#4D694E]/20 flex items-center justify-between text-xs font-mono">
-                    <span className="text-[#2B3E2C]/70">Application: <span className="text-[#4D694E] font-bold">{module.latency}</span></span>
-                    <span className="text-[#2B3E2C] font-semibold flex items-center gap-1">
-                      {module.stats}
-                      <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </span>
+                  <div className="pt-4 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div className="p-3.5 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border)]">
+                      <div className="text-xs text-[var(--ink-muted)]">Core engine</div>
+                      <div className="text-sm font-bold text-[var(--ink)] mt-0.5">Tantriks Voice AI</div>
+                    </div>
+                    <div className="p-3.5 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border)]">
+                      <div className="text-xs text-[var(--ink-muted)]">Target layer</div>
+                      <div className="text-sm font-bold text-[var(--ink)] mt-0.5">{selected.stats}</div>
+                    </div>
+                    <div className="p-3.5 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border)]">
+                      <div className="text-xs text-[var(--ink-muted)]">Response mode</div>
+                      <div className="text-sm font-bold font-mono text-[var(--accent)] mt-0.5">{selected.latency}</div>
+                    </div>
                   </div>
-                </div>
-              </motion.div>
-            );
-          })}
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
         </div>
       </div>
     </section>
