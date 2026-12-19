@@ -55,7 +55,7 @@ export function SearchDialog({ open, onClose, onNavigate }: SearchDialogProps) {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[12vh] bg-black/40 backdrop-blur-[2px]"
+          className="fixed inset-0 z-[80] flex items-start justify-center px-4 pt-[12vh] bg-black/40 backdrop-blur-[2px]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
