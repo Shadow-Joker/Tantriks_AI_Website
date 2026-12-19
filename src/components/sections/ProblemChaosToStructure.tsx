@@ -65,7 +65,7 @@ export function ProblemChaosToStructure() {
           </div>
         </div>
 
-        <div className="rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)] p-6 sm:p-8 lg:p-10">
+        <div className="gilded bg-[var(--surface)] p-6 sm:p-8 lg:p-10">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[var(--border)]">
             <div>
               <p className="text-xs font-medium uppercase tracking-wider text-[var(--accent)] mb-1">

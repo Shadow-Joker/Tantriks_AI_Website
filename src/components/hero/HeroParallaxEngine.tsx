@@ -123,7 +123,7 @@ export function HeroParallaxEngine() {
 
   return (
     <div
-      className="rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)] overflow-hidden"
+      className="gilded bg-[var(--surface)] overflow-hidden"
       role="region"
       aria-label="Voice Workflow Simulator"
     >

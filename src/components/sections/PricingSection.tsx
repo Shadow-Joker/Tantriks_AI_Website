@@ -58,7 +58,7 @@ export function PricingSection() {
   );
 
   return (
-    <section ref={root} id="pricing" className="relative py-24 md:py-32">
+    <section ref={root} id="pricing" className="lamp relative py-24 md:py-32" style={{ '--lamp-y': '65%' } as React.CSSProperties}>
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-8 items-end mb-14">
           <h2 className="lg:col-span-7 font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.02] tracking-tight text-[var(--ink)]">
@@ -73,24 +73,24 @@ export function PricingSection() {
           {PLANS.map((plan) => (
             <article
               key={plan.name}
-              className={`pr-card relative flex flex-col p-7 rounded-[3px] border ${
+              className={`pr-card relative flex flex-col p-7 border ${
                 plan.featured
-                  ? 'bg-[var(--inv)] text-[var(--inv-ink)] border-[var(--inv)]'
-                  : 'bg-[var(--surface)] text-[var(--ink)] border-[var(--border)]'
+                  ? 'gilded gilded-double bg-[var(--surface-elevated)] text-[var(--ink)] border-[var(--border-strong)]'
+                  : 'bg-[var(--surface)]/70 text-[var(--ink)] border-[var(--border)]'
               }`}
             >
               {plan.featured && (
-                <span className="absolute top-7 right-7 text-xs border border-current/30 px-2 py-0.5 rounded-[2px] opacity-80">
+                <span className="absolute top-7 right-7 font-display italic text-base text-[var(--gold)]">
                   Most teams start here
                 </span>
               )}
               <h3 className="font-display text-2xl mb-1">{plan.name}</h3>
-              <p className={`text-sm mb-5 ${plan.featured ? 'opacity-70' : 'text-[var(--ink-muted)]'}`}>{plan.price}</p>
-              <p className={`text-[15px] leading-relaxed mb-6 ${plan.featured ? 'opacity-85' : 'text-[var(--ink-secondary)]'}`}>{plan.body}</p>
+              <p className={`text-sm mb-5 ${plan.featured ? 'text-[var(--gold)]' : 'text-[var(--ink-muted)]'}`}>{plan.price}</p>
+              <p className={`text-[15px] leading-relaxed mb-6 ${'text-[var(--ink-secondary)]'}`}>{plan.body}</p>
               <ul className="space-y-2.5 mb-8">
                 {plan.features.map((f) => (
                   <li key={f} className="pr-feature flex gap-2.5 text-sm">
-                    <Check className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
+                    <Check className="w-4 h-4 mt-0.5 shrink-0 text-[var(--gold)]" aria-hidden="true" />
                     {f}
                   </li>
                 ))}
@@ -99,8 +99,8 @@ export function PricingSection() {
                 href="#contact"
                 className={`mt-auto inline-flex items-center justify-center h-11 px-5 text-sm font-medium rounded-[2px] transition-colors ${
                   plan.featured
-                    ? 'bg-[var(--inv-ink)] text-[var(--inv)] hover:opacity-90'
-                    : 'border border-[var(--border-strong)] hover:bg-[var(--accent-soft)]'
+                    ? 'btn-gild bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]'
+                    : 'border border-[var(--border-strong)] hover:border-[var(--gold)] hover:bg-[var(--accent-soft)]'
                 }`}
               >
                 {plan.cta}

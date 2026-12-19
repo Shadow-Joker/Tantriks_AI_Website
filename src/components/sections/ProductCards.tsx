@@ -139,7 +139,7 @@ export function ProductCards() {
   );
 
   return (
-    <section ref={root} id="products" className="relative py-24 md:py-32">
+    <section ref={root} id="products" className="lamp relative py-24 md:py-32">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-8 items-end mb-14">
           <h2 className="lg:col-span-7 font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.02] tracking-tight text-[var(--ink)]">
@@ -157,22 +157,22 @@ export function ProductCards() {
             <article
               key={p.id}
               id={p.id}
-              className="pc-card group relative flex flex-col bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--border-strong)] transition-colors rounded-[3px] overflow-hidden scroll-mt-28 [transform-style:preserve-3d] will-change-transform"
+              className="pc-card gilded group relative flex flex-col bg-[var(--surface)] transition-colors scroll-mt-28 [transform-style:preserve-3d] will-change-transform"
             >
               {/* pointer spotlight */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                className="pointer-events-none absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                 style={{
                   background:
                     'radial-gradient(420px circle at var(--mx,50%) var(--my,50%), var(--accent-soft), transparent 60%)',
                 }}
               />
-              <div className="relative h-48 border-b border-[var(--border)] bg-[var(--surface-subtle)] overflow-hidden">
+              <div className="relative h-48 border-b border-[var(--border)] bg-[radial-gradient(ellipse_at_50%_40%,var(--lamp),transparent_70%)] overflow-hidden">
                 <ProductVisual kind={p.visual} />
               </div>
               <div className="relative flex flex-col flex-1 p-6">
-                <p className="text-xs text-[var(--ink-muted)] mb-2">{p.group}</p>
+                <p className="eyebrow mb-1">{p.group}</p>
                 <h3 className="font-display text-2xl text-[var(--ink)] mb-2">{p.name}</h3>
                 <p className="text-[15px] text-[var(--ink-secondary)] leading-relaxed mb-5">{p.body}</p>
                 <ul className="mt-auto flex flex-wrap gap-1.5 mb-5">
@@ -210,7 +210,7 @@ function buildLoop(card: HTMLElement): gsap.core.Timeline | null {
       tl.fromTo(q('.rc-ring'), { scale: 0.6, opacity: 0.7 }, { scale: 1.8, opacity: 0, duration: 1.2, stagger: 0.3, transformOrigin: '50% 50%', ease: 'power1.out' });
       const target = gsap.utils.random(0, 2, 1);
       tl.fromTo(q('.rc-dot'), { x: 0, y: 0, opacity: 1 }, { x: 150, y: (target - 1) * 46, duration: 0.9 }, '-=0.6');
-      tl.to(q('.rc-queue')[target], { backgroundColor: 'var(--accent)', color: 'var(--accent-ink)', duration: 0.2 }, '-=0.1');
+      tl.to(q('.rc-queue')[target], { backgroundColor: 'var(--gold)', color: 'var(--accent-ink)', duration: 0.2 }, '-=0.1');
       tl.to(q('.rc-queue')[target], { backgroundColor: 'var(--surface)', color: 'var(--ink)', duration: 0.4, delay: 0.8 });
       tl.set(q('.rc-dot'), { opacity: 0 });
       break;
@@ -270,11 +270,11 @@ function ProductVisual({ kind }: { kind: Visual }) {
         <div data-visual="reception" className={box}>
           <div className="relative w-[260px] h-[150px]">
             <div className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12">
-              <span className="rc-ring absolute inset-0 rounded-full border border-[var(--ink-muted)]" />
-              <span className="rc-ring absolute inset-0 rounded-full border border-[var(--ink-muted)]" />
-              <span className="absolute inset-0 rounded-full bg-[var(--ink)] grid place-items-center text-[var(--surface)] text-xs">Call</span>
+              <span className="rc-ring absolute inset-0 rounded-full border border-[var(--gold)]" />
+              <span className="rc-ring absolute inset-0 rounded-full border border-[var(--gold)]" />
+              <span className="absolute inset-0 rounded-full bg-[var(--gold)] grid place-items-center text-[var(--accent-ink)] text-xs">Call</span>
             </div>
-            <span className="rc-dot absolute left-[56px] top-1/2 -mt-1 w-2 h-2 rounded-full bg-[var(--ink)] opacity-0" />
+            <span className="rc-dot absolute left-[56px] top-1/2 -mt-1 w-2 h-2 rounded-full bg-[var(--gold-bright)] opacity-0" />
             <div className="absolute right-0 top-0 bottom-0 flex flex-col justify-between py-1">
               {['Bookings', 'Billing', 'Front desk'].map((qn) => (
                 <span key={qn} className="rc-queue text-xs text-[var(--ink)] bg-[var(--surface)] border border-[var(--border-strong)] px-2.5 py-1.5 rounded-[2px] w-[86px]">
@@ -293,7 +293,7 @@ function ProductVisual({ kind }: { kind: Visual }) {
               <li key={t} className="vf-row flex items-center gap-2.5 bg-[var(--surface)] border border-[var(--border)] px-3 py-2 rounded-[2px]">
                 <span className="relative w-4 h-4 border border-[var(--border-strong)] rounded-[2px]">
                   <svg className="vf-check absolute inset-0" viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="var(--ink)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="var(--gold)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </span>
                 <span className="text-xs text-[var(--ink)]">{t}</span>
@@ -307,11 +307,11 @@ function ProductVisual({ kind }: { kind: Visual }) {
         <div data-visual="support" className={box}>
           <div className="w-[240px] space-y-1.5">
             <p className="sp-bubble text-xs bg-[var(--surface)] border border-[var(--border)] px-2.5 py-1.5 rounded-[2px] w-fit">Where is my refund?</p>
-            <p className="sp-bubble text-xs bg-[var(--ink)] text-[var(--surface)] px-2.5 py-1.5 rounded-[2px] w-fit ml-auto">Issued on the 12th. It lands in 3 days.</p>
+            <p className="sp-bubble text-xs bg-[var(--gold)] text-[var(--accent-ink)] px-2.5 py-1.5 rounded-[2px] w-fit ml-auto">Issued on the 12th. It lands in 3 days.</p>
             <div className="pt-2">
               <p className="text-[11px] text-[var(--ink-muted)] mb-1">Writing summary</p>
               <div className="h-1.5 bg-[var(--border)] rounded-[1px] overflow-hidden">
-                <span className="sp-bar block h-full bg-[var(--ink)]" />
+                <span className="sp-bar block h-full bg-[var(--gold)]" />
               </div>
             </div>
           </div>
@@ -329,7 +329,7 @@ function ProductVisual({ kind }: { kind: Visual }) {
             ].map((d) => (
               <g key={d}>
                 <path d={d} stroke="var(--border-strong)" strokeWidth="1.5" fill="none" />
-                <path className="au-edge" d={d} stroke="var(--ink)" strokeWidth="1.5" fill="none" strokeDasharray="60" strokeDashoffset="60" />
+                <path className="au-edge" d={d} stroke="var(--gold)" strokeWidth="1.5" fill="none" strokeDasharray="60" strokeDashoffset="60" />
               </g>
             ))}
             {[
@@ -339,8 +339,8 @@ function ProductVisual({ kind }: { kind: Visual }) {
               [224, 60, 'Done'],
             ].map(([x, y, label]) => (
               <g key={label as string} className="au-node">
-                <rect x={(x as number) - 20} y={(y as number) - 13} width="40" height="26" rx="2" fill="var(--surface)" stroke="var(--ink)" />
-                <text x={x as number} y={(y as number) + 4} textAnchor="middle" fontSize="10" fill="var(--ink)" fontFamily="var(--font-body)">
+                <rect x={(x as number) - 20} y={(y as number) - 13} width="40" height="26" rx="2" fill="var(--surface)" stroke="var(--gold)" />
+                <text x={x as number} y={(y as number) + 4} textAnchor="middle" fontSize="10" fill="var(--gold)" fontFamily="var(--font-body)">
                   {label}
                 </text>
               </g>
@@ -363,7 +363,7 @@ function ProductVisual({ kind }: { kind: Visual }) {
                 </span>
               </div>
             ))}
-            <span className="cl-scan pointer-events-none absolute -left-2 -right-2 top-0 h-px bg-[var(--ink)] opacity-30" />
+            <span className="cl-scan pointer-events-none absolute -left-2 -right-2 top-0 h-px bg-[var(--gold)] opacity-60" />
           </div>
         </div>
       );
@@ -373,11 +373,11 @@ function ProductVisual({ kind }: { kind: Visual }) {
           <div className="relative w-[240px] h-[120px] bg-[var(--surface)] border border-[var(--border)] rounded-[2px] p-3">
             <div className="absolute inset-x-3 bottom-3 top-6 flex items-end gap-2">
               {Array.from({ length: 9 }).map((_, i) => (
-                <span key={i} className="db-bar flex-1 h-full bg-[var(--border-strong)]" style={{ transform: 'scaleY(0.5)', transformOrigin: '50% 100%' }} />
+                <span key={i} className="db-bar flex-1 h-full bg-[var(--gold-deep)]" style={{ transform: 'scaleY(0.5)', transformOrigin: '50% 100%' }} />
               ))}
             </div>
             <svg viewBox="0 0 216 80" className="absolute inset-x-3 bottom-3 top-6 w-[calc(100%-24px)] h-[calc(100%-36px)]" preserveAspectRatio="none" aria-hidden="true">
-              <path className="db-line" d="M0 60 C30 50 40 30 70 36 S120 14 150 22 S200 8 216 6" fill="none" stroke="var(--ink)" strokeWidth="1.6" strokeDasharray="300" strokeDashoffset="0" vectorEffect="non-scaling-stroke" />
+              <path className="db-line" d="M0 60 C30 50 40 30 70 36 S120 14 150 22 S200 8 216 6" fill="none" stroke="var(--gold)" strokeWidth="1.6" strokeDasharray="300" strokeDashoffset="0" vectorEffect="non-scaling-stroke" />
             </svg>
             <p className="relative text-[10px] text-[var(--ink-muted)]">Calls resolved this week</p>
           </div>

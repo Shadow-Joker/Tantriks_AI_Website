@@ -112,7 +112,7 @@ export function SolutionsSection() {
   );
 
   return (
-    <section ref={root} id="solutions" className="relative py-24 md:py-32 bg-[var(--bg-alt)] border-y border-[var(--border)]">
+    <section ref={root} id="solutions" className="lamp relative py-24 md:py-32 bg-[var(--bg-alt)]" style={{ '--lamp-x': '70%' } as React.CSSProperties}>
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.02] tracking-tight text-[var(--ink)] max-w-[18ch] mb-4">
           The same platform, tuned to each industry
@@ -135,7 +135,7 @@ export function SolutionsSection() {
                   onClick={() => setActive(i)}
                   className={`shrink-0 flex items-center gap-3 px-4 py-3.5 text-left border rounded-[2px] cursor-pointer transition-colors ${
                     on
-                      ? 'bg-[var(--surface)] border-[var(--border-strong)] text-[var(--ink)]'
+                      ? 'bg-[var(--surface)] border-[var(--gold)] text-[var(--ink)]'
                       : 'border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:bg-[var(--surface)]/60'
                   }`}
                 >
@@ -146,15 +146,15 @@ export function SolutionsSection() {
             })}
           </div>
 
-          <div id="solution-panel" role="tabpanel" className="lg:col-span-8 grid md:grid-cols-2 gap-px bg-[var(--border)] border border-[var(--border)] rounded-[3px] overflow-hidden">
+          <div id="solution-panel" role="tabpanel" className="lg:col-span-8 gilded grid md:grid-cols-2 gap-px bg-[var(--border)]">
             <div className="so-detail bg-[var(--surface)] p-7 flex flex-col">
-              <sol.icon className="w-6 h-6 text-[var(--ink)] mb-5" aria-hidden="true" />
+              <sol.icon className="w-6 h-6 text-[var(--gold)] mb-5" aria-hidden="true" />
               <h3 className="font-display text-3xl text-[var(--ink)] mb-3">{sol.label}</h3>
               <p className="text-[15px] text-[var(--ink-secondary)] leading-relaxed mb-6">{sol.summary}</p>
               <ul className="space-y-2.5 mt-auto">
                 {sol.tasks.map((t) => (
                   <li key={t} className="flex gap-3 text-sm text-[var(--ink)]">
-                    <span className="mt-2 w-3 h-px bg-[var(--ink)] shrink-0" aria-hidden="true" />
+                    <span className="mt-2.5 w-3 h-px bg-[var(--gold)] shrink-0" aria-hidden="true" />
                     {t}
                   </li>
                 ))}
@@ -169,7 +169,7 @@ export function SolutionsSection() {
                 </span>
                 <span className="so-wave flex items-center gap-[3px] h-5" aria-hidden="true">
                   {[0.4, 0.8, 1, 0.6, 0.9, 0.5, 0.7].map((h, i) => (
-                    <span key={i} className="w-[3px] bg-[var(--ink)]" style={{ height: `${h * 100}%` }} />
+                    <span key={i} className="w-[3px] bg-[var(--gold)]" style={{ height: `${h * 100}%` }} />
                   ))}
                 </span>
               </div>
@@ -181,7 +181,7 @@ export function SolutionsSection() {
                       line.who === 'system'
                         ? 'font-mono text-xs text-[var(--ink-muted)] border-t border-dashed border-[var(--border-strong)] pt-3'
                         : line.who === 'agent'
-                          ? 'text-[var(--ink)] pl-4 border-l-2 border-[var(--ink)]'
+                          ? 'text-[var(--ink)] pl-4 border-l-2 border-[var(--gold)]'
                           : 'text-[var(--ink-secondary)] pl-4 border-l-2 border-[var(--border-strong)]'
                     }`}
                   >

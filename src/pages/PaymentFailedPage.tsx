@@ -93,7 +93,7 @@ export function PaymentFailedPage() {
           </Link>
         </div>
 
-        <div className="p-8 sm:p-10 rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)]">
+        <div className="p-8 sm:p-10 gilded bg-[var(--surface)]">
           <div className="w-16 h-16 rounded-2xl bg-[var(--bg)] border border-[var(--border-strong)] flex items-center justify-center text-[var(--accent)] mx-auto mb-6">
             <AlertOctagon className="w-8 h-8" aria-hidden="true" />
           </div>

@@ -44,7 +44,7 @@ export function EcosystemSpatial() {
         </div>
 
         {/* Interactive Hub-and-Spoke SVG Motion Diagram + Detail Inspector */}
-        <div className="rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)] overflow-hidden">
+        <div className="gilded bg-[var(--surface)] overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Left Selector Column */}
             <div className="lg:col-span-5 divide-y divide-[var(--border)] border-b lg:border-b-0 lg:border-r border-[var(--border)]">

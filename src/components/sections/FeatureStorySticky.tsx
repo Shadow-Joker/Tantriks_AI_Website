@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { FEATURE_CHAPTERS } from '../../lib/constants';
+import { PathwayCounter } from './PathwayCounter';
 import {
   PathwayTimelineGraphic,
   HF_EASE_OUT,
@@ -10,6 +11,7 @@ export function FeatureStorySticky() {
   const prefersReduced = useReducedMotion();
   const [activeChapterIndex, setActiveChapterIndex] = useState(0);
   const chapterRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const ledgerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -46,16 +48,14 @@ export function FeatureStorySticky() {
   };
 
   return (
-    <section id="pathway" className="py-20 md:py-24 bg-[var(--bg-alt)]">
+    <section id="pathway" className="lamp py-24 md:py-32" style={{ '--lamp-x': '25%', '--lamp-y': '55%' } as React.CSSProperties}>
       <div id="process" className="sr-only" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-12">
           <div className="lg:col-span-6">
-            <p className="text-sm font-medium text-[var(--accent)] mb-2">
-              21-day deployment pathway
-            </p>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-display tracking-tight text-[var(--ink)] leading-[1.08]">
+            <p className="eyebrow mb-3">The 21-day pathway</p>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display tracking-tight text-[var(--ink)] leading-[1.08]">
               From initial conversation to deployment discussions
             </h2>
           </div>
@@ -73,7 +73,8 @@ export function FeatureStorySticky() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* LEFT: Sticky Pathway Summary with Animated Timeline Progress */}
           <div className="lg:col-span-5 lg:sticky lg:top-24">
-            <div className="rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)] p-6 sm:p-8 space-y-6">
+            <div className="gilded bg-[var(--surface)] p-6 sm:p-8 space-y-6">
+              <PathwayCounter track={ledgerRef} />
               <div className="flex items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
                 <span className="text-sm font-semibold text-[var(--ink)]">
                   {activeChapter.headline}
@@ -97,7 +98,7 @@ export function FeatureStorySticky() {
                   transition={{ duration: 0.16, ease: HF_EASE_OUT }}
                   className="space-y-2"
                 >
-                  <p className="font-display text-xl font-bold text-[var(--ink)] leading-snug">
+                  <p className="font-display text-xl text-[var(--ink)] leading-snug">
                     &ldquo;From first contact to deployment discussions in 21 days.&rdquo;
                   </p>
                   <p className="text-sm text-[var(--ink-muted)] leading-relaxed">
@@ -146,7 +147,7 @@ export function FeatureStorySticky() {
           </div>
 
           {/* RIGHT: Sequential 5-Step Timeline Ledger */}
-          <div className="lg:col-span-7 divide-y divide-[var(--border-strong)] border-y border-[var(--border-strong)]">
+          <div ref={ledgerRef} data-pathway-ledger className="lg:col-span-7 divide-y divide-[var(--border-strong)] border-y border-[var(--border-strong)]">
             {FEATURE_CHAPTERS.map((chapter, i) => {
               const isActive = activeChapterIndex === i;
               return (
@@ -174,7 +175,7 @@ export function FeatureStorySticky() {
                       {chapter.metrics[0]?.value}
                     </span>
                   </div>
-                  <h3 className="text-2xl font-bold font-display text-[var(--ink)] mb-1">
+                  <h3 className="text-2xl font-display text-[var(--ink)] mb-1">
                     {chapter.headline}
                   </h3>
                   <p className="text-sm font-semibold text-[var(--ink-secondary)] mb-2.5">

@@ -5,84 +5,98 @@
 @theme {
   --radius-md: 2px;
   --radius-lg: 2px;
-  --radius-xl: 3px;
-  --radius-2xl: 4px;
-  --radius-3xl: 4px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
 }
 
 @layer base {
   :root {
-    /* Ink Orbit — monochrome editorial palette (see DESIGN.md) */
-    --font-display: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
-    --font-body: 'Manrope', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    /* Clair Obscur — Canvas (light). See design_33.md */
+    --font-display: 'Cormorant Garamond', 'Cormorant', 'Iowan Old Style', Georgia, serif;
+    --font-body: 'Jost', 'Futura', ui-sans-serif, system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-    --bg: #EFEFEF;
-    --bg-alt: #E9E9E9;
-    --surface: #FBFBFB;
-    --surface-elevated: #FFFFFF;
-    --surface-subtle: #F4F4F4;
+    --bg: #EFE8DA;
+    --bg-alt: #E6DCC8;
+    --surface: #F7F2E7;
+    --surface-elevated: #FFFBF2;
+    --surface-subtle: #ECE3D2;
 
-    --ink: #151515;
-    --ink-secondary: #3D3D3D;
-    --ink-muted: #7B7B7B;
-    --faint: #A8A8A8;
+    --ink: #1A1510;
+    --ink-secondary: #3F3528;
+    --ink-muted: #6F6452;
+    --faint: #9A8D78;
 
-    --accent: #111111;
-    --accent-hover: #2B2B2B;
-    --accent-soft: rgba(0, 0, 0, 0.06);
-    --accent-ink: #FFFFFF;
+    --gold: #9C7A2E;
+    --gold-bright: #B8923A;
+    --gold-deep: #6B521E;
+    --petal: #9E2F2F;
 
-    --border: #E2E2E2;
-    --border-strong: #CFCFCF;
-    --bracket: #C9C9C9;
-    --hatch: rgba(0, 0, 0, 0.06);
-    --inv: #161616;
-    --inv-ink: #F5F5F5;
-    --live: #22C55E;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 8px 24px -12px rgba(0, 0, 0, 0.12);
+    --accent: #1A1510;
+    --accent-hover: #3A2F22;
+    --accent-soft: rgba(156, 122, 46, 0.10);
+    --accent-ink: #F7F2E7;
 
-    --danger-bg: rgba(185, 28, 28, 0.08);
-    --danger-border: rgba(185, 28, 28, 0.28);
-    --danger-ink: #991B1B;
+    --border: rgba(26, 21, 16, 0.12);
+    --border-strong: rgba(26, 21, 16, 0.24);
+    --bracket: var(--gold);
+    --lamp: rgba(184, 146, 58, 0.16);
+    --grain-opacity: 0.09;
+    --inv: #1A1510;
+    --inv-ink: #F1E9D8;
+    --live: #3E8E45;
+    --shadow: 0 1px 2px rgba(26, 21, 16, 0.06), 0 24px 48px -28px rgba(60, 40, 10, 0.35);
 
-    --warning-bg: rgba(180, 83, 9, 0.08);
-    --warning-border: rgba(180, 83, 9, 0.28);
-    --warning-ink: #92400E;
+    --danger-bg: rgba(158, 47, 47, 0.08);
+    --danger-border: rgba(158, 47, 47, 0.3);
+    --danger-ink: #8A2525;
+
+    --warning-bg: rgba(156, 122, 46, 0.1);
+    --warning-border: rgba(156, 122, 46, 0.35);
+    --warning-ink: #6B521E;
   }
 
   html.dark {
-    --bg: #0B0B0B;
-    --bg-alt: #1D1D1D;
-    --surface: #121212;
-    --surface-elevated: #1E1E1E;
-    --surface-subtle: #181818;
+    /* Clair Obscur — Obsidian (dark, default) */
+    --bg: #0A0908;
+    --bg-alt: #12100D;
+    --surface: #16130F;
+    --surface-elevated: #1E1A14;
+    --surface-subtle: #1A1611;
 
-    --ink: #EEEEEE;
-    --ink-secondary: #C9C9C9;
-    --ink-muted: #8D8D8D;
-    --faint: #5D5D5D;
+    --ink: #F1E9D8;
+    --ink-secondary: #C9BEA8;
+    --ink-muted: #8C8270;
+    --faint: #6A6152;
 
-    --accent: #EEEEEE;
-    --accent-hover: #FFFFFF;
-    --accent-soft: rgba(255, 255, 255, 0.08);
-    --accent-ink: #111111;
+    --gold: #C9A24A;
+    --gold-bright: #E8C877;
+    --gold-deep: #7A5E24;
+    --petal: #B23A3A;
 
-    --border: #262626;
-    --border-strong: #363636;
-    --bracket: #444444;
-    --hatch: rgba(255, 255, 255, 0.05);
-    --inv: #EFEFEF;
-    --inv-ink: #121212;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px -14px rgba(0, 0, 0, 0.7);
+    --accent: #C9A24A;
+    --accent-hover: #E8C877;
+    --accent-soft: rgba(201, 162, 74, 0.10);
+    --accent-ink: #0A0908;
 
-    --danger-bg: rgba(239, 68, 68, 0.12);
-    --danger-border: rgba(248, 113, 113, 0.35);
-    --danger-ink: #FCA5A5;
+    --border: rgba(201, 162, 74, 0.14);
+    --border-strong: rgba(201, 162, 74, 0.32);
+    --bracket: var(--gold);
+    --lamp: rgba(201, 162, 74, 0.10);
+    --grain-opacity: 0.06;
+    --inv: #F1E9D8;
+    --inv-ink: #0A0908;
+    --live: #6FBF73;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 30px 60px -30px rgba(0, 0, 0, 0.7);
 
-    --warning-bg: rgba(245, 158, 11, 0.12);
-    --warning-border: rgba(251, 191, 36, 0.35);
-    --warning-ink: #FCD34D;
+    --danger-bg: rgba(178, 58, 58, 0.14);
+    --danger-border: rgba(178, 58, 58, 0.4);
+    --danger-ink: #E89A9A;
+
+    --warning-bg: rgba(201, 162, 74, 0.12);
+    --warning-border: rgba(201, 162, 74, 0.4);
+    --warning-ink: #E8C877;
   }
 
   html {
@@ -98,10 +112,9 @@
     padding: 0;
     min-height: 100dvh;
     background-color: var(--bg);
-    background-image: repeating-linear-gradient(135deg, var(--hatch) 0 1px, transparent 1px 10px);
-    background-attachment: fixed;
     color: var(--ink);
-    font-size: 15px;
+    font-size: 17px;
+    line-height: 1.65;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -221,52 +234,141 @@ html.dark .skeleton-shimmer-effect::after {
   }
 }
 
-/* ---- Ink Orbit utilities (DESIGN.md §4–5) ---- */
+/* ---- Clair Obscur utilities (design_33.md §5–7) ---- */
 h1, h2, h3, h4, h5, h6, .font-display {
   font-weight: 500;
-  font-stretch: condensed;
+  letter-spacing: -0.01em;
+  font-variant-numeric: oldstyle-nums;
 }
 
 [class*="bg-[var(--surface)]"], [class*="bg-[var(--surface-elevated)]"] {
   box-shadow: var(--shadow);
 }
 
+/* Painted ground: fixed film grain over the whole page. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.42  0 0 0 0 0.3  0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+html.dark body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* Chiaroscuro lamp: a soft warm light behind a section's focal point. */
+.lamp {
+  position: relative;
+  isolation: isolate;
+}
+
+.lamp::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: var(--lamp-x, 50%);
+  top: var(--lamp-y, 40%);
+  width: var(--lamp-size, 900px);
+  height: var(--lamp-size, 900px);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, var(--lamp) 0%, transparent 62%);
+  opacity: var(--lamp-on, 1);
+  transition: opacity 0.6s ease;
+}
+
+/* Gilded frame with Art Deco corner ornaments. */
+.gilded {
+  position: relative;
+  border: 1px solid var(--border-strong);
+}
+
+.gilded::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  background-color: var(--gold);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cg transform='rotate%280 11 11%29' fill='none' stroke='black' stroke-width='1.2'%3E%3Cpath d='M1 21V1h20'/%3E%3Cpath d='M5 21V5h16'/%3E%3Cpath d='M9 9h3v3H9z' fill='black'/%3E%3C/g%3E%3C/svg%3E") top left / 22px 22px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cg transform='rotate%2890 11 11%29' fill='none' stroke='black' stroke-width='1.2'%3E%3Cpath d='M1 21V1h20'/%3E%3Cpath d='M5 21V5h16'/%3E%3Cpath d='M9 9h3v3H9z' fill='black'/%3E%3C/g%3E%3C/svg%3E") top right / 22px 22px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cg transform='rotate%28180 11 11%29' fill='none' stroke='black' stroke-width='1.2'%3E%3Cpath d='M1 21V1h20'/%3E%3Cpath d='M5 21V5h16'/%3E%3Cpath d='M9 9h3v3H9z' fill='black'/%3E%3C/g%3E%3C/svg%3E") bottom right / 22px 22px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cg transform='rotate%28270 11 11%29' fill='none' stroke='black' stroke-width='1.2'%3E%3Cpath d='M1 21V1h20'/%3E%3Cpath d='M5 21V5h16'/%3E%3Cpath d='M9 9h3v3H9z' fill='black'/%3E%3C/g%3E%3C/svg%3E") bottom left / 22px 22px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cg transform='rotate%280 11 11%29' fill='none' stroke='black' stroke-width='1.2'%3E%3Cpath d='M1 21V1h20'/%3E%3Cpath d='M5 21V5h16'/%3E%3Cpath d='M9 9h3v3H9z' fill='black'/%3E%3C/g%3E%3C/svg%3E") top left / 22px 22px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cg transform='rotate%2890 11 11%29' fill='none' stroke='black' stroke-width='1.2'%3E%3Cpath d='M1 21V1h20'/%3E%3Cpath d='M5 21V5h16'/%3E%3Cpath d='M9 9h3v3H9z' fill='black'/%3E%3C/g%3E%3C/svg%3E") top right / 22px 22px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cg transform='rotate%28180 11 11%29' fill='none' stroke='black' stroke-width='1.2'%3E%3Cpath d='M1 21V1h20'/%3E%3Cpath d='M5 21V5h16'/%3E%3Cpath d='M9 9h3v3H9z' fill='black'/%3E%3C/g%3E%3C/svg%3E") bottom right / 22px 22px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cg transform='rotate%28270 11 11%29' fill='none' stroke='black' stroke-width='1.2'%3E%3Cpath d='M1 21V1h20'/%3E%3Cpath d='M5 21V5h16'/%3E%3Cpath d='M9 9h3v3H9z' fill='black'/%3E%3C/g%3E%3C/svg%3E") bottom left / 22px 22px no-repeat;
+  opacity: 0.75;
+  transition: opacity 0.4s ease, background-color 0.4s ease;
+}
+
+.gilded:hover::after {
+  opacity: 1;
+  background-color: var(--gold-bright);
+}
+
+.gilded-double {
+  outline: 1px solid var(--border-strong);
+  outline-offset: 5px;
+}
+
+/* Gold rule with a centre diamond, used between major sections. */
+.gold-rule {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--gold);
+}
+
+.gold-rule::before, .gold-rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold) 40%, var(--gold) 60%, transparent);
+  opacity: 0.6;
+}
+
+/* Gilding glint on primary buttons. */
+.btn-gild {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-gild::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 244, 214, 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+
+.btn-gild:hover::after {
+  transition: transform 0.75s cubic-bezier(.2, .8, .2, 1);
+  transform: translateX(120%);
+}
+
+.text-gold {
+  color: var(--gold);
+}
+
 .bracket {
   position: relative;
 }
 
-.bracket::before, .bracket::after {
-  content: '';
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  pointer-events: none;
-  border: 1px solid var(--bracket);
-}
-
-.bracket::before {
-  top: -1px;
-  left: -1px;
-  border-right: 0;
-  border-bottom: 0;
-}
-
-.bracket::after {
-  right: -1px;
-  bottom: -1px;
-  border-left: 0;
-  border-top: 0;
-}
-
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--faint);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--gold);
 }
 
-@keyframes live-ping {
-  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
-  80%, 100% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+@media (prefers-reduced-motion: reduce) {
+  .btn-gild::after { display: none; }
 }

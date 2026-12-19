@@ -12,19 +12,17 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 function getInitialTheme(): Theme {
-  if (typeof window === 'undefined') return 'light';
+  if (typeof window === 'undefined') return 'dark';
   try {
     const savedTheme = localStorage.getItem('tantriks_theme');
     if (savedTheme === 'light' || savedTheme === 'dark') {
       return savedTheme;
     }
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
   } catch {
     // Fallback when storage is unavailable
   }
-  return 'light';
+  // Obsidian (dark) is the default look; see design_33.md.
+  return 'dark';
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -44,7 +42,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     if (themeMeta) {
-      themeMeta.setAttribute('content', isDark ? '#0B0B0B' : '#EFEFEF');
+      themeMeta.setAttribute('content', isDark ? '#0A0908' : '#EFE8DA');
     }
 
     try {
