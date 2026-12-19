@@ -115,7 +115,6 @@
     color: var(--ink);
     font-size: 17px;
     line-height: 1.65;
-    overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -232,6 +231,17 @@ html.dark .skeleton-shimmer-effect::after {
     animation: none !important;
     display: none !important;
   }
+}
+
+/* Never let the page pan sideways (iOS ignores overflow-x on body alone).
+   clip, unlike hidden, keeps position: sticky working. */
+html {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
 }
 
 /* ---- Clair Obscur utilities (design_33.md §5–7) ---- */
