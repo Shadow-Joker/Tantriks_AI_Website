@@ -4,6 +4,7 @@ import './index.css';
 import App from './App.tsx';
 import { RouterProvider } from './router/Router.tsx';
 import { ThemeProvider } from './context/ThemeContext.tsx';
+import { Analytics } from '@vercel/analytics/react';
 
 // Synchronize initial theme class before React mounts to prevent theme flash
 try {
@@ -27,6 +28,8 @@ createRoot(document.getElementById('root')!).render(
     <ThemeProvider>
       <RouterProvider>
         <App />
+        {/* Vercel Web Analytics: anonymous, cookie-free page views (enable it in the Vercel dashboard). */}
+        <Analytics />
       </RouterProvider>
     </ThemeProvider>
   </StrictMode>,
