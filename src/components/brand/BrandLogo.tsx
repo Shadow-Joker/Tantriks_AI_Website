@@ -20,7 +20,7 @@ export function BrandLogo({ size = 32, wordmarkScale = 1.5, className = '' }: Br
       aria-label="Tantriks AI Solutions"
       className={`inline-flex items-center gap-2 ${className}`}
     >
-      <img src={markUrl} alt="" aria-hidden="true" style={{ height: size, width: 'auto' }} />
+      <img src={markUrl} alt="" aria-hidden="true" className="dark:brightness-[1.3] dark:saturate-[1.15]" style={{ height: size, width: 'auto' }} />
       <span
         aria-hidden="true"
         className="bg-[var(--ink)]"

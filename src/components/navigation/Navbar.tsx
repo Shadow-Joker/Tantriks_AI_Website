@@ -82,7 +82,7 @@ export function Navbar() {
     <>
       <header
         ref={headerRef}
-        className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-200 ${
+        className={`fixed top-0 left-0 right-0 z-[70] transition-colors duration-200 ${
           solid
             ? 'bg-[var(--surface)]/95 backdrop-blur-md border-b border-[var(--border)]'
             : 'bg-transparent border-b border-transparent'
@@ -109,7 +109,7 @@ export function Navbar() {
                 onClick={() => setSearchOpen(true)}
                 aria-label="Search the site"
                 title="Search (Ctrl K)"
-                className={`${iconBtn} text-[var(--ink-secondary)] hover:text-[var(--ink)]`}
+                className={`${iconBtn} text-[var(--ink)] hover:text-[var(--gold-bright)]`}
               >
                 <Search className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -120,7 +120,7 @@ export function Navbar() {
                 aria-label={menuOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={menuOpen}
                 aria-controls="site-menu"
-                className={`${iconBtn} border border-[var(--border-strong)] hover:bg-[var(--accent-soft)]`}
+                className={`${iconBtn} border border-[var(--gold)] text-[var(--ink)] hover:text-[var(--gold-bright)] hover:bg-[var(--accent-soft)]`}
               >
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
