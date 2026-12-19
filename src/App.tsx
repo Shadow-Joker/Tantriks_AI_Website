@@ -1,10 +1,11 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { motion, useScroll, useSpring, useReducedMotion } from 'motion/react';
 import { Navbar } from './components/navigation/Navbar';
 import { Footer } from './components/footer/Footer';
 import { useRouter } from './router/Router';
 import { usePageMetadata } from './hooks/usePageMetadata';
 import { PageSkeleton } from './components/loading/PageSkeleton';
+import { CinematicLoader } from './components/loading/CinematicLoader';
 
 // Home Landing Sections (Eagerly loaded for instant first paint)
 import { Hero } from './components/hero/Hero';
@@ -33,7 +34,7 @@ const SupportPage = lazy(() => import('./pages/SupportPage').then((m) => ({ defa
 const RefundCancellationPage = lazy(() => import('./pages/RefundCancellationPage').then((m) => ({ default: m.RefundCancellationPage })));
 const PaymentFailedPage = lazy(() => import('./pages/PaymentFailedPage').then((m) => ({ default: m.PaymentFailedPage })));
 
-function LandingPage() {
+function LandingPage({ introKey }: { introKey: number }) {
   usePageMetadata(
     'Tantriks AI Solutions | Voice AI built around your business',
     'Tantriks AI Solutions builds intelligent voice AI systems designed around the way your business works. From first contact to deployment discussions in 21 days.'
@@ -43,7 +44,8 @@ function LandingPage() {
     <>
       {/* Order follows the navbar: Explore, Products, Solutions, Pricing, Partners, More */}
       <div id="explore">
-        <Hero />
+        {/* Remounted when the loader opens so the hero intro plays in view. */}
+        <Hero key={introKey} />
         <ProblemChaosToStructure />
       </div>
       <GoldRule />
@@ -71,6 +73,8 @@ function LandingPage() {
 export default function App() {
   const { pathname } = useRouter();
   const prefersReduced = useReducedMotion();
+  const [loading, setLoading] = useState(true);
+  const [introKey, setIntroKey] = useState(0);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
@@ -81,7 +85,7 @@ export default function App() {
   const renderCurrentPage = () => {
     switch (pathname) {
       case '/':
-        return <LandingPage />;
+        return <LandingPage introKey={introKey} />;
       case '/privacy-policy':
         return <PrivacyPolicyPage />;
       case '/terms-and-conditions':
@@ -110,6 +114,9 @@ export default function App() {
 
   return (
     <div className="relative min-h-[100dvh] bg-[var(--bg)] text-[var(--ink)] flex flex-col">
+      {loading && (
+        <CinematicLoader onReveal={() => setIntroKey((k) => k + 1)} onDone={() => setLoading(false)} />
+      )}
       {!prefersReduced && (
         <motion.div
           style={{ scaleX }}
