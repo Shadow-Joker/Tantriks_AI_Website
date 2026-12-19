@@ -12,6 +12,7 @@
   "dependencies": {
     "@gsap/react": "^2.1.2",
     "@vercel/analytics": "^2.0.1",
+    "@vercel/functions": "^4.0.5",
     "canvas-confetti": "^1.9.4",
     "gsap": "^3.15.1",
     "lucide-react": "^1.43.0",
