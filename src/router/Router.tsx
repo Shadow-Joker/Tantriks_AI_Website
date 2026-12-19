@@ -16,13 +16,20 @@ export function useRouter() {
 
 const SAFE_HASH_PATTERN = /^#[A-Za-z_][\w-]*$/;
 
-function scrollToSafeHash(hash: string) {
+/**
+ * Scroll to an in-page anchor. A tab (e.g. an industry in Solutions) scrolls to its
+ * section instead, and every jump is announced with a 'tantriks:anchor' event so
+ * sections can react (open the matching tab).
+ */
+export function scrollToAnchor(hash: string, behavior: ScrollBehavior = 'smooth') {
   if (!SAFE_HASH_PATTERN.test(hash)) return;
   const element = document.getElementById(hash.slice(1));
-  if (element) {
-    element.scrollIntoView({ behavior: 'smooth' });
-  }
+  const target = element?.getAttribute('role') === 'tab' ? element.closest('section') : element;
+  target?.scrollIntoView({ behavior });
+  window.dispatchEvent(new CustomEvent('tantriks:anchor', { detail: hash }));
 }
+
+const scrollToSafeHash = (hash: string) => scrollToAnchor(hash);
 
 export function RouterProvider({ children }: { children: ReactNode }) {
   const [pathname, setPathname] = useState<string>(() => {

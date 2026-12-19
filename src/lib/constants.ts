@@ -6,7 +6,7 @@ export const NAV_ITEMS = [
   { label: 'Ecosystem & n8n', href: '#integrations' },
   { label: '21-Day Pathway', href: '#pathway' },
   { label: 'Why Tantriks', href: '#why-tantriks' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Contact', href: '/contact-us' },
 ];
 
 export const HOW_WE_WORK_STEPS: FeatureChapter[] = [

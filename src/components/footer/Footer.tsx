@@ -62,7 +62,7 @@ export function Footer() {
                 { name: 'About', href: '/#about' },
                 { name: 'Why Tantriks', href: '/#why-tantriks' },
                 { name: '21-Day Pathway', href: '/#pathway' },
-                { name: 'Contact', href: '/#contact' },
+                { name: 'Contact us', href: '/contact-us' },
                 { name: 'Support', href: '/support' },
               ].map((item) => (
                 <li key={item.name}>

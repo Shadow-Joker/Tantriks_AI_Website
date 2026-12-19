@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Stethoscope, Building2, Landmark, ShoppingBag, BedDouble, Truck, type LucideIcon } from 'lucide-react';
 import { gsap, useGSAP } from '../../lib/gsap';
 
@@ -95,6 +95,17 @@ const SOLUTIONS: Solution[] = [
 export function SolutionsSection() {
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
+
+  // Menu links such as #solution-realestate open the matching industry.
+  useEffect(() => {
+    const onAnchor = (e: Event) => {
+      const href = (e as CustomEvent<string>).detail;
+      const i = SOLUTIONS.findIndex((s) => `#solution-${s.id}` === href);
+      if (i >= 0) setActive(i);
+    };
+    window.addEventListener('tantriks:anchor', onAnchor);
+    return () => window.removeEventListener('tantriks:anchor', onAnchor);
+  }, []);
   const sol = SOLUTIONS[active];
 
   // Replay the call transcript each time the industry changes.
@@ -128,6 +139,7 @@ export function SolutionsSection() {
               return (
                 <button
                   key={s.id}
+                  id={`solution-${s.id}`}
                   type="button"
                   role="tab"
                   aria-selected={on}

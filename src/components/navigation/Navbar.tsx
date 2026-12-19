@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { ChevronDown, Menu, X, Search } from 'lucide-react';
 import { BrandLogo } from '../brand/BrandLogo';
-import { useRouter } from '../../router/Router';
+import { useRouter, scrollToAnchor } from '../../router/Router';
 import { ThemeToggle } from './ThemeToggle';
 import { SearchDialog } from './SearchDialog';
 import { NAV_CATEGORIES } from '../../lib/navigation';
@@ -12,7 +12,7 @@ const EASE = [0.2, 0.8, 0.2, 1] as const;
 const QUICK_LINKS = [
   { label: 'Learn', href: '#pathway' },
   { label: 'Support', href: '/support' },
-  { label: 'Contact sales', href: '#contact' },
+  { label: 'Contact sales', href: '/contact-us' },
 ];
 
 /**
@@ -57,22 +57,40 @@ export function Navbar() {
     };
   }, []);
 
+  // Navigation that should run once the menu has finished closing. The menu's
+  // height animation measures the page and restores the scroll position, which
+  // would cancel a scroll started while it is still collapsing.
+  const pendingNav = useRef<(() => void) | null>(null);
+
   const go = useCallback(
     (href: string) => {
-      setMenuOpen(false);
-      setSearchOpen(false);
-      if (href.startsWith('#')) {
-        if (pathname !== '/') {
-          navigate('/' + href);
-          return;
+      const run = () => {
+        if (href.startsWith('#')) {
+          if (pathname !== '/') {
+            navigate('/' + href);
+            return;
+          }
+          scrollToAnchor(href, prefersReduced ? 'auto' : 'smooth');
+        } else {
+          navigate(href);
         }
-        document.querySelector(href)?.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+      };
+      setSearchOpen(false);
+      if (menuOpen) {
+        pendingNav.current = run;
+        setMenuOpen(false);
       } else {
-        navigate(href);
+        run();
       }
     },
-    [pathname, navigate, prefersReduced]
+    [pathname, navigate, prefersReduced, menuOpen]
   );
+
+  const flushPendingNav = useCallback(() => {
+    const run = pendingNav.current;
+    pendingNav.current = null;
+    run?.();
+  }, []);
 
   const solid = scrolled || pathname !== '/' || menuOpen;
   const iconBtn =
@@ -139,7 +157,7 @@ export function Navbar() {
           </nav>
         </div>
 
-        <AnimatePresence>
+        <AnimatePresence onExitComplete={flushPendingNav}>
           {menuOpen && (
             <motion.div
               id="site-menu"
