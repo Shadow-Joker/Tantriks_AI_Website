@@ -217,7 +217,7 @@ export function SupportPage() {
         {/* FAQs */}
         <div className="space-y-3 mb-14">
           {filteredFaqs.length === 0 ? (
-            <div className="p-10 text-center rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)]">
+            <div className="p-10 text-center gilded bg-[var(--surface)]">
               <p className="text-sm font-mono text-[var(--ink-muted)] mb-3">
                 No matching answers found for &ldquo;{searchQuery}&rdquo;.
               </p>
@@ -239,7 +239,7 @@ export function SupportPage() {
               return (
                 <div
                   key={faq.id}
-                  className="rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)] overflow-hidden"
+                  className="gilded bg-[var(--surface)] overflow-hidden"
                 >
                   <button
                     type="button"
@@ -290,7 +290,7 @@ export function SupportPage() {
           </div>
           <a
             href="mailto:info@tantriks.co.in"
-            className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors shrink-0"
+            className="btn-gild inline-flex items-center justify-center gap-2 h-12 px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors shrink-0"
           >
             <Mail className="w-4 h-4" aria-hidden="true" />
             <span>Contact Support</span>

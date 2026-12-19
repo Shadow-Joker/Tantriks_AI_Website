@@ -94,7 +94,7 @@ export function SkeletonCard({
 }) {
   return (
     <div
-      className={`p-6 sm:p-8 rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)] space-y-4 ${className}`}
+      className={`p-6 sm:p-8 gilded bg-[var(--surface)] space-y-4 ${className}`}
       aria-hidden="true"
     >
       {hasHeader && (

@@ -232,7 +232,7 @@ export function Navbar() {
                     <button
                       type="button"
                       onClick={() => go('#demo')}
-                      className="h-11 px-6 text-sm font-medium text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] rounded-[2px] cursor-pointer"
+                      className="btn-gild h-11 px-6 text-sm font-medium text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] rounded-[2px] cursor-pointer"
                     >
                       Get started
                     </button>

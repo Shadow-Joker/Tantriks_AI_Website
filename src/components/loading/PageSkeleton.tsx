@@ -32,7 +32,7 @@ export function PageSkeleton() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div className="hidden lg:block lg:col-span-4 p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)] space-y-3">
+            <div className="hidden lg:block lg:col-span-4 p-6 gilded bg-[var(--surface)] space-y-3">
               <Skeleton className="h-4 w-32 rounded mb-4" />
               {Array.from({ length: 8 }).map((_, i) => (
                 <Skeleton key={i} className="h-8 w-full rounded-lg" />
@@ -71,7 +71,7 @@ export function PageSkeleton() {
             {Array.from({ length: 4 }).map((_, i) => (
               <div
                 key={i}
-                className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)] flex justify-between items-center"
+                className="p-6 gilded bg-[var(--surface)] flex justify-between items-center"
               >
                 <div className="space-y-2 flex-1">
                   <Skeleton className="h-3 w-20" />
@@ -95,7 +95,7 @@ export function PageSkeleton() {
       <span className="sr-only">Loading page...</span>
       <div className="max-w-md mx-auto px-4 sm:px-6 w-full">
         <Skeleton className="h-4 w-24 rounded mb-6" />
-        <div className="p-8 sm:p-10 rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)] text-center space-y-6">
+        <div className="p-8 sm:p-10 gilded bg-[var(--surface)] text-center space-y-6">
           <Skeleton className="w-14 h-14 rounded-xl mx-auto" />
           <div className="space-y-2">
             <Skeleton className="h-7 w-3/4 rounded-lg mx-auto" />

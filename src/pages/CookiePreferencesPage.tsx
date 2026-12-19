@@ -150,11 +150,11 @@ export function CookiePreferencesPage() {
         </div>
 
         {/* Global Action Bar */}
-        <div className="flex flex-wrap items-center gap-3 p-4 mb-8 rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)]">
+        <div className="flex flex-wrap items-center gap-3 p-4 mb-8 gilded bg-[var(--surface)]">
           <button
             type="button"
             onClick={handleAcceptAll}
-            className="h-11 px-5 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
+            className="btn-gild h-11 px-5 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
           >
             Accept All
           </button>
@@ -177,7 +177,7 @@ export function CookiePreferencesPage() {
         {/* Cookie Categories Stack */}
         <div className="space-y-4 mb-10">
           {/* 1. Essential */}
-          <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)]">
+          <div className="p-6 gilded bg-[var(--surface)]">
             <div className="flex items-start justify-between gap-4">
               <div className="flex-1">
                 <div className="flex flex-wrap items-center gap-2 mb-2">
@@ -220,7 +220,7 @@ export function CookiePreferencesPage() {
             return (
               <div
                 key={cat.key}
-                className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)] hover:border-[var(--accent)] transition-colors"
+                className="p-6 gilded bg-[var(--surface)] hover:border-[var(--accent)] transition-colors"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1">

@@ -11,7 +11,7 @@ export function AccessDeniedPage() {
   return (
     <div className="pt-28 pb-20 md:pt-36 md:pb-28 bg-[var(--bg)] text-[var(--ink)] min-h-screen flex flex-col justify-center">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center">
-        <div className="w-16 h-16 rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)] flex items-center justify-center mx-auto mb-6">
+        <div className="w-16 h-16 gilded bg-[var(--surface)] flex items-center justify-center mx-auto mb-6">
           <ShieldAlert className="w-8 h-8 text-[var(--accent)]" aria-hidden="true" />
         </div>
 
@@ -30,7 +30,7 @@ export function AccessDeniedPage() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
             href="/"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-12 px-7 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors"
+            className="btn-gild w-full sm:w-auto inline-flex items-center justify-center gap-2 h-12 px-7 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors"
           >
             <Home className="w-4 h-4" aria-hidden="true" />
             <span>Back to Home</span>

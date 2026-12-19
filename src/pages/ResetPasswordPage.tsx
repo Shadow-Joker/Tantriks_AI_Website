@@ -102,7 +102,7 @@ export function ResetPasswordPage() {
           </Link>
         </div>
 
-        <div className="p-8 sm:p-10 rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)]">
+        <div className="p-8 sm:p-10 gilded bg-[var(--surface)]">
           <div className="w-14 h-14 rounded-xl bg-[var(--bg)] border border-[var(--border-strong)] flex items-center justify-center text-[var(--accent)] mb-6 mx-auto">
             {status === 'SUCCESS' ? (
               <CheckCircle2 className="w-7 h-7" aria-hidden="true" />
@@ -126,7 +126,7 @@ export function ResetPasswordPage() {
                   </p>
                   <Link
                     href="/"
-                    className="w-full h-11 inline-flex items-center justify-center px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors"
+                    className="btn-gild w-full h-11 inline-flex items-center justify-center px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors"
                   >
                     Back to Sign In
                   </Link>
@@ -218,7 +218,7 @@ export function ResetPasswordPage() {
                       setMode('REQUEST');
                       setStatus('IDLE');
                     }}
-                    className="w-full h-11 inline-flex items-center justify-center px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
+                    className="btn-gild w-full h-11 inline-flex items-center justify-center px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
                   >
                     Request New Link
                   </button>
@@ -233,7 +233,7 @@ export function ResetPasswordPage() {
                   </p>
                   <Link
                     href="/"
-                    className="w-full h-11 inline-flex items-center justify-center px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors"
+                    className="btn-gild w-full h-11 inline-flex items-center justify-center px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors"
                   >
                     Back to Sign In
                   </Link>

@@ -128,7 +128,7 @@ export function LegalPageLayout({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* LEFT: Desktop Sticky Table of Contents */}
           <aside className="hidden lg:block lg:col-span-4 sticky top-24">
-            <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)]">
+            <div className="p-6 gilded bg-[var(--surface)]">
               <div className="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)] mb-4 flex items-center gap-2">
                 <ListFilter className="w-4 h-4" aria-hidden="true" />
                 <span>Table of Contents</span>
@@ -164,7 +164,7 @@ export function LegalPageLayout({
               <section
                 key={sec.id}
                 id={sec.id}
-                className="scroll-mt-24 p-6 sm:p-8 rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)]"
+                className="scroll-mt-24 p-6 sm:p-8 gilded bg-[var(--surface)]"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <span className="font-mono text-xs font-bold text-[var(--accent-ink)] bg-[var(--accent)] px-2.5 py-1 rounded-md">
@@ -192,7 +192,7 @@ export function LegalPageLayout({
               </div>
               <a
                 href="mailto:info@tantriks.co.in"
-                className="inline-flex items-center gap-2 h-11 px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors shrink-0"
+                className="btn-gild inline-flex items-center gap-2 h-11 px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors shrink-0"
               >
                 <Mail className="w-4 h-4" aria-hidden="true" />
                 <span>info@tantriks.co.in</span>

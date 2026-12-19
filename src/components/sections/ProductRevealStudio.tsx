@@ -83,7 +83,7 @@ export function ProductRevealStudio() {
         </div>
 
         {/* Clean Tabbed Capability Specification with Sliding Pill & Inline Motion Graphic */}
-        <div className="rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)] overflow-hidden mb-10">
+        <div className="gilded bg-[var(--surface)] overflow-hidden mb-10">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 px-6 py-4 bg-[var(--surface-elevated)] border-b border-[var(--border)]">
             <div
               role="tablist"
@@ -219,7 +219,7 @@ export function ProductRevealStudio() {
             <div className="lg:col-span-4 flex flex-col gap-3">
               <a
                 href="mailto:info@tantriks.co.in?subject=Voice%20AI%20Demo%20Access%20Request"
-                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-[2px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] active:scale-[0.98] text-[var(--accent-ink)] font-semibold text-sm transition-all duration-150"
+                className="btn-gild inline-flex items-center justify-center gap-2 h-12 px-6 rounded-[2px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] active:scale-[0.98] text-[var(--accent-ink)] font-semibold text-sm transition-all duration-150"
               >
                 <span>Request demo access</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

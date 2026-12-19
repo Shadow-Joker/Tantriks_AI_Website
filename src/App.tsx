@@ -18,6 +18,7 @@ import { ProductCards } from './components/sections/ProductCards';
 import { SolutionsSection } from './components/sections/SolutionsSection';
 import { PricingSection } from './components/sections/PricingSection';
 import { FaqSection } from './components/sections/FaqSection';
+import { GoldRule } from './components/sections/GoldRule';
 
 // Sub-pages (Code-split for lightweight initial bundle)
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
@@ -45,18 +46,23 @@ function LandingPage() {
         <Hero />
         <ProblemChaosToStructure />
       </div>
+      <GoldRule />
       <ProductCards />
       <ProductRevealStudio />
+      <GoldRule />
       <SolutionsSection />
       <FeatureStorySticky />
+      <GoldRule />
       <PricingSection />
       <div id="partners">
         <EcosystemSpatial />
       </div>
+      <GoldRule />
       <div id="more">
         <MetricsSocialProof />
         <FaqSection />
       </div>
+      <GoldRule />
       <FinalCTAClimax />
     </>
   );

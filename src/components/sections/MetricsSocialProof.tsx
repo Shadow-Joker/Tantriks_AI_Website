@@ -24,7 +24,7 @@ export function MetricsSocialProof() {
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)] space-y-2">
+            <div className="p-6 gilded bg-[var(--surface)] space-y-2">
               <p className="text-xs font-medium text-[var(--ink-muted)]">
                 Voice AI systems, workflow integration, n8n automation, 21-day pathway
               </p>
@@ -67,7 +67,7 @@ export function MetricsSocialProof() {
             whileInView={{ opacity: 1, filter: 'blur(0px)' }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.38, ease: HF_EASE_OUT }}
-            className="p-7 sm:p-8 rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)] flex flex-col justify-between"
+            className="p-7 sm:p-8 gilded bg-[var(--surface)] flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent)] mb-4">
@@ -91,7 +91,7 @@ export function MetricsSocialProof() {
             whileInView={{ opacity: 1, filter: 'blur(0px)' }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.38, delay: 0.08, ease: HF_EASE_OUT }}
-            className="p-7 sm:p-8 rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)] flex flex-col justify-between"
+            className="p-7 sm:p-8 gilded bg-[var(--surface)] flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent)] mb-4">

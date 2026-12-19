@@ -82,7 +82,7 @@ export function VerifyEmailPage() {
           </Link>
         </div>
 
-        <div className="p-8 sm:p-10 rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)] text-center">
+        <div className="p-8 sm:p-10 gilded bg-[var(--surface)] text-center">
           <div className="w-14 h-14 rounded-xl bg-[var(--bg)] border border-[var(--border-strong)] flex items-center justify-center text-[var(--accent)] mx-auto mb-6">
             {state === 'VERIFIED' ? (
               <CheckCircle2 className="w-7 h-7" aria-hidden="true" />
@@ -105,7 +105,7 @@ export function VerifyEmailPage() {
               </p>
               <Link
                 href="/"
-                className="w-full h-11 inline-flex items-center justify-center px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors"
+                className="btn-gild w-full h-11 inline-flex items-center justify-center px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors"
               >
                 Go to Dashboard
               </Link>
@@ -121,7 +121,7 @@ export function VerifyEmailPage() {
               <button
                 type="button"
                 onClick={handleResend}
-                className="w-full h-11 inline-flex items-center justify-center gap-2 px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
+                className="btn-gild w-full h-11 inline-flex items-center justify-center gap-2 px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
               >
                 <Send className="w-4 h-4" aria-hidden="true" />
                 <span>Request New Link</span>
@@ -138,7 +138,7 @@ export function VerifyEmailPage() {
               <button
                 type="button"
                 onClick={handleResend}
-                className="w-full h-11 inline-flex items-center justify-center gap-2 px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
+                className="btn-gild w-full h-11 inline-flex items-center justify-center gap-2 px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
               >
                 <RefreshCw className="w-4 h-4" aria-hidden="true" />
                 <span>Try Again</span>
@@ -178,7 +178,7 @@ export function VerifyEmailPage() {
                         type="button"
                         onClick={handleSaveEmail}
                         aria-label="Save email address"
-                        className="h-11 px-4 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] rounded-lg text-sm font-semibold cursor-pointer shrink-0"
+                        className="btn-gild h-11 px-4 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-ink)] rounded-lg text-sm font-semibold cursor-pointer shrink-0"
                       >
                         <Check className="w-4 h-4" />
                       </button>
@@ -211,7 +211,7 @@ export function VerifyEmailPage() {
                 <button
                   type="button"
                   onClick={handleOpenEmail}
-                  className="w-full h-11 inline-flex items-center justify-center gap-2 px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
+                  className="btn-gild w-full h-11 inline-flex items-center justify-center gap-2 px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors cursor-pointer"
                 >
                   <Mail className="w-4 h-4" aria-hidden="true" />
                   <span>Open Email</span>
