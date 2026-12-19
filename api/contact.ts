@@ -1,6 +1,8 @@
 /**
  * Vercel Function: POST /api/contact
- * Validates a contact-form submission and emails it to the team through Resend.
+ * Validates a contact-form submission and emails it to the team: through Resend when
+ * RESEND_API_KEY is set, otherwise through FormSubmit (formsubmit.co), sent from here so
+ * visitors' browsers and ad-blockers never talk to a third party.
  *
  * Environment variables (set in Vercel → Project → Settings → Environment Variables):
  *   RESEND_API_KEY      required. API key from resend.com.
@@ -10,7 +12,13 @@
  *                       Default: Resend's test sender, which only delivers to the Resend account owner.
  */
 
+import { waitUntil } from '@vercel/functions';
+
 declare const process: { env: Record<string, string | undefined> };
+
+const SITE = 'https://www.tantriks.co.in';
+/** How long the visitor waits for FormSubmit before we reply and let it finish in the background. */
+const FORMSUBMIT_WAIT_MS = 8000;
 
 const INTERESTS = new Set([
   'Voice receptionist',
@@ -64,9 +72,6 @@ export async function POST(request: Request): Promise<Response> {
     return json(422, { error: 'Please fill in your name, a valid email and a message.' });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) return json(503, { error: 'The contact form is not configured yet.' });
-
   const rows: [string, string][] = [
     ['Name', name],
     ['Email', email],
@@ -84,14 +89,20 @@ export async function POST(request: Request): Promise<Response> {
     </table>
     <p style="font-family:Arial,sans-serif;font-size:14px;white-space:pre-wrap">${escapeHtml(message)}</p>`;
 
+  const to = process.env.CONTACT_TO_EMAIL || 'info@tantriks.co.in';
+  const subject = `Website enquiry from ${name}${company ? ` (${company})` : ''}`;
+
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return sendViaFormSubmit(to, subject, rows, message, email);
+
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       from: process.env.CONTACT_FROM_EMAIL || 'Tantriks website <onboarding@resend.dev>',
-      to: [process.env.CONTACT_TO_EMAIL || 'info@tantriks.co.in'],
+      to: [to],
       reply_to: email,
-      subject: `Website enquiry from ${name}${company ? ` (${company})` : ''}`,
+      subject,
       html,
       text: `${rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${message}`,
     }),
@@ -99,4 +110,57 @@ export async function POST(request: Request): Promise<Response> {
 
   if (!res.ok) return json(502, { error: 'The message could not be delivered.' });
   return json(200, { ok: true });
+}
+
+/**
+ * FormSubmit can take 30-40 s to answer. Wait a few seconds so an outright refusal
+ * (e.g. the inbox has not clicked FormSubmit's activation link) reaches the visitor as
+ * an error with the email fallback; if it is still working after that, reply right away
+ * and let the delivery finish in the background.
+ */
+async function sendViaFormSubmit(
+  to: string,
+  subject: string,
+  rows: [string, string][],
+  message: string,
+  replyTo: string
+): Promise<Response> {
+  const fields: Record<string, string> = Object.fromEntries(rows.map(([k, v]) => [k, v || '-']));
+  const delivery = fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+      Origin: SITE,
+      Referer: `${SITE}/contact-us`,
+    },
+    body: JSON.stringify({
+      _subject: subject,
+      _template: 'table',
+      _captcha: 'false',
+      _replyto: replyTo,
+      ...fields,
+      Message: message,
+    }),
+  })
+    .then(async (res) => {
+      const body = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
+      const ok = res.ok && (body.success === true || body.success === 'true');
+      if (!ok) console.error('FormSubmit refused the enquiry', res.status, body.message);
+      return ok;
+    })
+    .catch((err: unknown) => {
+      console.error('FormSubmit request failed', err);
+      return false;
+    });
+
+  const early = await Promise.race([
+    delivery,
+    new Promise<'pending'>((resolve) => setTimeout(() => resolve('pending'), FORMSUBMIT_WAIT_MS)),
+  ]);
+  if (early === 'pending') {
+    waitUntil(delivery);
+    return json(202, { ok: true });
+  }
+  return early ? json(200, { ok: true }) : json(502, { error: 'The message could not be delivered.' });
 }
