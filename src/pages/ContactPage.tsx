@@ -47,6 +47,31 @@ function mailtoFor(f: Fields, interests: string[]) {
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
+/** Sends the enquiry through FormSubmit (formsubmit.co). Returns true once it is accepted. */
+async function sendViaFormSubmit(f: Fields, interests: string[]): Promise<boolean> {
+  const res = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      _subject: `Website enquiry from ${f.name.trim()}${f.company.trim() ? ` (${f.company.trim()})` : ''}`,
+      _template: 'table',
+      _captcha: 'false',
+      _replyto: f.email.trim(),
+      Name: f.name.trim(),
+      Email: f.email.trim(),
+      Company: f.company.trim() || '-',
+      Phone: f.phone.trim() || '-',
+      'Interested in': interests.join(', ') || '-',
+      Message: f.message.trim(),
+      Page: window.location.href,
+    }),
+  });
+  if (!res.ok) return false;
+  const data = (await res.json().catch(() => ({}))) as { success?: string | boolean };
+  // Before the inbox owner clicks FormSubmit's one-time "Activate" email, success is "false".
+  return data.success === true || data.success === 'true';
+}
+
 const inputClass =
   'w-full bg-[var(--bg)] border border-[var(--border-strong)] rounded-[2px] px-4 py-3 text-[15px] text-[var(--ink)] placeholder:text-[var(--faint)] transition-colors focus:outline-none focus:border-[var(--gold)] focus:ring-1 focus:ring-[var(--gold)] aria-[invalid=true]:border-[var(--danger-ink)]';
 
@@ -111,13 +136,28 @@ export function ContactPage() {
       return;
     }
     setStatus('sending');
+    // Bots fill the hidden field; give them a quiet success and send nothing.
+    if (honeypot.current?.value) {
+      setStatus('sent');
+      return;
+    }
     try {
+      // 1. Our own endpoint (Resend), when RESEND_API_KEY is configured in Vercel.
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...fields, interests, website: honeypot.current?.value ?? '' }),
-      });
-      setStatus(res.ok ? 'sent' : 'failed');
+        body: JSON.stringify({ ...fields, interests, website: '' }),
+      }).catch(() => null);
+      if (res?.ok) {
+        setStatus('sent');
+        return;
+      }
+      // 2. Otherwise FormSubmit, which emails the details straight to our inbox.
+      if (!res || res.status === 503 || res.status === 404) {
+        setStatus((await sendViaFormSubmit(fields, interests)) ? 'sent' : 'failed');
+        return;
+      }
+      setStatus('failed');
     } catch {
       setStatus('failed');
     }
