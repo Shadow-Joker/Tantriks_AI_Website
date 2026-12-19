@@ -122,7 +122,7 @@ export function SolutionsSection() {
         </p>
 
         <div className="grid lg:grid-cols-12 gap-6">
-          <div role="tablist" aria-label="Industries" className="lg:col-span-4 flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible -mx-4 px-4 lg:mx-0 lg:px-0">
+          <div role="tablist" aria-label="Industries" className="lg:col-span-4 grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-col gap-2 lg:gap-1">
             {SOLUTIONS.map((s, i) => {
               const on = i === active;
               return (
@@ -133,14 +133,14 @@ export function SolutionsSection() {
                   aria-selected={on}
                   aria-controls="solution-panel"
                   onClick={() => setActive(i)}
-                  className={`shrink-0 flex items-center gap-3 px-4 py-3.5 text-left border rounded-[2px] cursor-pointer transition-colors ${
+                  className={`min-w-0 flex items-center gap-2.5 lg:gap-3 px-3 lg:px-4 py-3 lg:py-3.5 text-left border rounded-[2px] cursor-pointer transition-colors ${
                     on
                       ? 'bg-[var(--surface)] border-[var(--gold)] text-[var(--ink)]'
-                      : 'border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:bg-[var(--surface)]/60'
+                      : 'border-[var(--border)] lg:border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:bg-[var(--surface)]/60'
                   }`}
                 >
                   <s.icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span className="text-[15px] whitespace-nowrap">{s.label}</span>
+                  <span className="text-[15px] leading-tight lg:whitespace-nowrap">{s.label}</span>
                 </button>
               );
             })}
