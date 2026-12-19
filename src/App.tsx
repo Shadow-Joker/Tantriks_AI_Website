@@ -30,6 +30,7 @@ const VerifyEmailPage = lazy(() => import('./pages/VerifyEmailPage').then((m) =>
 const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage').then((m) => ({ default: m.ResetPasswordPage })));
 const AccessDeniedPage = lazy(() => import('./pages/AccessDeniedPage').then((m) => ({ default: m.AccessDeniedPage })));
 const MaintenancePage = lazy(() => import('./pages/MaintenancePage').then((m) => ({ default: m.MaintenancePage })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
 const SupportPage = lazy(() => import('./pages/SupportPage').then((m) => ({ default: m.SupportPage })));
 const RefundCancellationPage = lazy(() => import('./pages/RefundCancellationPage').then((m) => ({ default: m.RefundCancellationPage })));
 const PaymentFailedPage = lazy(() => import('./pages/PaymentFailedPage').then((m) => ({ default: m.PaymentFailedPage })));
@@ -100,6 +101,8 @@ export default function App() {
         return <AccessDeniedPage />;
       case '/maintenance':
         return <MaintenancePage />;
+      case '/contact-us':
+        return <ContactPage />;
       case '/support':
         return <SupportPage />;
       case '/refund-cancellation':

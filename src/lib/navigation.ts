@@ -26,6 +26,7 @@ import {
   HelpCircle,
   LifeBuoy,
   FileText,
+  Mail,
 } from 'lucide-react';
 
 export interface MenuLink {
@@ -98,17 +99,17 @@ export const NAV_CATEGORIES: NavCategory[] = [
       {
         heading: 'By industry',
         links: [
-          { label: 'Clinics and healthcare', description: 'Appointments, reminders, intake', href: '#solutions', icon: Stethoscope },
-          { label: 'Real estate', description: 'Lead qualification and site visits', href: '#solutions', icon: Building2 },
-          { label: 'Finance and lending', description: 'Verification and payment follow-ups', href: '#solutions', icon: Landmark },
+          { label: 'Clinics and healthcare', description: 'Appointments, reminders, intake', href: '#solution-health', icon: Stethoscope },
+          { label: 'Real estate', description: 'Lead qualification and site visits', href: '#solution-realestate', icon: Building2 },
+          { label: 'Finance and lending', description: 'Verification and payment follow-ups', href: '#solution-finance', icon: Landmark },
         ],
       },
       {
         heading: '',
         links: [
-          { label: 'Retail and e-commerce', description: 'Order status and returns', href: '#solutions', icon: ShoppingBag },
-          { label: 'Hospitality', description: 'Bookings and guest requests', href: '#solutions', icon: BedDouble },
-          { label: 'Logistics', description: 'Delivery confirmation and dispatch', href: '#solutions', icon: Truck },
+          { label: 'Retail and e-commerce', description: 'Order status and returns', href: '#solution-retail', icon: ShoppingBag },
+          { label: 'Hospitality', description: 'Bookings and guest requests', href: '#solution-hospitality', icon: BedDouble },
+          { label: 'Logistics', description: 'Delivery confirmation and dispatch', href: '#solution-logistics', icon: Truck },
         ],
       },
     ],
@@ -138,7 +139,7 @@ export const NAV_CATEGORIES: NavCategory[] = [
         links: [
           { label: 'Integrations', description: 'CRM, ERP, databases and APIs', href: '#partners', icon: Plug },
           { label: 'n8n workflows', description: 'Multi-step automation pipelines', href: '#partners', icon: Network },
-          { label: 'Partner with us', description: 'Agencies and system integrators', href: '#contact', icon: Handshake },
+          { label: 'Partner with us', description: 'Agencies and system integrators', href: '/contact-us', icon: Handshake },
         ],
       },
     ],
@@ -153,6 +154,7 @@ export const NAV_CATEGORIES: NavCategory[] = [
         links: [
           { label: 'Why Tantriks', description: 'What makes the approach different', href: '#why-tantriks', icon: Info },
           { label: 'FAQ', description: 'Common questions, answered', href: '#faq', icon: HelpCircle },
+          { label: 'Contact us', description: 'Tell us what you want to build', href: '/contact-us', icon: Mail },
           { label: 'Support', description: 'Get help with a deployment', href: '/support', icon: LifeBuoy },
           { label: 'Legal', description: 'Privacy, terms and refunds', href: '/privacy-policy', icon: FileText },
         ],

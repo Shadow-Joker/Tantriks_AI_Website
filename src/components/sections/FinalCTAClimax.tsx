@@ -1,3 +1,4 @@
+import { Link } from '../../router/Link';
 import { ArrowRight, Mail, Phone, CheckCircle2 } from 'lucide-react';
 import { AcousticHorizonGraphic } from '../motion/HyperMotionGraphics';
 import { FallingPetals } from './FallingPetals';
@@ -27,13 +28,13 @@ export function FinalCTAClimax() {
 
             <div className="lg:col-span-5 space-y-6">
               <div className="flex flex-col sm:flex-row lg:flex-col gap-3">
-                <a
-                  href="mailto:info@tantriks.co.in"
+                <Link
+                  href="/contact-us"
                   className="btn-gild inline-flex items-center justify-center gap-2 h-12 px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] active:scale-[0.98] transition-all duration-150"
                 >
                   <span>Start a conversation</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </a>
+                </Link>
 
                 <a
                   href="#demo"

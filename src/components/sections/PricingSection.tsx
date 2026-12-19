@@ -1,3 +1,4 @@
+import { Link } from '../../router/Link';
 import { useRef } from 'react';
 import { Check } from 'lucide-react';
 import { gsap, useGSAP } from '../../lib/gsap';
@@ -95,8 +96,8 @@ export function PricingSection() {
                   </li>
                 ))}
               </ul>
-              <a
-                href="#contact"
+              <Link
+                href="/contact-us"
                 className={`mt-auto inline-flex items-center justify-center h-11 px-5 text-sm font-medium rounded-[2px] transition-colors ${
                   plan.featured
                     ? 'btn-gild bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]'
@@ -104,7 +105,7 @@ export function PricingSection() {
                 }`}
               >
                 {plan.cta}
-              </a>
+              </Link>
             </article>
           ))}
         </div>
