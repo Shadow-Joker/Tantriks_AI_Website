@@ -13,7 +13,7 @@ export function HeroPetals({
   mark,
 }: {
   heroRef: React.RefObject<HTMLElement | null>;
-  mark: React.RefObject<HTMLImageElement | null>;
+  mark: React.RefObject<SVGSVGElement | null>;
 }) {
   const layer = useRef<HTMLDivElement>(null);
 

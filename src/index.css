@@ -31,6 +31,9 @@
     --gold: #9C7A2E;
     --gold-bright: #B8923A;
     --gold-deep: #6B521E;
+    /* Logo mark: deep pewter A + rich gold, readable on parchment */
+    --mark-silver: #4A4E57;
+    --mark-gold: #A87A1F;
     --petal: #9E2F2F;
 
     --accent: #1A1510;
@@ -73,6 +76,9 @@
     --gold: #C9A24A;
     --gold-bright: #E8C877;
     --gold-deep: #7A5E24;
+    /* Logo mark: original silver and gold, slightly lifted for the dark ground */
+    --mark-silver: #DCE0E6;
+    --mark-gold: #E0B259;
     --petal: #B23A3A;
 
     --accent: #C9A24A;

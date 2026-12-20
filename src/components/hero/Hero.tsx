@@ -2,13 +2,13 @@ import { useRef } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { HeroParallaxEngine } from './HeroParallaxEngine';
 import { HeroPetals } from './HeroPetals';
-import markUrl from '../../assets/tantriks-ai-mark.svg';
+import { BrandMark } from '../brand/BrandMark';
 import { KineticHeadline, HF_EASE_OUT } from '../motion/HyperMotionGraphics';
 
 export function Hero() {
   const prefersReduced = useReducedMotion();
   const heroRef = useRef<HTMLElement>(null);
-  const markRef = useRef<HTMLImageElement>(null);
+  const markRef = useRef<SVGSVGElement>(null);
 
   return (
     <section
@@ -19,7 +19,7 @@ export function Hero() {
       <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6 space-y-7">
-            <img ref={markRef} src={markUrl} alt="" aria-hidden="true" className="h-16 w-auto" />
+            <BrandMark ref={markRef} className="h-16 w-auto" />
             <KineticHeadline
               as="h1"
               text="Voice AI built around your business"
