@@ -20,16 +20,7 @@ const SITE = 'https://www.tantriks.co.in';
 /** How long the visitor waits for FormSubmit before we reply and let it finish in the background. */
 const FORMSUBMIT_WAIT_MS = 8000;
 
-const INTERESTS = new Set([
-  'Voice receptionist',
-  'Verification calls',
-  'Support agent',
-  'n8n automation',
-  'Tantriks Cloud',
-  'Dashboards',
-  'Partnership',
-  'Not sure yet',
-]);
+const INTERESTS = new Set(['Clinics', 'Real estate', 'Service businesses', 'Not sure yet']);
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 

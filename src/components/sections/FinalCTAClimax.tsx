@@ -1,5 +1,5 @@
 import { Link } from '../../router/Link';
-import { ArrowRight, Mail, Phone, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Mail, Phone } from 'lucide-react';
 import { AcousticHorizonGraphic } from '../motion/HyperMotionGraphics';
 import { FallingPetals } from './FallingPetals';
 
@@ -14,11 +14,11 @@ export function FinalCTAClimax() {
               <p className="eyebrow">Tantriks AI Solutions</p>
 
               <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[var(--ink)] leading-[1.08]">
-                Ready to move at the pace of AI?
+                Want to see it on your own workflow?
               </h2>
 
               <p className="text-base sm:text-lg text-[var(--ink-secondary)] max-w-[54ch] leading-relaxed">
-                Tell us what you want to build, the problem you want to solve, and the systems you need to connect. We will work with you to map how a custom voice AI solution fits your business.
+                Tell us which conversations take up most of your team&apos;s day.
               </p>
 
               <div className="pt-2">
@@ -32,15 +32,15 @@ export function FinalCTAClimax() {
                   href="/contact-us"
                   className="btn-gild inline-flex items-center justify-center gap-2 h-12 px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] active:scale-[0.98] transition-all duration-150"
                 >
-                  <span>Start a conversation</span>
+                  <span>Contact us</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
 
                 <a
-                  href="#demo"
+                  href="#products"
                   className="inline-flex items-center justify-center h-12 px-6 rounded-[2px] text-sm font-semibold text-[var(--ink)] bg-[var(--bg)] hover:bg-[var(--surface-subtle)] border border-[var(--border-strong)] active:scale-[0.98] transition-all duration-150"
                 >
-                  Explore demo access
+                  See the product
                 </a>
               </div>
 
@@ -59,10 +59,6 @@ export function FinalCTAClimax() {
                   <Phone className="w-4 h-4 text-[var(--accent)]" aria-hidden="true" />
                   <span>+91 9123555456</span>
                 </a>
-                <div className="inline-flex items-center gap-2 text-[var(--ink-muted)]">
-                  <CheckCircle2 className="w-4 h-4 text-[var(--accent)]" aria-hidden="true" />
-                  <span>21-day deployment pathway</span>
-                </div>
               </div>
             </div>
           </div>

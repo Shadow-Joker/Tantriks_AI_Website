@@ -1,5 +1,6 @@
 import { BrandLogo } from '../brand/BrandLogo';
 import { Mail, Phone } from 'lucide-react';
+import { COMPANY } from '../../lib/site';
 import { Link } from '../../router/Link';
 
 export function Footer() {
@@ -12,12 +13,8 @@ export function Footer() {
               <BrandLogo size={40} />
             </div>
 
-            <p className="font-medium text-[var(--accent)] text-sm mb-3">
-              &ldquo;Your business. Your workflows. Your voice AI.&rdquo;
-            </p>
-
             <p className="text-sm text-[var(--ink-muted)] leading-relaxed max-w-sm mb-6">
-              Intelligent voice AI systems designed around the way your business works, with custom architecture, system integration, and a 21-day deployment pathway.
+              Nischitham Voice is a product of {COMPANY.legalName}.
             </p>
 
             <div className="space-y-2.5 text-sm text-[var(--ink-secondary)]">
@@ -37,14 +34,13 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-[var(--ink)] font-bold font-display text-sm mb-4">Voice AI solutions</h3>
+            <h3 className="text-[var(--ink)] font-bold font-display text-sm mb-4">Product</h3>
             <ul className="space-y-2.5 text-sm">
               {[
-                { name: 'Voice AI Product', href: '/#product' },
-                { name: 'n8n Integration', href: '/#integrations' },
-                { name: '21-Day Pathway', href: '/#pathway' },
-                { name: 'Demo Access', href: '/#demo' },
-                { name: 'Custom Workflows', href: '/#product' },
+                { name: 'What it does today', href: '/#products' },
+                { name: 'Who it is for', href: '/#solutions' },
+                { name: 'How it is built', href: '/#how-it-is-built' },
+                { name: 'Pricing', href: '/#pricing' },
               ].map((item) => (
                 <li key={item.name}>
                   <Link href={item.href} className="text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors">
@@ -56,32 +52,30 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-[var(--ink)] font-bold font-display text-sm mb-4">Company</h3>
+            <h3 className="text-[var(--ink)] font-bold font-display text-sm mb-4">About</h3>
             <ul className="space-y-2.5 text-sm">
               {[
-                { name: 'About', href: '/#about' },
-                { name: 'Why Tantriks', href: '/#why-tantriks' },
-                { name: '21-Day Pathway', href: '/#pathway' },
+                { name: 'About Tantriks', href: '/#about' },
+                { name: 'Team', href: '/#team' },
+                { name: 'Founder story', href: '/#founder-story' },
+                { name: 'Company details', href: '/#company-details' },
+              ].map((item) => (
+                <li key={item.name}>
+                  <Link href={item.href} className="text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors">
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-[var(--ink)] font-bold font-display text-sm mb-4">Contact</h3>
+            <ul className="space-y-2.5 text-sm">
+              {[
                 { name: 'Contact us', href: '/contact-us' },
                 { name: 'Support', href: '/support' },
-              ].map((item) => (
-                <li key={item.name}>
-                  <Link href={item.href} className="text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors">
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-[var(--ink)] font-bold font-display text-sm mb-4">Ecosystem</h3>
-            <ul className="space-y-2.5 text-sm">
-              {[
-                { name: 'Voice AI Architecture', href: '/#product' },
-                { name: 'Connected Ecosystem', href: '/#integrations' },
-                { name: 'Demo Experience', href: '/#demo' },
-                { name: 'Support Center', href: '/support' },
+                { name: 'Questions', href: '/#faq' },
               ].map((item) => (
                 <li key={item.name}>
                   <Link href={item.href} className="text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors">
@@ -113,10 +107,10 @@ export function Footer() {
 
         <div className="pt-8 border-t border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-4 text-[var(--ink-muted)] text-xs">
           <div>
-            &copy; {new Date().getFullYear()} Tantriks AI Solutions. All rights reserved.
+            &copy; 2026 {COMPANY.legalName}. All rights reserved.
           </div>
           <div className="text-[var(--ink-secondary)]">
-            Voice AI built around your business.
+            CIN: {COMPANY.cin}
           </div>
         </div>
       </div>

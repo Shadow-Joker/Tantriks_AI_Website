@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { HeroParallaxEngine } from './HeroParallaxEngine';
 import { HeroPetals } from './HeroPetals';
 import { BrandMark } from '../brand/BrandMark';
+import { CALL_VIDEO_URL } from '../../lib/site';
 import { KineticHeadline, HF_EASE_OUT } from '../motion/HyperMotionGraphics';
 
 export function Hero() {
@@ -22,8 +23,8 @@ export function Hero() {
             <BrandMark ref={markRef} className="h-16 w-auto" />
             <KineticHeadline
               as="h1"
-              text="Voice AI built around your business"
-              className="font-display text-[clamp(3rem,7vw,5.75rem)] leading-[0.95] tracking-tight text-[var(--ink)]"
+              text="The conversation ends. The work is already done."
+              className="font-display text-[clamp(2.75rem,6vw,5rem)] leading-[0.95] tracking-tight text-[var(--ink)]"
             />
 
             <motion.p
@@ -32,7 +33,7 @@ export function Hero() {
               transition={{ duration: 0.5, delay: 1.9, ease: HF_EASE_OUT }}
               className="text-lg text-[var(--ink-secondary)] leading-relaxed max-w-[46ch]"
             >
-              Your business, your workflows, your voice AI. We connect voice models, Tantriks infrastructure and the tools you already use, so your team never has to bend around rigid software.
+              Nischitham Voice speaks with your customers, books the appointment and updates your records. You pay for the minutes you use.
             </motion.p>
 
             <motion.div
@@ -42,27 +43,18 @@ export function Hero() {
               className="flex flex-wrap items-center gap-3 pt-1"
             >
               <a
-                href="#demo"
+                href={CALL_VIDEO_URL ? '#call' : '#products'}
                 className="btn-gild inline-flex items-center justify-center h-12 px-7 rounded-[2px] text-[15px] font-medium text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors"
               >
-                Experience voice AI
+                {CALL_VIDEO_URL ? 'Watch a real call' : 'See the product'}
               </a>
               <a
-                href="#products"
+                href={CALL_VIDEO_URL ? '#products' : '#contact'}
                 className="inline-flex items-center justify-center h-12 px-6 rounded-[2px] text-[15px] text-[var(--ink)] border border-[var(--border-strong)] hover:border-[var(--gold)] hover:bg-[var(--accent-soft)] transition-colors"
               >
-                Explore the products
+                {CALL_VIDEO_URL ? 'See the product' : 'Contact us'}
               </a>
             </motion.div>
-
-            <motion.p
-              initial={prefersReduced ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.4, delay: 2.2, ease: HF_EASE_OUT }}
-              className="font-display italic text-lg text-[var(--gold)]"
-            >
-              From first contact to deployment discussions in 21 days.
-            </motion.p>
           </div>
 
           <motion.div

@@ -5,7 +5,7 @@ import { Link } from '../router/Link';
 export function TermsConditionsPage() {
   usePageMetadata(
     'Terms & Conditions',
-    "These Terms & Conditions govern your use of Tantriks AI's website, services, software, and related offerings."
+    "These Terms & Conditions govern your use of Tantriks AI Solutions Private Limited's website, services, software, and related offerings."
   );
 
   const sections: LegalSection[] = [
@@ -20,10 +20,10 @@ export function TermsConditionsPage() {
     },
     {
       id: 'about-tantriks-ai',
-      title: 'About Tantriks AI',
+      title: 'About Tantriks AI Solutions Private Limited',
       content: (
         <p>
-          Tantriks AI designs, develops, and deploys custom artificial intelligence systems, workflow automations, intelligent agents, and scalable enterprise software built around the unique operational needs of businesses.
+          Tantriks AI Solutions Private Limited designs, develops, and deploys custom artificial intelligence systems, workflow automations, intelligent agents, and scalable enterprise software built around the unique operational needs of businesses.
         </p>
       ),
     },
@@ -59,7 +59,7 @@ export function TermsConditionsPage() {
       title: 'Intellectual Property',
       content: (
         <p>
-          All proprietary algorithms, brand assets, code libraries, and website content belonging to Tantriks AI remain our exclusive intellectual property. Custom deliverables developed specifically for clients under signed agreements are governed by the terms of those individual client contracts.
+          All proprietary algorithms, brand assets, code libraries, and website content belonging to Tantriks AI Solutions Private Limited remain our exclusive intellectual property. Custom deliverables developed specifically for clients under signed agreements are governed by the terms of those individual client contracts.
         </p>
       ),
     },
@@ -104,7 +104,7 @@ export function TermsConditionsPage() {
       title: 'Limitation of Liability',
       content: (
         <p>
-          To the maximum extent permitted by applicable law, Tantriks AI and its affiliates shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of profits, data, or business opportunities arising from your use of or inability to use our services.
+          To the maximum extent permitted by applicable law, Tantriks AI Solutions Private Limited and its affiliates shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of profits, data, or business opportunities arising from your use of or inability to use our services.
         </p>
       ),
     },
@@ -113,7 +113,7 @@ export function TermsConditionsPage() {
       title: 'Indemnification',
       content: (
         <p>
-          You agree to defend, indemnify, and hold harmless Tantriks AI and its representatives against any claims, damages, losses, liabilities, and expenses resulting from your violation of these Terms or unauthorized use of our platforms.
+          You agree to defend, indemnify, and hold harmless Tantriks AI Solutions Private Limited and its representatives against any claims, damages, losses, liabilities, and expenses resulting from your violation of these Terms or unauthorized use of our platforms.
         </p>
       ),
     },
@@ -131,7 +131,7 @@ export function TermsConditionsPage() {
       title: 'Changes to These Terms',
       content: (
         <p>
-          Tantriks AI reserves the right to revise or replace these Terms &amp; Conditions at any time. Updates will take effect upon posting to this page with an updated &ldquo;Last Updated&rdquo; revision timestamp.
+          Tantriks AI Solutions Private Limited reserves the right to revise or replace these Terms &amp; Conditions at any time. Updates will take effect upon posting to this page with an updated &ldquo;Last Updated&rdquo; revision timestamp.
         </p>
       ),
     },
@@ -140,7 +140,7 @@ export function TermsConditionsPage() {
       title: 'Governing Law',
       content: (
         <p>
-          These Terms shall be interpreted and governed in accordance with applicable laws, without regard to its conflict of law provisions. [Insert applicable jurisdiction and legal venue as determined by legal counsel].
+          These Terms shall be interpreted and governed in accordance with applicable laws, without regard to its conflict of law provisions.
         </p>
       ),
     },
@@ -159,7 +159,7 @@ export function TermsConditionsPage() {
     <LegalPageLayout
       title="Terms & Conditions"
       lastUpdated="September 10, 2026"
-      intro="These Terms & Conditions govern your use of Tantriks AI's website, services, software, and related offerings."
+      intro="These Terms & Conditions govern your use of Tantriks AI Solutions Private Limited's website, services, software, and related offerings."
       sections={sections}
     />
   );
