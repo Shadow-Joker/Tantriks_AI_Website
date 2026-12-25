@@ -13,10 +13,8 @@ The earlier monochrome "Ink Orbit" system that this file used to describe is ret
 | Fonts (Google Fonts link) and default theme-colour | `index.html` |
 | Dark-first default theme | `src/context/ThemeContext.tsx` |
 | Hero petal-gather intro | `src/components/hero/HeroPetals.tsx` |
-| Site copy, team, pricing, launch switches | `src/lib/site.ts` |
-| Home and product sections | `src/components/sections/ProductSections.tsx` |
-| Pages written to HTML at build | `scripts/prerender.mjs`, `src/entry-server.tsx` |
+| 21 → 1 pathway counter | `src/components/sections/PathwayCounter.tsx` |
 | Falling petals on the final CTA | `src/components/sections/FallingPetals.tsx` |
 | Gold section divider | `src/components/sections/GoldRule.tsx` |
 
-Navigation: four links (Product, Pricing, About, Contact), in a menu panel below the `lg` width; see `MAIN_MENU` in `src/lib/site.ts`.
+Navigation (compact header with the category menu) is unchanged; see `src/lib/navigation.ts`.

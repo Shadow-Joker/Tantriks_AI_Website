@@ -187,7 +187,7 @@ export function LegalPageLayout({
                   Questions regarding this document?
                 </h3>
                 <p className="text-sm text-[var(--ink-muted)]">
-                  Reach out to Tantriks AI Solutions Private Limited directly.
+                  Reach out to the Tantriks AI governance and legal support team directly.
                 </p>
               </div>
               <a

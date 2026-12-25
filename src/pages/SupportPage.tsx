@@ -6,13 +6,15 @@ import {
   Mail,
   HelpCircle,
   ArrowLeft,
-  AudioLines,
-  LifeBuoy,
+  Sparkles,
+  Rocket,
+  KeyRound,
+  Bot,
   CreditCard,
+  Wrench,
   X,
 } from 'lucide-react';
 import { Link } from '../router/Link';
-import { CALL_VIDEO_URL, PRODUCT_FAQS, PRODUCT_NAME } from '../lib/site';
 
 interface FAQItem {
   id: string;
@@ -22,37 +24,86 @@ interface FAQItem {
 }
 
 const FAQ_DATA: FAQItem[] = [
-  ...PRODUCT_FAQS.filter((f) => !f.needsVideo || CALL_VIDEO_URL).map((f, i) => ({
-    id: `faq-product-${i}`,
-    category: PRODUCT_NAME,
-    question: f.q,
-    answer: f.a,
-  })),
   {
-    id: 'faq-support',
-    category: 'Support',
+    id: 'faq-1',
+    category: 'Getting Started',
+    question: 'How do I get started with Tantriks AI?',
+    answer:
+      'Getting started begins with an initial conversation. Reach out through our contact page or email us directly at info@tantriks.co.in. We explore your operational requirements, discuss voice AI integration possibilities, and move towards a substantive deployment pathway within 21 days.',
+  },
+  {
+    id: 'faq-2',
+    category: 'Getting Started',
     question: 'How can I contact support?',
-    answer: 'You can reach us by emailing info@tantriks.co.in.',
+    answer:
+      'You can reach our support and client services team directly by emailing info@tantriks.co.in. We prioritize production incident reports and inquiries from active client deployments.',
   },
   {
-    id: 'faq-cookies',
-    category: 'Support',
+    id: 'faq-3',
+    category: 'Account & Access',
+    question: 'How do I reset my password?',
+    answer:
+      'If you have client portal access, navigate to our Password Reset page (/reset-password), submit your registered business email address, and follow the secure verification link sent to your inbox to establish a new password.',
+  },
+  {
+    id: 'faq-4',
+    category: 'Account & Access',
+    question: 'How can I manage my account?',
+    answer:
+      'Account configurations, API keys, and workspace credentials can be managed through your custom-deployed Tantriks AI administrative dashboard. If you need administrative permission adjustments, contact your dedicated account lead or email support.',
+  },
+  {
+    id: 'faq-5',
+    category: 'Account & Access',
     question: 'How do I manage my cookie preferences?',
-    answer: 'You can change your cookie settings at any time on the Cookie Preferences page (/cookie-preferences).',
+    answer:
+      'You can adjust or revoke your cookie settings at any time by visiting our dedicated Cookie Preferences portal (/cookie-preferences). Choices are persisted directly in your browser without interrupting site usage.',
   },
   {
-    id: 'faq-refunds',
-    category: 'Billing',
+    id: 'faq-6',
+    category: 'Billing & Payments',
     question: 'How do refunds and cancellations work?',
-    answer: 'Refunds and cancellations are handled in accordance with our Refund & Cancellation Policy (/refund-cancellation).',
+    answer:
+      'Refunds and cancellations are handled in accordance with our Refund & Cancellation Policy (/refund-cancellation). Because custom engineering projects require allocated technical resources, evaluations are made based on milestone progress and contract terms.',
+  },
+  {
+    id: 'faq-7',
+    category: 'AI & Automation',
+    question: 'What types of AI agents does Tantriks AI build?',
+    answer:
+      'We build voice assistants and receptionists, conversational chatbots, automated verification callers, agricultural helplines, lead qualification engines, n8n multi-system workflows, document understanding pipelines, and enterprise software systems.',
+  },
+  {
+    id: 'faq-8',
+    category: 'AI & Automation',
+    question: 'Can Tantriks AI integrate with our existing ERP or CRM?',
+    answer:
+      'Yes. Our custom systems are built around your current software stack and connect directly with legacy databases, custom APIs, webhooks, and third-party SaaS tools.',
+  },
+  {
+    id: 'faq-9',
+    category: 'Technical Support',
+    question: 'How does Tantriks AI handle system uptime and latency?',
+    answer:
+      'Our systems use redundancy, multi-model fallbacks, and high-concurrency execution layers to maintain consistent low-latency response times for critical operations.',
+  },
+  {
+    id: 'faq-10',
+    category: 'General Questions',
+    question: 'Is Tantriks AI a generic AI wrapper?',
+    answer:
+      'No. Tantriks AI builds custom voice systems, automation pipelines, and software architectures tailored to the specific workflows of your business.',
   },
 ];
 
 const CATEGORIES = [
   { name: 'All Categories', icon: HelpCircle },
-  { name: PRODUCT_NAME, icon: AudioLines },
-  { name: 'Support', icon: LifeBuoy },
-  { name: 'Billing', icon: CreditCard },
+  { name: 'Getting Started', icon: Rocket },
+  { name: 'Account & Access', icon: KeyRound },
+  { name: 'AI & Automation', icon: Bot },
+  { name: 'Billing & Payments', icon: CreditCard },
+  { name: 'Technical Support', icon: Wrench },
+  { name: 'General Questions', icon: Sparkles },
 ];
 
 export function SupportPage() {
@@ -213,13 +264,14 @@ export function SupportPage() {
                       <ChevronDown className="w-4 h-4" aria-hidden="true" />
                     </div>
                   </button>
+                  {isOpen && (
                     <div
                       id={panelId}
-                      hidden={!isOpen}
                       className="px-5 sm:px-6 pb-6 pt-4 text-[15px] text-[var(--ink-secondary)] leading-relaxed border-t border-[var(--border)] bg-[var(--bg)]"
                     >
                       {faq.answer}
                     </div>
+                  )}
                 </div>
               );
             })
@@ -233,7 +285,7 @@ export function SupportPage() {
               Still need help?
             </h2>
             <p className="text-sm sm:text-base text-[var(--ink-muted)] max-w-lg">
-              Talk to the Tantriks AI team.
+              Talk to our support team. We&apos;re here to assist with any custom engineering or platform questions.
             </p>
           </div>
           <a

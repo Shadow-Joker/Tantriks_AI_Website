@@ -31,7 +31,7 @@ export function RefundCancellationPage() {
       title: 'Refund Eligibility',
       content: (
         <p>
-          Refund eligibility depends on the type of service engaged. Because custom AI models, agent workflows, and custom enterprise software require dedicated engineering resources, refunds are evaluated on a case-by-case basis, subject to milestone completion.
+          Refund eligibility depends on the type of service engaged. Because custom AI models, agent workflows, and custom enterprise software require dedicated engineering resources, refunds are evaluated on a case-by-case basis within [Insert applicable refund period, e.g., 14 days] of project initiation, subject to milestone completion.
         </p>
       ),
     },
@@ -40,7 +40,7 @@ export function RefundCancellationPage() {
       title: 'Refund Requests',
       content: (
         <p>
-          To request a refund, please send a written request including your invoice number, account details, and the reason for your request to <a href="mailto:info@tantriks.co.in" className="text-[var(--accent)] underline underline-offset-4 font-semibold">info@tantriks.co.in</a>.
+          To request a refund, please send a written request including your invoice number, account details, and the reason for your request to <a href="mailto:info@tantriks.co.in" className="text-[var(--accent)] underline underline-offset-4 font-semibold">info@tantriks.co.in</a>. All requests are reviewed within [Insert business review timeline, e.g., 5-7 business days].
         </p>
       ),
     },
@@ -49,7 +49,7 @@ export function RefundCancellationPage() {
       title: 'Processing Times',
       content: (
         <p>
-          Approved refunds will be processed using the original method of payment, subject to bank or payment gateway settlement timelines.
+          Approved refunds will be processed using the original method of payment within [Insert applicable processing window, e.g., 7-10 business days], subject to bank or payment gateway settlement timelines.
         </p>
       ),
     },
@@ -72,7 +72,7 @@ export function RefundCancellationPage() {
       title: 'Service Termination',
       content: (
         <p>
-          Tantriks AI Solutions Private Limited reserves the right to terminate or suspend access to services immediately if terms of engagement are breached, without obligation to issue refunds for prior billing intervals.
+          Tantriks AI reserves the right to terminate or suspend access to services immediately if terms of engagement are breached, without obligation to issue refunds for prior billing intervals.
         </p>
       ),
     },

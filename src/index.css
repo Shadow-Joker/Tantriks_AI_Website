@@ -252,7 +252,6 @@ body {
 
 /* ---- Clair Obscur utilities (design_33.md §5–7) ---- */
 h1, h2, h3, h4, h5, h6, .font-display {
-  font-family: var(--font-display);
   font-weight: 500;
   letter-spacing: -0.01em;
   font-variant-numeric: oldstyle-nums;
