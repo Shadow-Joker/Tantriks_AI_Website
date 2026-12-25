@@ -2,20 +2,26 @@ import { lazy, Suspense, useState } from 'react';
 import { motion, useScroll, useSpring, useReducedMotion } from 'motion/react';
 import { Navbar } from './components/navigation/Navbar';
 import { Footer } from './components/footer/Footer';
-import { scrollToAnchor, useRouter } from './router/Router';
+import { useRouter } from './router/Router';
 import { usePageMetadata } from './hooks/usePageMetadata';
 import { PageSkeleton } from './components/loading/PageSkeleton';
 import { CinematicLoader } from './components/loading/CinematicLoader';
 
 // Home Landing Sections (Eagerly loaded for instant first paint)
 import { Hero } from './components/hero/Hero';
-import { CallVideo, ClosingCta, HowItWorks, Pricing, TeamPreview, WhatItDoesToday } from './components/sections/ProductSections';
+import { ProblemChaosToStructure } from './components/sections/ProblemChaosToStructure';
+import { ProductRevealStudio } from './components/sections/ProductRevealStudio';
+import { FeatureStorySticky } from './components/sections/FeatureStorySticky';
+import { EcosystemSpatial } from './components/sections/EcosystemSpatial';
+import { MetricsSocialProof } from './components/sections/MetricsSocialProof';
+import { FinalCTAClimax } from './components/sections/FinalCTAClimax';
+import { ProductCards } from './components/sections/ProductCards';
+import { SolutionsSection } from './components/sections/SolutionsSection';
+import { PricingSection } from './components/sections/PricingSection';
+import { FaqSection } from './components/sections/FaqSection';
 import { GoldRule } from './components/sections/GoldRule';
-import { META } from './lib/site';
 
 // Sub-pages (Code-split for lightweight initial bundle)
-const ProductPage = lazy(() => import('./pages/ProductPage').then((m) => ({ default: m.ProductPage })));
-const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage })));
 const TermsConditionsPage = lazy(() => import('./pages/TermsConditionsPage').then((m) => ({ default: m.TermsConditionsPage })));
@@ -30,20 +36,37 @@ const RefundCancellationPage = lazy(() => import('./pages/RefundCancellationPage
 const PaymentFailedPage = lazy(() => import('./pages/PaymentFailedPage').then((m) => ({ default: m.PaymentFailedPage })));
 
 function LandingPage({ introKey }: { introKey: number }) {
-  usePageMetadata(META.home.title, META.home.description);
+  usePageMetadata(
+    'Tantriks AI Solutions | Voice AI built around your business',
+    'Tantriks AI Solutions builds intelligent voice AI systems designed around the way your business works. From first contact to deployment discussions in 21 days.'
+  );
 
   return (
     <>
-      {/* Remounted when the loader opens so the hero intro plays in view. */}
-      <Hero key={introKey} />
+      {/* Order follows the navbar: Explore, Products, Solutions, Pricing, Partners, More */}
+      <div id="explore">
+        {/* Remounted when the loader opens so the hero intro plays in view. */}
+        <Hero key={introKey} />
+        <ProblemChaosToStructure />
+      </div>
       <GoldRule />
-      <CallVideo />
-      <HowItWorks />
-      <WhatItDoesToday />
+      <ProductCards />
+      <ProductRevealStudio />
       <GoldRule />
-      <Pricing />
-      <TeamPreview />
-      <ClosingCta />
+      <SolutionsSection />
+      <FeatureStorySticky />
+      <GoldRule />
+      <PricingSection />
+      <div id="partners">
+        <EcosystemSpatial />
+      </div>
+      <GoldRule />
+      <div id="more">
+        <MetricsSocialProof />
+        <FaqSection />
+      </div>
+      <GoldRule />
+      <FinalCTAClimax />
     </>
   );
 }
@@ -51,7 +74,7 @@ function LandingPage({ introKey }: { introKey: number }) {
 export default function App() {
   const { pathname } = useRouter();
   const prefersReduced = useReducedMotion();
-  const [loading, setLoading] = useState(!import.meta.env.SSR);
+  const [loading, setLoading] = useState(true);
   const [introKey, setIntroKey] = useState(0);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -64,10 +87,6 @@ export default function App() {
     switch (pathname) {
       case '/':
         return <LandingPage introKey={introKey} />;
-      case '/nischitham-voice':
-        return <ProductPage />;
-      case '/about':
-        return <AboutPage />;
       case '/privacy-policy':
         return <PrivacyPolicyPage />;
       case '/terms-and-conditions':
@@ -99,12 +118,7 @@ export default function App() {
   return (
     <div className="relative min-h-[100dvh] bg-[var(--bg)] text-[var(--ink)] flex flex-col">
       {loading && (
-        <CinematicLoader
-          onReveal={() => {
-            setIntroKey((k) => k + 1);
-            if (window.location.hash) scrollToAnchor(window.location.hash, 'instant');
-          }}
-          onDone={() => setLoading(false)} />
+        <CinematicLoader onReveal={() => setIntroKey((k) => k + 1)} onDone={() => setLoading(false)} />
       )}
       {!prefersReduced && (
         <motion.div
