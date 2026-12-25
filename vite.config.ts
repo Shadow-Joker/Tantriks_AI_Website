@@ -8,5 +8,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  // Used by the build-time render: gsap ships ESM that Node cannot import directly.
+  ssr: { noExternal: ['gsap', '@gsap/react'] },
 })
 

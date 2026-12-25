@@ -5,7 +5,7 @@ import { Link } from '../router/Link';
 export function PrivacyPolicyPage() {
   usePageMetadata(
     'Privacy Policy',
-    'At Tantriks AI, we respect your privacy and are committed to protecting the information you share with us.'
+    'At Tantriks AI Solutions Private Limited, we respect your privacy and are committed to protecting the information you share with us.'
   );
 
   const sections: LegalSection[] = [
@@ -28,7 +28,7 @@ export function PrivacyPolicyPage() {
       title: 'How We Use Information',
       content: (
         <>
-          <p>Tantriks AI uses the information we collect solely for legitimate business purposes, including:</p>
+          <p>Tantriks AI Solutions Private Limited uses the information we collect solely for legitimate business purposes, including:</p>
           <ul className="list-disc pl-5 space-y-1">
             <li>Designing, developing, and deploying custom AI agents, automation workflows, and software systems.</li>
             <li>Responding to inquiries, partnerships requests, and customer support communications.</li>
@@ -49,7 +49,7 @@ export function PrivacyPolicyPage() {
           <ul className="list-disc pl-5 space-y-1">
             <li>With trusted infrastructure service providers who support our hosting, communication, and development operations under strict confidentiality terms.</li>
             <li>To comply with applicable legal processes, valid government requests, or court orders.</li>
-            <li>To protect the rights, security, and intellectual property of Tantriks AI, our clients, or the public.</li>
+            <li>To protect the rights, security, and intellectual property of Tantriks AI Solutions Private Limited, our clients, or the public.</li>
           </ul>
         </>
       ),
@@ -91,7 +91,7 @@ export function PrivacyPolicyPage() {
       title: 'Third-Party Services',
       content: (
         <p>
-          Our services and website may contain references or integrations to third-party platforms, APIs, or tools. Tantriks AI is not responsible for the privacy practices or content of external providers, and we encourage you to review their respective privacy notices when using external tools.
+          Our services and website may contain references or integrations to third-party platforms, APIs, or tools. Tantriks AI Solutions Private Limited is not responsible for the privacy practices or content of external providers, and we encourage you to review their respective privacy notices when using external tools.
         </p>
       ),
     },
@@ -142,7 +142,7 @@ export function PrivacyPolicyPage() {
     <LegalPageLayout
       title="Privacy Policy"
       lastUpdated="September 10, 2026"
-      intro="At Tantriks AI, we respect your privacy and are committed to protecting the information you share with us."
+      intro="At Tantriks AI Solutions Private Limited, we respect your privacy and are committed to protecting the information you share with us."
       sections={sections}
     />
   );

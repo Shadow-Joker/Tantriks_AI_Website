@@ -16,24 +16,26 @@ export function useRouter() {
 
 const SAFE_HASH_PATTERN = /^#[A-Za-z_][\w-]*$/;
 
-/**
- * Scroll to an in-page anchor. A tab (e.g. an industry in Solutions) scrolls to its
- * section instead, and every jump is announced with a 'tantriks:anchor' event so
- * sections can react (open the matching tab).
- */
+/** Scroll to an in-page anchor. */
 export function scrollToAnchor(hash: string, behavior: ScrollBehavior = 'smooth') {
   if (!SAFE_HASH_PATTERN.test(hash)) return;
-  const element = document.getElementById(hash.slice(1));
-  const target = element?.getAttribute('role') === 'tab' ? element.closest('section') : element;
-  target?.scrollIntoView({ behavior });
-  window.dispatchEvent(new CustomEvent('tantriks:anchor', { detail: hash }));
+  document.getElementById(hash.slice(1))?.scrollIntoView({ behavior });
 }
 
 const scrollToSafeHash = (hash: string) => scrollToAnchor(hash);
 
-export function RouterProvider({ children }: { children: ReactNode }) {
+/** Scroll to an anchor on a page that may still be loading (sub-pages are code-split). */
+function scrollWhenReady(hash: string, framesLeft = 180) {
+  if (!SAFE_HASH_PATTERN.test(hash)) return;
+  // Ignore a same-named section of the previous page, kept hidden while the next one loads.
+  if (document.getElementById(hash.slice(1))?.getClientRects().length) scrollToAnchor(hash, 'instant');
+  else if (framesLeft > 0) requestAnimationFrame(() => scrollWhenReady(hash, framesLeft - 1));
+}
+
+/** `initialPath` is only passed when rendering to HTML at build time. */
+export function RouterProvider({ children, initialPath }: { children: ReactNode; initialPath?: string }) {
   const [pathname, setPathname] = useState<string>(() => {
-    return window.location.pathname || '/';
+    return initialPath ?? (window.location.pathname || '/');
   });
 
   const navigate = useCallback((to: string) => {
@@ -43,27 +45,19 @@ export function RouterProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    // Path + hash (e.g. /#product)
-    if (to.startsWith('/#')) {
-      const hash = to.slice(1);
-      if (window.location.pathname !== '/') {
-        window.history.pushState({}, '', '/');
-        setPathname('/');
-        requestAnimationFrame(() => {
-          setTimeout(() => scrollToSafeHash(hash), 80);
-        });
-      } else {
-        scrollToSafeHash(hash);
-      }
-      return;
-    }
-
-    // Internal route change
-    const normalized = to.startsWith('/') ? to : `/${to}`;
-    if (normalized !== window.location.pathname) {
-      window.history.pushState({}, '', normalized);
-      setPathname(normalized);
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    // Page, optionally with an anchor on it (e.g. /nischitham-voice#pricing)
+    const [path, anchor] = (to.startsWith('/') ? to : `/${to}`).split('#');
+    const hash = anchor ? `#${anchor}` : '';
+    if (path !== window.location.pathname) {
+      window.history.pushState({}, '', path + hash);
+      setPathname(path);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (hash) requestAnimationFrame(() => scrollWhenReady(hash));
+    } else if (hash) {
+      window.history.replaceState({}, '', path + hash);
+      scrollToSafeHash(hash);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, []);
 
