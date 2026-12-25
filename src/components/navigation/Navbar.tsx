@@ -1,30 +1,24 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { ChevronDown, Menu, X, Search } from 'lucide-react';
+import { Menu, X, Search } from 'lucide-react';
 import { BrandLogo } from '../brand/BrandLogo';
 import { useRouter, scrollToAnchor } from '../../router/Router';
+import { Link } from '../../router/Link';
 import { ThemeToggle } from './ThemeToggle';
 import { SearchDialog } from './SearchDialog';
-import { NAV_CATEGORIES } from '../../lib/navigation';
+import { MAIN_MENU } from '../../lib/navigation';
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 
-const QUICK_LINKS = [
-  { label: 'Learn', href: '#pathway' },
-  { label: 'Support', href: '/support' },
-  { label: 'Contact sales', href: '/contact-us' },
-];
-
 /**
- * Compact header on every screen size: logo, search, theme switch and a menu button.
- * The menu opens a panel: an accordion on small screens, all categories as columns on large ones.
+ * Header: logo, the four main links on large screens, search, theme switch.
+ * Below lg the links move into a panel opened by the menu button.
  */
 export function Navbar() {
   const { pathname, navigate } = useRouter();
   const prefersReduced = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [expanded, setExpanded] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
@@ -122,6 +116,19 @@ export function Navbar() {
             </button>
 
             <div className="flex items-center gap-2">
+              <ul className="hidden lg:flex items-center gap-1 mr-3">
+                {MAIN_MENU.map((l) => (
+                  <li key={l.label}>
+                    <Link
+                      href={l.href}
+                      aria-current={pathname === l.href ? 'page' : undefined}
+                      className="inline-flex items-center h-11 px-4 text-[15px] text-[var(--ink)] underline-offset-8 decoration-[var(--gold)] hover:text-[var(--gold-bright)] aria-[current=page]:underline transition-colors"
+                    >
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
@@ -138,7 +145,7 @@ export function Navbar() {
                 aria-label={menuOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={menuOpen}
                 aria-controls="site-menu"
-                className={`${iconBtn} border border-[var(--gold)] text-[var(--ink)] hover:text-[var(--gold-bright)] hover:bg-[var(--accent-soft)]`}
+                className={`${iconBtn} lg:hidden border border-[var(--gold)] text-[var(--ink)] hover:text-[var(--gold-bright)] hover:bg-[var(--accent-soft)]`}
               >
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
@@ -165,98 +172,24 @@ export function Navbar() {
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.3, ease: EASE }}
-              className="overflow-hidden border-t border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow)]"
+              className="lg:hidden overflow-hidden border-t border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow)]"
             >
-              <div className="max-h-[calc(100dvh-76px)] overflow-y-auto">
-                <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-3 lg:py-10">
-                  {/* Small screens: accordion */}
-                  <div className="lg:hidden">
-                    {NAV_CATEGORIES.map((cat) => {
-                      const open = expanded === cat.label;
-                      return (
-                        <div key={cat.label} className="border-b border-[var(--border)]">
-                          <button
-                            type="button"
-                            aria-expanded={open}
-                            onClick={() => setExpanded(open ? null : cat.label)}
-                            className="w-full flex items-center justify-between min-h-[54px] text-base text-[var(--ink)] cursor-pointer"
-                          >
-                            {cat.label}
-                            <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
-                          </button>
-                          <AnimatePresence initial={false}>
-                            {open && (
-                              <motion.ul
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: 'auto', opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                transition={{ duration: 0.22, ease: EASE }}
-                                className="overflow-hidden pb-3"
-                              >
-                                {cat.groups.flatMap((g) => g.links).map((link) => (
-                                  <li key={link.label}>
-                                    <MenuLinkButton link={link} onNavigate={go} />
-                                  </li>
-                                ))}
-                              </motion.ul>
-                            )}
-                          </AnimatePresence>
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  {/* Large screens: every category as a column */}
-                  <div className="hidden lg:grid grid-cols-3 xl:grid-cols-6 gap-x-8 gap-y-10">
-                    {NAV_CATEGORIES.map((cat, ci) => (
-                      <motion.div
-                        key={cat.label}
-                        initial={prefersReduced ? false : { opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.3, delay: prefersReduced ? 0 : 0.04 * ci, ease: EASE }}
-                      >
-                        <button
-                          type="button"
-                          onClick={() => go('#' + cat.sectionId)}
-                          className="font-display text-xl text-[var(--ink)] mb-4 hover:underline underline-offset-4 decoration-[var(--border-strong)] cursor-pointer"
-                        >
-                          {cat.label}
-                        </button>
-                        <ul className="space-y-0.5">
-                          {cat.groups.flatMap((g) => g.links).map((link) => (
-                            <li key={link.label}>
-                              <MenuLinkButton link={link} onNavigate={go} compact />
-                            </li>
-                          ))}
-                        </ul>
-                      </motion.div>
-                    ))}
-                  </div>
-
-                  {/* Quick links and primary action */}
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-5 pb-3 lg:pt-8 lg:pb-0 lg:mt-10 lg:border-t border-[var(--border)]">
-                    <div className="grid grid-cols-3 sm:flex gap-2 sm:gap-1 sm:mr-auto">
-                      {QUICK_LINKS.map((q) => (
-                        <button
-                          key={q.label}
-                          type="button"
-                          onClick={() => go(q.href)}
-                          className="h-11 px-4 text-sm text-[var(--ink-secondary)] hover:text-[var(--ink)] border border-[var(--border)] sm:border-transparent hover:bg-[var(--accent-soft)] rounded-[2px] cursor-pointer"
-                        >
-                          {q.label}
-                        </button>
-                      ))}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => go('#demo')}
-                      className="btn-gild h-11 px-6 text-sm font-medium text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] rounded-[2px] cursor-pointer"
+              <ul className="max-w-[1320px] mx-auto px-4 sm:px-6 py-3">
+                {MAIN_MENU.map((l) => (
+                  <li key={l.label} className="border-b border-[var(--border)] last:border-b-0">
+                    <a
+                      href={l.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        go(l.href);
+                      }}
+                      className="flex items-center min-h-[58px] font-display text-2xl text-[var(--ink)]"
                     >
-                      Get started
-                    </button>
-                  </div>
-                </div>
-              </div>
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </motion.div>
           )}
         </AnimatePresence>
@@ -264,31 +197,5 @@ export function Navbar() {
 
       <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} onNavigate={go} />
     </>
-  );
-}
-
-function MenuLinkButton({
-  link,
-  onNavigate,
-  compact = false,
-}: {
-  link: (typeof NAV_CATEGORIES)[number]['groups'][number]['links'][number];
-  onNavigate: (href: string) => void;
-  compact?: boolean;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={() => onNavigate(link.href)}
-      className={`group w-full flex items-start gap-3 text-left rounded-[2px] cursor-pointer ${
-        compact ? 'py-1.5 px-2 -mx-2 hover:bg-[var(--accent-soft)]' : 'py-2.5'
-      }`}
-    >
-      <link.icon className="w-4 h-4 mt-0.5 shrink-0 text-[var(--ink-muted)] group-hover:text-[var(--ink)] transition-colors" aria-hidden="true" />
-      <span className="min-w-0">
-        <span className="block text-sm text-[var(--ink)]">{link.label}</span>
-        <span className={`block text-xs text-[var(--ink-muted)] ${compact ? 'leading-snug' : ''}`}>{link.description}</span>
-      </span>
-    </button>
   );
 }

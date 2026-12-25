@@ -19,7 +19,7 @@ export function SearchDialog({ open, onClose, onNavigate }: SearchDialogProps) {
     const q = query.trim().toLowerCase();
     if (!q) return SEARCH_INDEX;
     return SEARCH_INDEX.filter((item) =>
-      `${item.label} ${item.description} ${item.category}`.toLowerCase().includes(q)
+      `${item.label} ${item.description}`.toLowerCase().includes(q)
     );
   }, [query]);
 
@@ -79,7 +79,7 @@ export function SearchDialog({ open, onClose, onNavigate }: SearchDialogProps) {
                 ref={inputRef}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search products, solutions and help"
+                placeholder="Search the site"
                 aria-label="Search"
                 aria-controls="search-results"
                 className="flex-1 bg-transparent outline-none text-[15px] text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
@@ -89,11 +89,11 @@ export function SearchDialog({ open, onClose, onNavigate }: SearchDialogProps) {
             <ul id="search-results" role="listbox" className="max-h-[50vh] overflow-y-auto py-2">
               {results.length === 0 && (
                 <li className="px-4 py-6 text-sm text-[var(--ink-muted)]">
-                  Nothing matches “{query}”. Try a product name like “receptionist” or “n8n”.
+                  Nothing matches “{query}”.
                 </li>
               )}
               {results.map((item, i) => (
-                <li key={`${item.category}-${item.label}`} role="option" aria-selected={i === index}>
+                <li key={item.label} role="option" aria-selected={i === index}>
                   <button
                     type="button"
                     onMouseEnter={() => setIndex(i)}
@@ -107,7 +107,6 @@ export function SearchDialog({ open, onClose, onNavigate }: SearchDialogProps) {
                       <span className="block text-sm text-[var(--ink)]">{item.label}</span>
                       <span className="block text-xs text-[var(--ink-muted)] truncate">{item.description}</span>
                     </span>
-                    <span className="text-xs text-[var(--ink-muted)]">{item.category}</span>
                     {i === index && <CornerDownLeft className="w-3.5 h-3.5 text-[var(--ink-muted)]" aria-hidden="true" />}
                   </button>
                 </li>
