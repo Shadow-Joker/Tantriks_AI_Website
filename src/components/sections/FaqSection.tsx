@@ -1,29 +1,9 @@
 import { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { Plus } from 'lucide-react';
+import { CALL_VIDEO_URL, PRODUCT_FAQS } from '../../lib/site';
 
-const FAQS = [
-  {
-    q: 'How is this different from an off-the-shelf voice bot?',
-    a: 'We design the agent around your workflow and connect it to your own systems, so it can look things up and take action during the call instead of only answering scripted questions.',
-  },
-  {
-    q: 'Which systems can the voice agent connect to?',
-    a: 'Your CRM, ERP, databases and internal tools through APIs and webhooks, plus multi-step automation through n8n. If a system has an API, we can usually connect it.',
-  },
-  {
-    q: 'How long does it take to go live?',
-    a: 'We aim to move from the first conversation to a concrete deployment plan within 21 days. Build time after that depends on how many workflows and systems are involved.',
-  },
-  {
-    q: 'Can we try it before we commit?',
-    a: 'Yes. Prospective clients get limited-period access to a live demo so you can test real conversations and see how the agent behaves.',
-  },
-  {
-    q: 'Where is the system hosted?',
-    a: 'On Tantriks Cloud infrastructure, with access and data rules set for your business.',
-  },
-];
+const FAQS = PRODUCT_FAQS.filter((f) => !f.needsVideo || CALL_VIDEO_URL);
 
 export function FaqSection() {
   const prefersReduced = useReducedMotion();
@@ -33,7 +13,7 @@ export function FaqSection() {
     <section id="faq" className="py-24 md:py-32">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10">
         <h2 className="lg:col-span-4 font-display text-4xl sm:text-5xl leading-[1.05] tracking-tight text-[var(--ink)]">
-          Questions teams ask before they start
+          Questions
         </h2>
         <ul className="lg:col-span-8 border-t border-[var(--border-strong)]">
           {FAQS.map((item, i) => {

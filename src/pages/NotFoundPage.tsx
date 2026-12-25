@@ -27,11 +27,11 @@ export function NotFoundPage() {
         </div>
 
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold font-display tracking-tight text-[var(--ink)] mb-4">
-          Looks like you&apos;ve wandered into the unknown.
+          This page doesn&apos;t exist
         </h1>
 
         <p className="text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed max-w-lg mx-auto mb-10">
-          The page you&apos;re looking for doesn&apos;t exist, has moved, or is no longer available.
+          It may have moved or been removed.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -40,7 +40,7 @@ export function NotFoundPage() {
             className="btn-gild w-full sm:w-auto inline-flex items-center justify-center gap-2 h-12 px-7 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors"
           >
             <Home className="w-4 h-4" aria-hidden="true" />
-            <span>Back to Home</span>
+            <span>Back to the homepage</span>
           </Link>
 
           <button

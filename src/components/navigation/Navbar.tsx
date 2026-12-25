@@ -10,9 +10,9 @@ import { NAV_CATEGORIES } from '../../lib/navigation';
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 
 const QUICK_LINKS = [
-  { label: 'Learn', href: '#pathway' },
+  { label: 'How it works', href: '#how-it-works' },
   { label: 'Support', href: '/support' },
-  { label: 'Contact sales', href: '/contact-us' },
+  { label: 'Contact us', href: '/contact-us' },
 ];
 
 /**
@@ -207,7 +207,7 @@ export function Navbar() {
                   </div>
 
                   {/* Large screens: every category as a column */}
-                  <div className="hidden lg:grid grid-cols-3 xl:grid-cols-6 gap-x-8 gap-y-10">
+                  <div className="hidden lg:grid grid-cols-4 gap-x-8 gap-y-10">
                     {NAV_CATEGORIES.map((cat, ci) => (
                       <motion.div
                         key={cat.label}
@@ -249,10 +249,10 @@ export function Navbar() {
                     </div>
                     <button
                       type="button"
-                      onClick={() => go('#demo')}
+                      onClick={() => go('#products')}
                       className="btn-gild h-11 px-6 text-sm font-medium text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] rounded-[2px] cursor-pointer"
                     >
-                      Get started
+                      See the product
                     </button>
                   </div>
                 </div>

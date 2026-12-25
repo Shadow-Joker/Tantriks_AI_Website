@@ -1,44 +1,43 @@
 import { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { ECOSYSTEM_MODULES } from '../../lib/constants';
-import { Cpu, Database, Network, Activity, ShieldCheck, ArrowRight } from 'lucide-react';
+import { AudioLines, BrainCircuit, CalendarCheck, MessageCircle, ArrowRight } from 'lucide-react';
 import { EcosystemHubGraphic, HF_EASE_OUT } from '../motion/HyperMotionGraphics';
 
-const iconMap: Record<string, typeof Cpu> = {
-  Cpu,
-  Database,
-  Network,
-  Activity,
-  ShieldCheck,
-};
+const STAGES = [
+  { id: 'listen', category: 'Listen', title: 'Turns speech into text', description: 'The customer speaks normally, in their own language.', icon: AudioLines },
+  { id: 'understand', category: 'Understand', title: 'Works out what the customer needs', description: 'Nischitham checks what is needed and books the appointment.', icon: BrainCircuit },
+  { id: 'act', category: 'Act', title: 'Takes the action', description: 'The details go into your CRM or spreadsheet, so nobody has to type them in later.', icon: CalendarCheck },
+  { id: 'reply', category: 'Reply', title: 'Replies in a natural voice', description: 'It speaks English, Hindi, Tamil, Malayalam and Telugu.', icon: MessageCircle },
+];
+
+const FACTS = [
+  ['Updates', 'CRM or spreadsheet'],
+  ['Runs on', 'Google Cloud'],
+  ['Models', "Google's speech and language models"],
+];
 
 export function EcosystemSpatial() {
   const prefersReduced = useReducedMotion();
-  const [selectedId, setSelectedId] = useState(ECOSYSTEM_MODULES[0].id);
-  const selected = ECOSYSTEM_MODULES.find((m) => m.id === selectedId) || ECOSYSTEM_MODULES[0];
-  const SelectedIcon = iconMap[selected.icon] || Cpu;
+  const [selectedId, setSelectedId] = useState(STAGES[0].id);
+  const selected = STAGES.find((m) => m.id === selectedId) || STAGES[0];
+  const SelectedIcon = selected.icon;
 
   return (
-    <section id="integrations" className="py-20 md:py-24 bg-[var(--bg)]">
-      <div id="industries" className="sr-only" />
-
+    <section id="how-it-is-built" className="py-20 md:py-24 bg-[var(--bg)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-12">
           <div className="lg:col-span-6">
             <p className="text-sm font-medium text-[var(--accent)] mb-2">
-              Integration and customisation
+              Nischitham Voice
             </p>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-display tracking-tight text-[var(--ink)] leading-[1.08]">
-              Your ecosystem, connected
+              How it is built
             </h2>
           </div>
 
           <div className="lg:col-span-6 space-y-2">
             <p className="text-base text-[var(--ink-secondary)] leading-relaxed">
-              Every business runs differently. Tantriks connects voice AI with your existing applications, APIs, n8n automation pipelines, and core processes.
-            </p>
-            <p className="text-sm font-medium text-[var(--accent)]">
-              AI designed to work directly with your business systems.
+              Nischitham Voice turns speech into text, works out what the customer needs, takes the action and replies in a natural voice. It runs on Google Cloud and uses Google&apos;s speech and language models.
             </p>
           </div>
         </div>
@@ -48,8 +47,8 @@ export function EcosystemSpatial() {
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Left Selector Column */}
             <div className="lg:col-span-5 divide-y divide-[var(--border)] border-b lg:border-b-0 lg:border-r border-[var(--border)]">
-              {ECOSYSTEM_MODULES.map((module) => {
-                const Icon = iconMap[module.icon] || Cpu;
+              {STAGES.map((module) => {
+                const Icon = module.icon;
                 const isSelected = module.id === selectedId;
                 return (
                   <button
@@ -96,7 +95,7 @@ export function EcosystemSpatial() {
             {/* Right Animated Hub Diagram + Inspector */}
             <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
               <EcosystemHubGraphic
-                items={ECOSYSTEM_MODULES}
+                items={STAGES}
                 selectedId={selectedId}
                 onSelect={setSelectedId}
               />
@@ -116,9 +115,6 @@ export function EcosystemSpatial() {
                         <SelectedIcon className="w-3.5 h-3.5" aria-hidden="true" />
                         {selected.category}
                       </span>
-                      <span className="text-xs font-mono text-[var(--ink-muted)]">
-                        Application: <strong className="text-[var(--ink)]">{selected.latency}</strong>
-                      </span>
                     </div>
 
                     <h3 className="text-2xl font-bold font-display text-[var(--ink)]">
@@ -131,18 +127,12 @@ export function EcosystemSpatial() {
                   </div>
 
                   <div className="pt-4 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div className="p-3.5 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border)]">
-                      <div className="text-xs text-[var(--ink-muted)]">Core engine</div>
-                      <div className="text-sm font-bold text-[var(--ink)] mt-0.5">Tantriks Voice AI</div>
-                    </div>
-                    <div className="p-3.5 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border)]">
-                      <div className="text-xs text-[var(--ink-muted)]">Target layer</div>
-                      <div className="text-sm font-bold text-[var(--ink)] mt-0.5">{selected.stats}</div>
-                    </div>
-                    <div className="p-3.5 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border)]">
-                      <div className="text-xs text-[var(--ink-muted)]">Response mode</div>
-                      <div className="text-sm font-bold font-mono text-[var(--accent)] mt-0.5">{selected.latency}</div>
-                    </div>
+                    {FACTS.map(([label, value]) => (
+                      <div key={label} className="p-3.5 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border)]">
+                        <div className="text-xs text-[var(--ink-muted)]">{label}</div>
+                        <div className="text-sm font-bold text-[var(--ink)] mt-0.5">{value}</div>
+                      </div>
+                    ))}
                   </div>
                 </motion.div>
               </AnimatePresence>

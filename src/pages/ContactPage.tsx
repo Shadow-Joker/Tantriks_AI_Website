@@ -3,20 +3,12 @@ import { Mail, Phone, Check, AlertCircle, Loader2 } from 'lucide-react';
 import { usePageMetadata } from '../hooks/usePageMetadata';
 import { Link } from '../router/Link';
 import { gsap, useGSAP } from '../lib/gsap';
+import { META } from '../lib/site';
 
 const CONTACT_EMAIL = 'info@tantriks.co.in';
 const CONTACT_PHONE = '+91 9123555456';
 
-const INTERESTS = [
-  'Voice receptionist',
-  'Verification calls',
-  'Support agent',
-  'n8n automation',
-  'Tantriks Cloud',
-  'Dashboards',
-  'Partnership',
-  'Not sure yet',
-];
+const INTERESTS = ['Clinics', 'Real estate', 'Service businesses', 'Not sure yet'];
 
 type Fields = { name: string; email: string; company: string; phone: string; message: string };
 type Errors = Partial<Record<keyof Fields, string>>;
@@ -51,10 +43,7 @@ const inputClass =
   'w-full bg-[var(--bg)] border border-[var(--border-strong)] rounded-[2px] px-4 py-3 text-[15px] text-[var(--ink)] placeholder:text-[var(--faint)] transition-colors focus:outline-none focus:border-[var(--gold)] focus:ring-1 focus:ring-[var(--gold)] aria-[invalid=true]:border-[var(--danger-ink)]';
 
 export function ContactPage() {
-  usePageMetadata(
-    'Contact us',
-    'Tell Tantriks AI Solutions what you want your voice AI to do. We reply by email and can set up demo access.'
-  );
+  usePageMetadata(META.contact.title, META.contact.description);
 
   const root = useRef<HTMLDivElement>(null);
   const [fields, setFields] = useState<Fields>({ name: '', email: '', company: '', phone: '', message: '' });
@@ -139,12 +128,11 @@ export function ContactPage() {
           {/* Left: invitation and direct details */}
           <div className="lg:col-span-5 space-y-10">
             <div className="space-y-5">
-              <p className="ct-in eyebrow">Contact us</p>
               <h1 className="ct-in font-display text-[clamp(2.6rem,5.5vw,4.5rem)] leading-[0.98] text-[var(--ink)]">
-                Tell us what your calls should sound like
+                Talk to us
               </h1>
               <p className="ct-in text-lg text-[var(--ink-secondary)] leading-relaxed max-w-[44ch]">
-                Describe the calls your team handles today and the systems they touch. We'll reply by email to plan the next step.
+                Tell us what your customers usually call about. We will show you how Nischitham would handle it.
               </p>
             </div>
 
@@ -157,25 +145,6 @@ export function ContactPage() {
                 <Phone className="w-4 h-4 text-[var(--gold)]" aria-hidden="true" />
                 {CONTACT_PHONE}
               </a>
-            </div>
-
-            <div className="ct-in pt-8 border-t border-[var(--border)]">
-              <h2 className="font-display italic text-2xl text-[var(--ink)] mb-5">What happens next</h2>
-              <ol className="space-y-5">
-                {[
-                  ['We reply by email', 'With a few questions about your call volume and the tools you use.'],
-                  ['A short discovery call', 'We map one workflow end to end and agree what success looks like.'],
-                  ['Demo access, then the 21-day pathway', 'You try a working agent before any deployment discussion.'],
-                ].map(([title, body], i) => (
-                  <li key={title} className="flex gap-4">
-                    <span className="font-display text-2xl leading-none text-[var(--gold)] w-6 shrink-0 [font-variant-numeric:lining-nums]">{i + 1}</span>
-                    <span>
-                      <span className="block text-[var(--ink)]">{title}</span>
-                      <span className="block text-sm text-[var(--ink-muted)] mt-0.5">{body}</span>
-                    </span>
-                  </li>
-                ))}
-              </ol>
             </div>
           </div>
 
@@ -218,7 +187,7 @@ export function ContactPage() {
                   </div>
 
                   <fieldset>
-                    <legend className="block text-sm text-[var(--ink)] mb-3">What are you interested in?</legend>
+                    <legend className="block text-sm text-[var(--ink)] mb-3">What kind of business do you run?</legend>
                     <div className="flex flex-wrap gap-2">
                       {INTERESTS.map((label) => {
                         const on = interests.includes(label);
@@ -242,14 +211,14 @@ export function ContactPage() {
                     </div>
                   </fieldset>
 
-                  <Field id="ct-message" label="What should the voice AI handle?" required error={errors.message}>
+                  <Field id="ct-message" label="What do your customers usually call about?" required error={errors.message}>
                     <textarea
                       id="ct-message"
                       rows={6}
                       value={fields.message}
                       onChange={set('message')}
                       maxLength={4000}
-                      placeholder="For example: we get 300 appointment calls a day and want bookings to land in our clinic software."
+                      placeholder="For example, patients calling to book or move an appointment"
                       aria-invalid={!!errors.message}
                       aria-describedby={errorId('message')}
                       className={`${inputClass} resize-y min-h-[150px]`}

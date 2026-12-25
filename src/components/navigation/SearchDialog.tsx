@@ -79,7 +79,7 @@ export function SearchDialog({ open, onClose, onNavigate }: SearchDialogProps) {
                 ref={inputRef}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search products, solutions and help"
+                placeholder="Search"
                 aria-label="Search"
                 aria-controls="search-results"
                 className="flex-1 bg-transparent outline-none text-[15px] text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
@@ -89,7 +89,7 @@ export function SearchDialog({ open, onClose, onNavigate }: SearchDialogProps) {
             <ul id="search-results" role="listbox" className="max-h-[50vh] overflow-y-auto py-2">
               {results.length === 0 && (
                 <li className="px-4 py-6 text-sm text-[var(--ink-muted)]">
-                  Nothing matches “{query}”. Try a product name like “receptionist” or “n8n”.
+                  Nothing matches “{query}”. Try “pricing” or “team”.
                 </li>
               )}
               {results.map((item, i) => (

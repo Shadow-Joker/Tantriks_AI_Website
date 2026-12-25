@@ -10,16 +10,16 @@ import { CinematicLoader } from './components/loading/CinematicLoader';
 // Home Landing Sections (Eagerly loaded for instant first paint)
 import { Hero } from './components/hero/Hero';
 import { ProblemChaosToStructure } from './components/sections/ProblemChaosToStructure';
-import { ProductRevealStudio } from './components/sections/ProductRevealStudio';
-import { FeatureStorySticky } from './components/sections/FeatureStorySticky';
+import { CallVideoSection } from './components/sections/CallVideoSection';
 import { EcosystemSpatial } from './components/sections/EcosystemSpatial';
-import { MetricsSocialProof } from './components/sections/MetricsSocialProof';
+import { AboutSection } from './components/sections/AboutSection';
 import { FinalCTAClimax } from './components/sections/FinalCTAClimax';
 import { ProductCards } from './components/sections/ProductCards';
 import { SolutionsSection } from './components/sections/SolutionsSection';
 import { PricingSection } from './components/sections/PricingSection';
 import { FaqSection } from './components/sections/FaqSection';
 import { GoldRule } from './components/sections/GoldRule';
+import { META } from './lib/site';
 
 // Sub-pages (Code-split for lightweight initial bundle)
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
@@ -36,35 +36,27 @@ const RefundCancellationPage = lazy(() => import('./pages/RefundCancellationPage
 const PaymentFailedPage = lazy(() => import('./pages/PaymentFailedPage').then((m) => ({ default: m.PaymentFailedPage })));
 
 function LandingPage({ introKey }: { introKey: number }) {
-  usePageMetadata(
-    'Tantriks AI Solutions | Voice AI built around your business',
-    'Tantriks AI Solutions builds intelligent voice AI systems designed around the way your business works. From first contact to deployment discussions in 21 days.'
-  );
+  usePageMetadata(META.home.title, META.home.description);
 
   return (
     <>
-      {/* Order follows the navbar: Explore, Products, Solutions, Pricing, Partners, More */}
+      {/* Order follows the menu: Product, Pricing, About, Contact */}
       <div id="explore">
         {/* Remounted when the loader opens so the hero intro plays in view. */}
         <Hero key={introKey} />
+        <CallVideoSection />
         <ProblemChaosToStructure />
       </div>
       <GoldRule />
       <ProductCards />
-      <ProductRevealStudio />
       <GoldRule />
       <SolutionsSection />
-      <FeatureStorySticky />
+      <EcosystemSpatial />
       <GoldRule />
       <PricingSection />
-      <div id="partners">
-        <EcosystemSpatial />
-      </div>
+      <FaqSection />
       <GoldRule />
-      <div id="more">
-        <MetricsSocialProof />
-        <FaqSection />
-      </div>
+      <AboutSection />
       <GoldRule />
       <FinalCTAClimax />
     </>
