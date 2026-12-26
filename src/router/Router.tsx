@@ -31,9 +31,9 @@ export function scrollToAnchor(hash: string, behavior: ScrollBehavior = 'smooth'
 
 const scrollToSafeHash = (hash: string) => scrollToAnchor(hash);
 
-export function RouterProvider({ children }: { children: ReactNode }) {
+export function RouterProvider({ children, initialPath }: { children: ReactNode; initialPath?: string }) {
   const [pathname, setPathname] = useState<string>(() => {
-    return window.location.pathname || '/';
+    return initialPath ?? (window.location.pathname || '/');
   });
 
   const navigate = useCallback((to: string) => {

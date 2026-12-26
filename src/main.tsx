@@ -5,6 +5,7 @@ import App from './App.tsx';
 import { RouterProvider } from './router/Router.tsx';
 import { ThemeProvider } from './context/ThemeContext.tsx';
 import { Analytics } from '@vercel/analytics/react';
+import { analyticsAllowed, trackContactLinks } from './lib/track.ts';
 
 // Synchronize initial theme class before React mounts to prevent theme flash
 try {
@@ -23,13 +24,15 @@ try {
   // Ignore storage/matchMedia errors in restricted contexts
 }
 
+trackContactLinks();
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider>
       <RouterProvider>
         <App />
         {/* Vercel Web Analytics: anonymous, cookie-free page views (enable it in the Vercel dashboard). */}
-        <Analytics />
+        <Analytics beforeSend={(event) => (analyticsAllowed() ? event : null)} />
       </RouterProvider>
     </ThemeProvider>
   </StrictMode>,

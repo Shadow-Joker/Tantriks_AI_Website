@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { Plus } from 'lucide-react';
 import { CALL_VIDEO_URL, PRODUCT_FAQS } from '../../lib/site';
 
@@ -32,19 +32,16 @@ export function FaqSection() {
                     aria-hidden="true"
                   />
                 </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={prefersReduced ? false : { height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={prefersReduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <p className="pb-6 pr-10 text-[15px] text-[var(--ink-secondary)] leading-relaxed max-w-[70ch]">{item.a}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {/* Closed answers stay in the page, so search engines can read them. */}
+                <motion.div
+                  initial={false}
+                  animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
+                  transition={{ duration: prefersReduced ? 0 : 0.3, ease: [0.2, 0.8, 0.2, 1] }}
+                  inert={!isOpen}
+                  className="overflow-hidden"
+                >
+                  <p className="pb-6 pr-10 text-[15px] text-[var(--ink-secondary)] leading-relaxed max-w-[70ch]">{item.a}</p>
+                </motion.div>
               </li>
             );
           })}

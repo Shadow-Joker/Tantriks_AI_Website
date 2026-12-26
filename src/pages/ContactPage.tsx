@@ -4,6 +4,7 @@ import { usePageMetadata } from '../hooks/usePageMetadata';
 import { Link } from '../router/Link';
 import { gsap, useGSAP } from '../lib/gsap';
 import { META } from '../lib/site';
+import { track } from '../lib/track';
 
 const CONTACT_EMAIL = 'info@tantriks.co.in';
 const CONTACT_PHONE = '+91 9123555456';
@@ -114,7 +115,9 @@ export function ContactPage() {
         signal: AbortSignal.timeout(25000),
       });
       setStatus(res.ok ? 'sent' : 'failed');
+      track(res.ok ? 'contact_sent' : 'contact_failed', { interest: interests.join(', ') || 'none chosen' });
     } catch {
+      track('contact_failed', { interest: interests.join(', ') || 'none chosen' });
       setStatus('failed');
     }
   };

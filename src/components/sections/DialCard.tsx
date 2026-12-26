@@ -162,7 +162,7 @@ export function DialCard() {
                         role="button"
                         tabIndex={0}
                         aria-pressed={pick[r] === i}
-                        aria-label={'name' in item ? item.name : item.label}
+                        aria-label={'name' in item && item.name !== item.label ? `${item.label}, ${item.name}` : item.label}
                         className="cursor-pointer"
                         onClick={() => choose(r, i)}
                         onKeyDown={(e) => {

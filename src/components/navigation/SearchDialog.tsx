@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { Search, CornerDownLeft } from 'lucide-react';
 import { SEARCH_INDEX } from '../../lib/navigation';
+import { safeSearchTerm, track } from '../../lib/track';
 
 interface SearchDialogProps {
   open: boolean;
@@ -37,6 +38,14 @@ export function SearchDialog({ open, onClose, onNavigate }: SearchDialogProps) {
   }, [open]);
 
   useEffect(() => setIndex(0), [query]);
+
+  // Searches that find nothing show what visitors expected to see here.
+  useEffect(() => {
+    const term = results.length === 0 ? safeSearchTerm(query) : null;
+    if (!open || !term) return;
+    const t = window.setTimeout(() => track('search_no_results', { term }), 1500);
+    return () => window.clearTimeout(t);
+  }, [open, query, results.length]);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Escape') onClose();
