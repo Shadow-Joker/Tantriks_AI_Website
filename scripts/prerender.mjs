@@ -4,7 +4,18 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { render, structuredData } from '../node_modules/.prerender/entry-server.js';
 
 const SITE = 'https://www.tantriks.co.in';
-const PUBLIC = ['/', '/contact-us', '/support', '/privacy-policy', '/terms-and-conditions', '/refund-cancellation', '/cookie-preferences'];
+// Pages in the sitemap, with the day each one's content last changed. Update the date when
+// you change a page; the legal pages use the "Last Updated" date they show.
+const UPDATED = {
+  '/': '2026-12-26',
+  '/contact-us': '2026-12-25',
+  '/support': '2026-12-25',
+  '/privacy-policy': '2026-09-10',
+  '/terms-and-conditions': '2026-09-10',
+  '/refund-cancellation': '2026-09-10',
+  '/cookie-preferences': '2026-12-19',
+};
+const PUBLIC = Object.keys(UPDATED);
 const HIDDEN = ['/verify-email', '/reset-password', '/access-denied', '/maintenance', '/payment-failed', '/404'];
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -47,5 +58,5 @@ for (const path of [...PUBLIC, ...HIDDEN]) {
 
 await writeFile(
   'dist/sitemap.xml',
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PUBLIC.map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PUBLIC.map((p) => `  <url><loc>${SITE}${p}</loc><lastmod>${UPDATED[p]}</lastmod></url>`).join('\n')}\n</urlset>\n`
 );
