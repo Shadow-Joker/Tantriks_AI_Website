@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 
 // HyperFrames default curves: long-tailed arrival (expo.out equivalent) & symmetric ease
@@ -26,9 +27,10 @@ export function KineticHeadline({
 
   return (
     <Tag className={className} aria-label={text}>
+      {/* Real spaces between the words, so the headline copies and reads correctly. */}
       {words.map((word, idx) => (
+        <Fragment key={`${word}-${idx}`}>
         <motion.span
-          key={`${word}-${idx}`}
           initial={{ opacity: 0, filter: 'blur(6px)' }}
           animate={{ opacity: 1, filter: 'blur(0px)' }}
           transition={{
@@ -36,10 +38,12 @@ export function KineticHeadline({
             delay: idx * 0.055,
             ease: HF_EASE_OUT,
           }}
-          className="inline-block mr-[0.26em] last:mr-0"
+          className="inline-block"
         >
           {word}
         </motion.span>
+        {idx < words.length - 1 && ' '}
+        </Fragment>
       ))}
     </Tag>
   );

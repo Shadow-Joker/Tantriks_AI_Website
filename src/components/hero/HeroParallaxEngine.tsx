@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { HOW_IT_WORKS } from '../../lib/site';
 import { gsap, useGSAP } from '../../lib/gsap';
+import { track } from '../../lib/track';
 
 /** One example call for each kind of business; "Take another call" moves to the next. */
 const CALLS = [
@@ -50,6 +51,7 @@ export function HeroParallaxEngine() {
 
   const pickUp = contextSafe(() => {
     setPhase('listens');
+    track('example_call', { business: call.to });
     const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' }, onComplete: () => setPhase('finished') });
     tl.to(lift.current, { v: 1, duration: 0.7, ease: 'back.out(1.5)', onUpdate: place })
       .to('.ph-sound', { opacity: 1, duration: 0.25, stagger: 0.12 }, 0.45)

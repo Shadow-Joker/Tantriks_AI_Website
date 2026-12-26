@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useLayoutEffect, useState } from 'react';
 import { motion, useScroll, useSpring, useReducedMotion } from 'motion/react';
 import { Navbar } from './components/navigation/Navbar';
 import { Footer } from './components/footer/Footer';
@@ -66,7 +66,9 @@ function LandingPage({ introKey }: { introKey: number }) {
 export default function App() {
   const { pathname } = useRouter();
   const prefersReduced = useReducedMotion();
-  const [loading, setLoading] = useState(true);
+  // The opening sequence belongs to the home page. Someone who lands on Contact or
+  // Support from a search goes straight to it.
+  const [loading, setLoading] = useState(() => !import.meta.env.SSR && pathname === '/');
   const [introKey, setIntroKey] = useState(0);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -74,6 +76,10 @@ export default function App() {
     damping: 32,
     restDelta: 0.001,
   });
+
+  useLayoutEffect(() => {
+    if (!loading) document.getElementById('boot')?.remove();
+  }, [loading]);
 
   const renderCurrentPage = () => {
     switch (pathname) {

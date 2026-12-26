@@ -3,7 +3,11 @@
   "functions": {
     "api/contact.ts": { "maxDuration": 60 }
   },
+  "trailingSlash": false,
   "rewrites": [
-    { "source": "/((?!api/|assets/).*)", "destination": "/index.html" }
+    {
+      "source": "/:page(contact-us|support|privacy-policy|terms-and-conditions|refund-cancellation|cookie-preferences|verify-email|reset-password|access-denied|maintenance|payment-failed)",
+      "destination": "/:page.html"
+    }
   ]
 }

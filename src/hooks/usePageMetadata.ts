@@ -1,18 +1,19 @@
 import { useEffect } from 'react';
 
-export function usePageMetadata(title: string, description?: string) {
-  useEffect(() => {
-    const fullTitle = title.includes('Tantriks AI') ? title : `${title} | Tantriks AI`;
-    document.title = fullTitle;
+/** Filled while a page renders at build time; read by entry-server.tsx. */
+export const renderedHead = { title: '', description: '' };
 
-    if (description) {
-      let meta = document.querySelector('meta[name="description"]');
-      if (!meta) {
-        meta = document.createElement('meta');
-        meta.setAttribute('name', 'description');
-        document.head.appendChild(meta);
-      }
-      meta.setAttribute('content', description);
-    }
-  }, [title, description]);
+export function usePageMetadata(title: string, description = '') {
+  const fullTitle = title.includes('Tantriks AI') ? title : `${title} | Tantriks AI`;
+
+  if (import.meta.env.SSR) {
+    renderedHead.title = fullTitle;
+    renderedHead.description = description;
+  }
+
+  useEffect(() => {
+    document.title = fullTitle;
+    if (description) document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://www.tantriks.co.in${window.location.pathname}`);
+  }, [fullTitle, description]);
 }
