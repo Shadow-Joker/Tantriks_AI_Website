@@ -31,6 +31,28 @@ export const CALL_VIDEO_URL = '';
 export const CALL_VIDEO_POSTER = '';
 
 /**
+ * Two real screenshots of the product, shown near the top of the home page. Put each file
+ * in /public (e.g. '/media/bookings.png') and fill in all three values. Each one stays
+ * hidden until it has both a file and a description of what it shows.
+ */
+export interface Screenshot {
+  src: string;
+  /** What the picture shows, for people who cannot see it. */
+  alt: string;
+  caption: string;
+}
+export const SCREENSHOTS: Screenshot[] = [
+  { src: '', alt: '', caption: '' },
+  { src: '', alt: '', caption: '' },
+];
+
+/** "Last Updated" on the Terms, Privacy and Refund pages. Set to the day they are published. */
+export const LEGAL_UPDATED = '2026-12-27';
+export function legalUpdatedText(): string {
+  return new Date(LEGAL_UPDATED).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+}
+
+/**
  * Inbound and outbound calling: publish only after both have been tested on a real
  * phone line. Set to true to show them under "What it does today".
  */

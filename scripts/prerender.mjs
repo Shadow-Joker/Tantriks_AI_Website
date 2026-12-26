@@ -1,18 +1,18 @@
 // Writes real HTML for every page after the build, so search engines and AI
 // assistants that do not run JavaScript can read the site. Also writes the sitemap.
 import { readFile, writeFile } from 'node:fs/promises';
-import { render, structuredData } from '../node_modules/.prerender/entry-server.js';
+import { LEGAL_UPDATED, render, structuredData } from '../node_modules/.prerender/entry-server.js';
 
 const SITE = 'https://www.tantriks.co.in';
 // Pages in the sitemap, with the day each one's content last changed. Update the date when
-// you change a page; the legal pages use the "Last Updated" date they show.
+// you change a page; the legal pages follow LEGAL_UPDATED in src/lib/site.ts.
 const UPDATED = {
-  '/': '2026-12-26',
+  '/': '2026-12-27',
   '/contact-us': '2026-12-25',
   '/support': '2026-12-25',
-  '/privacy-policy': '2026-09-10',
-  '/terms-and-conditions': '2026-09-10',
-  '/refund-cancellation': '2026-09-10',
+  '/privacy-policy': LEGAL_UPDATED,
+  '/terms-and-conditions': LEGAL_UPDATED,
+  '/refund-cancellation': LEGAL_UPDATED,
   '/cookie-preferences': '2026-12-19',
 };
 const PUBLIC = Object.keys(UPDATED);
