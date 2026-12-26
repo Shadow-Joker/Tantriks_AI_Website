@@ -16,7 +16,7 @@ const SOLUTIONS: Solution[] = [
     id: 'clinics',
     label: 'Clinics',
     icon: Stethoscope,
-    tasks: ['Appointment booking', 'Reminders'],
+    tasks: ['Appointment booking', 'Updated records'],
     call: [
       { who: 'caller', text: 'Can I see the doctor on Friday?' },
       { who: 'agent', text: 'Friday at 10:30 is open. Shall I book it?' },
@@ -40,7 +40,7 @@ const SOLUTIONS: Solution[] = [
     id: 'services',
     label: 'Service businesses',
     icon: Wrench,
-    tasks: ['Bookings', 'Customer follow-ups'],
+    tasks: ['Bookings', 'Updated records'],
     call: [
       { who: 'caller', text: 'I need my AC serviced this week.' },
       { who: 'agent', text: 'Thursday afternoon is open. Shall I book it?' },

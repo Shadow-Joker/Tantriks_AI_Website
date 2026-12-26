@@ -2,6 +2,7 @@ import { BrandLogo } from '../brand/BrandLogo';
 import { Mail, Phone } from 'lucide-react';
 import { COMPANY } from '../../lib/site';
 import { Link } from '../../router/Link';
+import { SocialLinks } from './SocialLinks';
 
 export function Footer() {
   return (
@@ -31,6 +32,7 @@ export function Footer() {
                 </a>
               </div>
             </div>
+            <SocialLinks />
           </div>
 
           <div>
