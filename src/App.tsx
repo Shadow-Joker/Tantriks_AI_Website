@@ -63,6 +63,14 @@ function LandingPage({ introKey }: { introKey: number }) {
   );
 }
 
+/** Sits beside the page inside Suspense, so the opening cover lifts only once the page is there. */
+function LiftCover() {
+  useLayoutEffect(() => {
+    document.getElementById('boot')?.remove();
+  }, []);
+  return null;
+}
+
 export default function App() {
   const { pathname } = useRouter();
   const prefersReduced = useReducedMotion();
@@ -76,10 +84,6 @@ export default function App() {
     damping: 32,
     restDelta: 0.001,
   });
-
-  useLayoutEffect(() => {
-    if (!loading) document.getElementById('boot')?.remove();
-  }, [loading]);
 
   const renderCurrentPage = () => {
     switch (pathname) {
@@ -131,6 +135,7 @@ export default function App() {
       <main id="main-content" className="relative z-10 flex-1">
         <Suspense fallback={<PageSkeleton />}>
           {renderCurrentPage()}
+          <LiftCover />
         </Suspense>
       </main>
 
