@@ -11,21 +11,19 @@ const LANGUAGES = [
 ];
 /** `jobs` lists which entries of JOBS each business uses. */
 const BUSINESSES = [
-  { label: 'Clinics', one: 'a clinic', jobs: [0, 1, 5] },
-  { label: 'Real estate', one: 'a real estate team', jobs: [2, 3, 5] },
-  { label: 'Service businesses', one: 'a service business', jobs: [0, 4, 5] },
+  { label: 'Clinics', one: 'a clinic', jobs: [0, 3] },
+  { label: 'Real estate', one: 'a real estate team', jobs: [1, 2, 3] },
+  { label: 'Service businesses', one: 'a service business', jobs: [0, 3] },
 ];
 const JOBS = [
   { label: 'Bookings', does: 'books appointments', todo: 'book the appointment' },
-  { label: 'Reminders', does: 'makes reminder calls', todo: 'make the reminder calls' },
   { label: 'Enquiries', does: 'answers enquiries', todo: 'sort through the enquiry' },
   { label: 'Site visits', does: 'arranges site visits', todo: 'arrange the site visit' },
-  { label: 'Follow-ups', does: 'makes follow-up calls', todo: 'make the follow-up call' },
   { label: 'Records', does: 'updates the records', todo: 'update the records' },
 ];
 
 type Pick = [language: number, business: number, job: number];
-const EXAMPLES: Pick[] = [[2, 0, 1], [1, 1, 3], [4, 2, 4], [0, 0, 0], [3, 1, 2], [0, 2, 5]];
+const EXAMPLES: Pick[] = [[2, 0, 0], [1, 1, 2], [4, 2, 0], [0, 0, 3], [3, 1, 1], [0, 2, 3]];
 
 const C = 300;
 const RINGS = [
@@ -218,12 +216,9 @@ export function DialCard() {
         <div className="lg:col-span-5">
           <p aria-live="polite" className="font-display text-[1.7rem] sm:text-4xl leading-[1.2] text-[var(--ink)] min-h-[6.2rem] sm:min-h-[8.7rem] lg:min-h-[13rem] lg:flex lg:items-center text-balance">
             <span>
-              {(connected
-                ? `For ${BUSINESSES[b].one}, Nischitham ${JOBS[j].does}${j === 5 ? ' after a call' : ''} in ${LANGUAGES[l].name}.`
-                : `The call ends. Someone on your team still has to ${JOBS[j].todo}.`
-              )
-                .split(/(follow-up)/)
-                .map((part, i) => (part === 'follow-up' ? <span key={i} className="whitespace-nowrap">{part}</span> : part))}
+              {connected
+                ? `For ${BUSINESSES[b].one}, Nischitham ${JOBS[j].does}${JOBS[j].label === 'Records' ? ' after a call' : ''} in ${LANGUAGES[l].name}.`
+                : `The call ends. Someone on your team still has to ${JOBS[j].todo}.`}
             </span>
           </p>
           <button

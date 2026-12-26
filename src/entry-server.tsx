@@ -4,7 +4,7 @@ import App from './App.tsx';
 import { RouterProvider } from './router/Router.tsx';
 import { ThemeProvider } from './context/ThemeContext.tsx';
 import { renderedHead } from './hooks/usePageMetadata.ts';
-import { PRODUCT_FAQS, CALL_VIDEO_URL, COMPANY, META, PRICE, PRODUCT_NAME, TEAM } from './lib/site.ts';
+import { PRODUCT_FAQS, CALL_VIDEO_URL, COMPANY, META, PRICE, PRODUCT_NAME, SOCIAL, TEAM } from './lib/site.ts';
 
 /** Renders one route to HTML at build time. Used by scripts/prerender.mjs. */
 export async function render(path: string) {
@@ -40,6 +40,7 @@ export function structuredData(site: string) {
         logo: `${site}/favicon-192.png`,
         email: COMPANY.email,
         telephone: COMPANY.phone,
+        sameAs: SOCIAL.map((account) => account.href),
         foundingDate: '2026-10-29',
         founder: { '@type': 'Person', name: TEAM[0].name },
         address: { '@type': 'PostalAddress', addressLocality: 'Chennai', addressCountry: 'IN' },

@@ -19,6 +19,15 @@ export const COMPANY = {
   phoneHref: 'tel:+919123555456',
 } as const;
 
+/** Company accounts, shown in the footer and listed for search engines. */
+export const SOCIAL = [
+  { id: 'linkedin', name: 'LinkedIn', href: 'https://www.linkedin.com/company/145636381/' },
+  { id: 'instagram', name: 'Instagram', href: 'https://www.instagram.com/tantriks.ai/' },
+  { id: 'x', name: 'X', href: 'https://x.com/Tantriks_AI_Sol' },
+  { id: 'youtube', name: 'YouTube', href: 'https://www.youtube.com/channel/UCJ0xHWmDJ9wqlRr9QXMjLtA' },
+  { id: 'reddit', name: 'Reddit', href: 'https://www.reddit.com/user/tantriks_ai/' },
+] as const;
+
 export const PRODUCT_NAME = 'Nischitham Voice';
 
 /**

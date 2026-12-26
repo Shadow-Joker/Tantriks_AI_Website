@@ -6,9 +6,9 @@ import { track } from '../../lib/track';
 
 /** One example call for each kind of business; "Take another call" moves to the next. */
 const CALLS = [
-  { to: 'a clinic', says: 'I need a check-up on Friday.', day: 'Friday', time: '10:30', record: ['Check-up', 'Friday, 10:30', 'Reminder set'] },
+  { to: 'a clinic', says: 'I need a check-up on Friday.', day: 'Friday', time: '10:30', record: ['Check-up', 'Friday, 10:30', 'Booking recorded'] },
   { to: 'a real estate team', says: 'Can I see the flat on Saturday?', day: 'Saturday', time: '11:00', record: ['Flat visit', 'Saturday, 11:00', 'Enquiry recorded'] },
-  { to: 'a service business', says: 'My AC needs a service on Thursday.', day: 'Thursday', time: '2:00', record: ['AC service', 'Thursday, 2:00', 'Follow-up set'] },
+  { to: 'a service business', says: 'My AC needs a service on Thursday.', day: 'Thursday', time: '2:00', record: ['AC service', 'Thursday, 2:00', 'Booking recorded'] },
 ];
 
 type Phase = 'ringing' | 'listens' | 'acts' | 'records' | 'finished' | 'over';
