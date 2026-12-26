@@ -1,11 +1,12 @@
 import { usePageMetadata } from '../hooks/usePageMetadata';
+import { legalUpdatedText } from '../lib/site';
 import { LegalPageLayout, type LegalSection } from '../components/legal/LegalPageLayout';
 import { Link } from '../router/Link';
 
 export function TermsConditionsPage() {
   usePageMetadata(
     'Terms & Conditions',
-    "These Terms & Conditions govern your use of Tantriks AI Solutions Private Limited's website, services, software, and related offerings."
+    "These Terms & Conditions govern your use of Nischitham Voice and this website, both provided by Tantriks AI Solutions Private Limited."
   );
 
   const sections: LegalSection[] = [
@@ -13,144 +14,199 @@ export function TermsConditionsPage() {
       id: 'acceptance-of-terms',
       title: 'Acceptance of Terms',
       content: (
-        <p>
-          By accessing or using the Tantriks AI website, custom AI systems, intelligent automation agents, or enterprise software, you agree to be bound by these Terms &amp; Conditions and all applicable laws. If you do not agree with any part of these terms, you must discontinue using our services.
-        </p>
+        <>
+          <p>
+            By using this website or Nischitham Voice, you agree to these Terms &amp; Conditions and to the laws that apply. If you do not agree with them, please do not use the website or the service.
+          </p>
+        </>
       ),
     },
     {
       id: 'about-tantriks-ai',
-      title: 'About Tantriks AI Solutions Private Limited',
+      title: 'About Us and the Service',
       content: (
-        <p>
-          Tantriks AI Solutions Private Limited designs, develops, and deploys custom artificial intelligence systems, workflow automations, intelligent agents, and scalable enterprise software built around the unique operational needs of businesses.
-        </p>
+        <>
+          <p>
+            Tantriks AI Solutions Private Limited, based in Chennai, provides Nischitham Voice. It is a voice AI platform that speaks with a business&rsquo;s customers, books appointments and updates the business&rsquo;s CRM or spreadsheet.
+          </p>
+          <p>
+            Every customer uses the same platform, set up with their own business details. In these Terms, &ldquo;you&rdquo; means the business or person using the website or the service, and &ldquo;callers&rdquo; means the people who speak with Nischitham on your behalf.
+          </p>
+        </>
       ),
     },
     {
       id: 'use-of-our-services',
-      title: 'Use of Our Services',
+      title: 'Using the Service',
       content: (
-        <p>
-          You agree to use our systems only for lawful purposes in accordance with these Terms. You may not use our services to reverse engineer, disrupt, tamper with, or deploy unauthorized autonomous processes that infringe upon third-party rights or compromise system infrastructure.
-        </p>
+        <>
+          <p>
+            You may use Nischitham Voice only for lawful purposes. You must not:
+          </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li>use it to mislead, harass or defraud anyone;</li>
+            <li>try to disrupt it, break into it, copy it or reverse engineer it;</li>
+            <li>resell it or let others use it without our written agreement.</li>
+          </ul>
+        </>
       ),
     },
     {
       id: 'accounts-and-responsibilities',
-      title: 'Accounts and User Responsibilities',
+      title: 'Your Responsibilities',
       content: (
-        <p>
-          When you create an account or configure client credentials, you are responsible for maintaining the confidentiality of your authentication details and for all activities that occur under your credentials. Notify us immediately if you suspect unauthorized access.
-        </p>
+        <>
+          <p>
+            You are responsible for:
+          </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li>keeping your login details private, and telling us quickly if you think someone else has used them;</li>
+            <li>giving us correct business details, such as your opening hours and services;</li>
+            <li>telling callers that they are speaking with an AI, and getting any consent the law requires before their details are used or a conversation is recorded;</li>
+            <li>having the right to connect the CRM, spreadsheet or other tools you ask us to connect.</li>
+          </ul>
+        </>
       ),
     },
     {
       id: 'ai-generated-content',
-      title: 'AI-Generated Content',
+      title: 'AI Responses',
       content: (
-        <p>
-          Our services use artificial intelligence models to synthesize data, automate communication, and process workflows. While we implement safeguards and validation pipelines, AI-generated outputs should be reviewed by qualified human personnel where critical business decisions, clinical, or financial outcomes are involved.
-        </p>
+        <>
+          <p>
+            Nischitham Voice uses artificial intelligence to understand speech and reply, so it can sometimes mishear, misunderstand or give a wrong answer. Please check bookings and records that matter to your business.
+          </p>
+          <p>
+            It does not give medical, legal or financial advice, and it must not be relied on in an emergency.
+          </p>
+        </>
+      ),
+    },
+    {
+      id: 'payments-and-subscriptions',
+      title: 'Price and Payment',
+      content: (
+        <>
+          <p>
+            Nischitham Voice is charged per minute of use. The current price is shown on our <Link href="/" className="text-[var(--accent)] underline underline-offset-4 font-semibold">home page</Link>, and you pay for the time Nischitham spends in conversation. Any taxes that apply are shown on your invoice.
+          </p>
+          <p>
+            If we change the price, we will tell you before the new price applies to you.
+          </p>
+        </>
+      ),
+    },
+    {
+      id: 'refunds-and-cancellations',
+      title: 'Cancellations and Refunds',
+      content: (
+        <>
+          <p>
+            Our <Link href="/refund-cancellation" className="text-[var(--accent)] underline underline-offset-4 font-semibold">Refund &amp; Cancellation Policy</Link> explains how to stop using the service and when we give money back.
+          </p>
+        </>
       ),
     },
     {
       id: 'intellectual-property',
       title: 'Intellectual Property',
       content: (
-        <p>
-          All proprietary algorithms, brand assets, code libraries, and website content belonging to Tantriks AI Solutions Private Limited remain our exclusive intellectual property. Custom deliverables developed specifically for clients under signed agreements are governed by the terms of those individual client contracts.
-        </p>
+        <>
+          <p>
+            Nischitham Voice, its software, our brand and the content of this website belong to Tantriks AI Solutions Private Limited. You may use the service while your account is active, but that does not transfer ownership to you.
+          </p>
+          <p>
+            Your business details, your customer records and the bookings made for you remain yours.
+          </p>
+        </>
       ),
     },
     {
       id: 'third-party-services',
-      title: 'Third-Party Services',
+      title: "Other Companies' Services",
       content: (
-        <p>
-          Our solutions may connect to third-party tools, APIs, and cloud services (such as messaging gateways, LLM APIs, and business databases). We do not control or assume liability for third-party service downtime, policy shifts, or API depreciations.
-        </p>
-      ),
-    },
-    {
-      id: 'payments-and-subscriptions',
-      title: 'Payments and Subscriptions',
-      content: (
-        <p>
-          Fees for custom engineering, automation development, and software licenses are specified in individual client proposals or service agreements. Payments must be remitted according to the schedule and terms agreed upon in your invoice or contract.
-        </p>
-      ),
-    },
-    {
-      id: 'refunds-and-cancellations',
-      title: 'Refunds and Cancellations',
-      content: (
-        <p>
-          Cancellation and refund requests are governed by our dedicated <Link href="/refund-cancellation" className="text-[var(--accent)] underline underline-offset-4 font-semibold">Refund &amp; Cancellation Policy</Link>. Custom development work already rendered is generally non-refundable unless expressly stated in your contract.
-        </p>
+        <>
+          <p>
+            Nischitham Voice runs on Google Cloud and connects to tools you choose, such as your CRM or spreadsheet. Those tools have their own terms and charges. We are not responsible for their outages or changes.
+          </p>
+        </>
       ),
     },
     {
       id: 'service-availability',
-      title: 'Service Availability',
+      title: 'Availability',
       content: (
-        <p>
-          We strive to maintain continuous service availability and high reliability. However, we do not guarantee uninterrupted operation, and services may occasionally be temporarily suspended for scheduled maintenance, updates, or technical anomalies.
-        </p>
+        <>
+          <p>
+            We work to keep the service running, but we cannot promise that it will never be interrupted. It may stop for a time because of maintenance, updates, faults or problems at another provider.
+          </p>
+        </>
       ),
     },
     {
       id: 'limitation-of-liability',
       title: 'Limitation of Liability',
       content: (
-        <p>
-          To the maximum extent permitted by applicable law, Tantriks AI Solutions Private Limited and its affiliates shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of profits, data, or business opportunities arising from your use of or inability to use our services.
-        </p>
+        <>
+          <p>
+            To the extent the law allows, Tantriks AI Solutions Private Limited is not liable for indirect or consequential losses, including lost profits, lost data or lost business, that come from using the service or being unable to use it.
+          </p>
+        </>
       ),
     },
     {
       id: 'indemnification',
-      title: 'Indemnification',
+      title: 'Claims Caused by Your Use',
       content: (
-        <p>
-          You agree to defend, indemnify, and hold harmless Tantriks AI Solutions Private Limited and its representatives against any claims, damages, losses, liabilities, and expenses resulting from your violation of these Terms or unauthorized use of our platforms.
-        </p>
+        <>
+          <p>
+            If someone makes a claim against us because you broke these Terms or misused the service, you agree to cover the losses and reasonable costs that result.
+          </p>
+        </>
       ),
     },
     {
       id: 'termination',
-      title: 'Termination',
+      title: 'Ending or Suspending the Service',
       content: (
-        <p>
-          We reserve the right to suspend or terminate your access to our services, without prior notice, if you breach these Terms or engage in conduct that jeopardizes the platform or other users.
-        </p>
+        <>
+          <p>
+            You can stop using the service at any time. We may suspend or close your access if you break these Terms, do not pay for the minutes you have used, or put the service or other people at risk.
+          </p>
+        </>
       ),
     },
     {
       id: 'changes-to-terms',
       title: 'Changes to These Terms',
       content: (
-        <p>
-          Tantriks AI Solutions Private Limited reserves the right to revise or replace these Terms &amp; Conditions at any time. Updates will take effect upon posting to this page with an updated &ldquo;Last Updated&rdquo; revision timestamp.
-        </p>
+        <>
+          <p>
+            We may update these Terms. The new version applies once it is posted on this page with a new &ldquo;Last Updated&rdquo; date.
+          </p>
+        </>
       ),
     },
     {
       id: 'governing-law',
       title: 'Governing Law',
       content: (
-        <p>
-          These Terms shall be interpreted and governed in accordance with applicable laws, without regard to its conflict of law provisions.
-        </p>
+        <>
+          <p>
+            These Terms are governed by the laws of India. The courts in Chennai, Tamil Nadu, will hear any dispute.
+          </p>
+        </>
       ),
     },
     {
       id: 'contact',
       title: 'Contact',
       content: (
-        <p>
-          For legal inquiries, contracts, or notices regarding these Terms &amp; Conditions, please email us at <a href="mailto:info@tantriks.co.in" className="text-[var(--accent)] underline underline-offset-4 font-semibold">info@tantriks.co.in</a>.
-        </p>
+        <>
+          <p>
+            For questions or notices about these Terms, email us at <a href="mailto:info@tantriks.co.in" className="text-[var(--accent)] underline underline-offset-4 font-semibold">info@tantriks.co.in</a>.
+          </p>
+        </>
       ),
     },
   ];
@@ -158,8 +214,8 @@ export function TermsConditionsPage() {
   return (
     <LegalPageLayout
       title="Terms & Conditions"
-      lastUpdated="September 10, 2026"
-      intro="These Terms & Conditions govern your use of Tantriks AI Solutions Private Limited's website, services, software, and related offerings."
+      lastUpdated={legalUpdatedText()}
+      intro="These Terms & Conditions govern your use of Nischitham Voice and this website, both provided by Tantriks AI Solutions Private Limited."
       sections={sections}
     />
   );

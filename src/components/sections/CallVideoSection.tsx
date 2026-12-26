@@ -11,7 +11,7 @@ export function CallVideoSection() {
           This is a recording of Nischitham Voice at work. Watch the booking appear as the conversation happens.
         </p>
         <div className="gilded p-2 bg-[var(--surface)]">
-          <video controls playsInline preload="metadata" poster={CALL_VIDEO_POSTER || undefined} src={CALL_VIDEO_URL} className="w-full" />
+          <video controls playsInline preload="metadata" poster={CALL_VIDEO_POSTER || undefined} src={CALL_VIDEO_URL} className="block w-full aspect-video bg-black" />
         </div>
         <p className="mt-3 text-sm text-[var(--ink-muted)]">Recorded with a test caller and test data.</p>
       </div>

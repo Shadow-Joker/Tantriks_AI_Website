@@ -11,6 +11,7 @@ import { CinematicLoader } from './components/loading/CinematicLoader';
 import { Hero } from './components/hero/Hero';
 import { ProblemChaosToStructure } from './components/sections/ProblemChaosToStructure';
 import { CallVideoSection } from './components/sections/CallVideoSection';
+import { ScreenshotsSection } from './components/sections/ScreenshotsSection';
 import { EcosystemSpatial } from './components/sections/EcosystemSpatial';
 import { AboutSection } from './components/sections/AboutSection';
 import { FinalCTAClimax } from './components/sections/FinalCTAClimax';
@@ -45,6 +46,7 @@ function LandingPage({ introKey }: { introKey: number }) {
         {/* Remounted when the loader opens so the hero intro plays in view. */}
         <Hero key={introKey} />
         <CallVideoSection />
+        <ScreenshotsSection />
         <ProblemChaosToStructure />
       </div>
       <GoldRule />

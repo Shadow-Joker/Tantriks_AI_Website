@@ -1,24 +1,45 @@
 import { usePageMetadata } from '../hooks/usePageMetadata';
+import { legalUpdatedText } from '../lib/site';
 import { LegalPageLayout, type LegalSection } from '../components/legal/LegalPageLayout';
 import { Link } from '../router/Link';
 
 export function PrivacyPolicyPage() {
   usePageMetadata(
     'Privacy Policy',
-    'At Tantriks AI Solutions Private Limited, we respect your privacy and are committed to protecting the information you share with us.'
+    'What information Tantriks AI Solutions Private Limited collects through Nischitham Voice and this website, and how we use it.'
   );
 
   const sections: LegalSection[] = [
+    {
+      id: 'who-this-covers',
+      title: 'Who This Policy Covers',
+      content: (
+        <>
+          <p>
+            This policy covers visitors to this website, businesses that use or ask about Nischitham Voice, and people who speak with Nischitham on behalf of one of those businesses.
+          </p>
+          <p>
+            When you speak with Nischitham for a business, that business decides why your details are collected and how they are used. We handle them for that business so the service can work.
+          </p>
+        </>
+      ),
+    },
     {
       id: 'information-we-collect',
       title: 'Information We Collect',
       content: (
         <>
           <p>
-            We collect information you provide directly to us when inquiring about our services, communicating with our team, or engaging with our custom AI and software solutions. This may include contact details such as your name, business email address, phone number, company name, and project specifications.
+            From businesses and people who contact us: your name, email address, phone number, company name, the kind of business you run, and what you write to us.
           </p>
           <p>
-            Additionally, when you access our website or platform, we may automatically collect limited technical information such as browser type, operating system, IP address, device telemetry, and interaction metrics to ensure optimal system performance and security.
+            From conversations with Nischitham: what is said, and the details needed to complete the request, such as a name, a phone number and the appointment asked for.
+          </p>
+          <p>
+            From use of the service: the minutes used, for billing.
+          </p>
+          <p>
+            From this website: limited technical information such as browser type, device type and the pages visited. We also count actions such as pressing the phone link or sending the contact form. If a search finds nothing, we may keep the words searched for. These counts do not include your name, contact details or message.
           </p>
         </>
       ),
@@ -28,83 +49,89 @@ export function PrivacyPolicyPage() {
       title: 'How We Use Information',
       content: (
         <>
-          <p>Tantriks AI Solutions Private Limited uses the information we collect solely for legitimate business purposes, including:</p>
+          <p>
+            We use this information to:
+          </p>
           <ul className="list-disc pl-5 space-y-1">
-            <li>Designing, developing, and deploying custom AI agents, automation workflows, and software systems.</li>
-            <li>Responding to inquiries, partnerships requests, and customer support communications.</li>
-            <li>Maintaining the security, performance, and operational integrity of our services.</li>
-            <li>Sending critical technical notices, updates, and administrative communications.</li>
+            <li>hold the conversation, book the appointment and update the business&rsquo;s CRM or spreadsheet;</li>
+            <li>set up and support Nischitham Voice, and charge for the minutes used;</li>
+            <li>reply to your questions and send notices about the service;</li>
+            <li>keep the service and this website secure and working properly.</li>
           </ul>
         </>
       ),
     },
     {
       id: 'information-sharing',
-      title: 'Information Sharing',
+      title: 'Who We Share It With',
       content: (
         <>
           <p>
-            We do not sell, rent, or trade your personal or business data. We only share information in limited circumstances, such as:
+            We do not sell or rent personal information. We share it only:
           </p>
           <ul className="list-disc pl-5 space-y-1">
-            <li>With trusted infrastructure service providers who support our hosting, communication, and development operations under strict confidentiality terms.</li>
-            <li>To comply with applicable legal processes, valid government requests, or court orders.</li>
-            <li>To protect the rights, security, and intellectual property of Tantriks AI Solutions Private Limited, our clients, or the public.</li>
+            <li>with the business you spoke with, including through the CRM or spreadsheet it has connected;</li>
+            <li>with companies that help us run the service and this website. Nischitham Voice runs on Google Cloud and uses Google&rsquo;s speech and language models, and other companies host this website and deliver contact form messages;</li>
+            <li>when the law, a court or a government authority requires it;</li>
+            <li>when needed to protect the rights or safety of our customers, the public or us.</li>
           </ul>
         </>
       ),
     },
     {
       id: 'data-security',
-      title: 'Data Security',
+      title: 'Security',
       content: (
         <>
           <p>
-            We implement industry-standard technical, organizational, and administrative safeguards designed to protect your data against unauthorized access, loss, alteration, or misuse. This includes encrypted communications, access control hierarchies, and routine security audits.
-          </p>
-          <p>
-            While no method of electronic transmission or storage is 100% immune to vulnerabilities, we continuously evolve our defensive measures to safeguard your operational information.
+            We take reasonable steps to protect information from loss, misuse and unauthorised access. No system is completely secure, so we cannot promise that a problem will never happen.
           </p>
         </>
       ),
     },
     {
       id: 'data-retention',
-      title: 'Data Retention',
+      title: 'How Long We Keep It',
       content: (
-        <p>
-          We retain personal and business information only for as long as necessary to fulfill the purposes outlined in this policy, satisfy contractual commitments, resolve disputes, and comply with applicable statutory retention requirements. When data is no longer required, it is securely deleted or anonymized.
-        </p>
+        <>
+          <p>
+            We keep information only for as long as we need it for the purposes in this policy, or for as long as the law requires. A business that uses Nischitham Voice may keep its own records for longer in its own CRM or spreadsheet.
+          </p>
+        </>
       ),
     },
     {
       id: 'cookies-similar-technologies',
       title: 'Cookies and Similar Technologies',
       content: (
-        <p>
-          We use cookies and similar technologies to facilitate essential website operations, analyze interaction patterns, and preserve user preferences. You can manage your preferences at any time by visiting our dedicated <Link href="/cookie-preferences" className="text-[var(--accent)] underline underline-offset-4 font-semibold">Cookie Preferences</Link> page.
-        </p>
+        <>
+          <p>
+            We use cookies and similar technologies to keep the website working, remember your preferences and understand how it is used. You can change your choices on the <Link href="/cookie-preferences" className="text-[var(--accent)] underline underline-offset-4 font-semibold">Cookie Preferences</Link> page.
+          </p>
+        </>
       ),
     },
     {
       id: 'third-party-services',
-      title: 'Third-Party Services',
+      title: 'Other Websites and Tools',
       content: (
-        <p>
-          Our services and website may contain references or integrations to third-party platforms, APIs, or tools. Tantriks AI Solutions Private Limited is not responsible for the privacy practices or content of external providers, and we encourage you to review their respective privacy notices when using external tools.
-        </p>
+        <>
+          <p>
+            This website and Nischitham Voice may link to or connect with tools run by other companies. Their own privacy policies apply to what they do with your information.
+          </p>
+        </>
       ),
     },
     {
       id: 'your-privacy-rights',
-      title: 'Your Privacy Rights',
+      title: 'Your Rights',
       content: (
         <>
           <p>
-            Depending on your jurisdiction, you may have rights regarding your personal information, including the right to request access, correction, deletion, or restriction of your data.
+            You can ask to see, correct or delete your personal information, or withdraw consent you have given. Email us at <a href="mailto:info@tantriks.co.in" className="text-[var(--accent)] underline underline-offset-4 font-semibold">info@tantriks.co.in</a>.
           </p>
           <p>
-            To exercise any applicable rights or make inquiries concerning your data, please contact our privacy representative at <a href="mailto:info@tantriks.co.in" className="text-[var(--accent)] underline underline-offset-4 font-semibold">info@tantriks.co.in</a>.
+            If you spoke with Nischitham on behalf of a business, you can also ask that business directly. If you ask us, we may need to pass your request to them.
           </p>
         </>
       ),
@@ -113,27 +140,33 @@ export function PrivacyPolicyPage() {
       id: 'childrens-privacy',
       title: "Children's Privacy",
       content: (
-        <p>
-          Our website, automation solutions, and enterprise software are intended solely for business professionals and individuals aged 18 and older. We do not knowingly collect or solicit personal data from children under the age of 16.
-        </p>
+        <>
+          <p>
+            This website and Nischitham Voice are meant for businesses and for people aged 18 and over. If you believe a child has given us personal information, please tell us and we will delete it.
+          </p>
+        </>
       ),
     },
     {
       id: 'changes-to-policy',
       title: 'Changes to This Privacy Policy',
       content: (
-        <p>
-          We may update this Privacy Policy from time to time to reflect modifications in our operational practices, technological developments, or applicable regulations. Any updates will be posted directly to this page with an amended &ldquo;Last Updated&rdquo; date.
-        </p>
+        <>
+          <p>
+            We may update this policy. The new version is posted on this page with a new &ldquo;Last Updated&rdquo; date.
+          </p>
+        </>
       ),
     },
     {
       id: 'contact-us',
       title: 'Contact Us',
       content: (
-        <p>
-          If you have questions, feedback, or concerns regarding this Privacy Policy or our data handling practices, please write to us at <a href="mailto:info@tantriks.co.in" className="text-[var(--accent)] underline underline-offset-4 font-semibold">info@tantriks.co.in</a>.
-        </p>
+        <>
+          <p>
+            For any question about this policy or your information, email us at <a href="mailto:info@tantriks.co.in" className="text-[var(--accent)] underline underline-offset-4 font-semibold">info@tantriks.co.in</a>.
+          </p>
+        </>
       ),
     },
   ];
@@ -141,8 +174,8 @@ export function PrivacyPolicyPage() {
   return (
     <LegalPageLayout
       title="Privacy Policy"
-      lastUpdated="September 10, 2026"
-      intro="At Tantriks AI Solutions Private Limited, we respect your privacy and are committed to protecting the information you share with us."
+      lastUpdated={legalUpdatedText()}
+      intro="What information Tantriks AI Solutions Private Limited collects through Nischitham Voice and this website, and how we use it."
       sections={sections}
     />
   );
