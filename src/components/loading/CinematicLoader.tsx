@@ -4,7 +4,7 @@ import wordmarkUrl from '../../assets/tantriks-ai-wordmark.svg';
 import { gsap, useGSAP } from '../../lib/gsap';
 
 const SEEN_KEY = 'tantriks_intro_seen';
-const TAGLINE = 'Nischitham Voice by Tantriks AI Solutions';
+const TAGLINE = 'Voices by Tantriks AI Solutions';
 /** On a slow connection, stop waiting after this and show the page. */
 const MAX_WAIT_MS = 2500;
 /**
