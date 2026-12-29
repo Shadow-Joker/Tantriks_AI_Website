@@ -110,7 +110,7 @@ export function Navbar() {
           Skip to content
         </a>
 
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="wrap">
           <nav className="h-[76px] flex items-center justify-between" aria-label="Main navigation">
             <button
               type="button"
@@ -168,7 +168,7 @@ export function Navbar() {
               className="overflow-hidden border-t border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow)]"
             >
               <div className="max-h-[calc(100dvh-76px)] overflow-y-auto">
-                <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-3 lg:py-10">
+                <div className="wrap py-3 lg:py-10">
                   {/* Small screens: accordion */}
                   <div className="lg:hidden">
                     {NAV_CATEGORIES.map((cat) => {
@@ -179,7 +179,7 @@ export function Navbar() {
                             type="button"
                             aria-expanded={open}
                             onClick={() => setExpanded(open ? null : cat.label)}
-                            className="w-full flex items-center justify-between min-h-[54px] text-base text-[var(--ink)] cursor-pointer"
+                            className="w-full flex items-center justify-between min-h-[54px] text-body text-[var(--ink)] cursor-pointer"
                           >
                             {cat.label}
                             <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
@@ -218,7 +218,7 @@ export function Navbar() {
                         <button
                           type="button"
                           onClick={() => go('#' + cat.sectionId)}
-                          className="font-display text-xl text-[var(--ink)] mb-4 hover:underline underline-offset-4 decoration-[var(--border-strong)] cursor-pointer"
+                          className="font-display text-body text-[var(--ink)] mb-4 hover:underline underline-offset-4 decoration-[var(--border-strong)] cursor-pointer"
                         >
                           {cat.label}
                         </button>
@@ -241,7 +241,7 @@ export function Navbar() {
                           key={q.label}
                           type="button"
                           onClick={() => go(q.href)}
-                          className="h-11 px-4 text-sm text-[var(--ink-secondary)] hover:text-[var(--ink)] border border-[var(--border)] sm:border-transparent hover:bg-[var(--accent-soft)] rounded-[2px] cursor-pointer"
+                          className="h-11 px-4 text-small text-[var(--ink-secondary)] hover:text-[var(--ink)] border border-[var(--border)] sm:border-transparent hover:bg-[var(--accent-soft)] rounded-[2px] cursor-pointer"
                         >
                           {q.label}
                         </button>
@@ -250,7 +250,7 @@ export function Navbar() {
                     <button
                       type="button"
                       onClick={() => go('#products')}
-                      className="btn-gild h-11 px-6 text-sm font-medium text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] rounded-[2px] cursor-pointer"
+                      className="btn btn-gild"
                     >
                       See the product
                     </button>
@@ -286,8 +286,8 @@ function MenuLinkButton({
     >
       <link.icon className="w-4 h-4 mt-0.5 shrink-0 text-[var(--ink-muted)] group-hover:text-[var(--ink)] transition-colors" aria-hidden="true" />
       <span className="min-w-0">
-        <span className="block text-sm text-[var(--ink)]">{link.label}</span>
-        <span className={`block text-xs text-[var(--ink-muted)] ${compact ? 'leading-snug' : ''}`}>{link.description}</span>
+        <span className="block text-small text-[var(--ink)]">{link.label}</span>
+        <span className={`block text-small text-[var(--ink-muted)] ${compact ? 'leading-snug' : ''}`}>{link.description}</span>
       </span>
     </button>
   );

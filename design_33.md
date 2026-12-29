@@ -173,3 +173,11 @@ Content, section order and navigation stay as they are. This is a visual change 
 - [Geek Culture review](https://geekculture.co/geek-review-clair-obscur-expedition-33/)
 - [The Brothers Brick: Lego tribute](https://www.brothers-brick.com/2025/06/24/a-haunting-lego-tribute-to-an-rpg-as-french-as-baguettes-and-brie/amp)
 - [Steam discussion on font readability](https://steamcommunity.com/app/1903340/discussions/0/592895445665148486)
+
+## Text sizes, page width and the opening scene (updated 29 December 2026)
+
+- **Five text sizes only:** `text-display`, `text-heading`, `text-title`, `text-body` and `text-small`, set in `src/index.css`. Don't add new sizes in components.
+- **One width:** put `wrap` on every section's inner box. Section heads split 7 and 5 columns, or 5 and 7 when a list sits on the right.
+- **Gold means "press this" or "selected".** Frames, rules and small icons stay gold as trim. Labels and job titles use the ink colours.
+- **Buttons:** `btn btn-gild` for the main action, `btn btn-line` for a second one. One main button per section.
+- **Opening scene** (`src/components/hero/voiceField.ts`): petals form a voice on the left and settle into written lines on the right. Scrolling settles all of them. It pauses when off screen and shows one still picture when the visitor prefers less motion.

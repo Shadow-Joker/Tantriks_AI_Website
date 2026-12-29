@@ -1,63 +1,67 @@
-import { useRef } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
-import { HeroPetals } from './HeroPetals';
-import { BrandMark } from '../brand/BrandMark';
+import { useEffect, useRef } from 'react';
+import { KineticHeadline } from '../motion/HyperMotionGraphics';
 import { CALL_VIDEO_URL } from '../../lib/site';
-import { KineticHeadline, HF_EASE_OUT } from '../motion/HyperMotionGraphics';
+import type { VoiceInput } from './voiceField';
 
-export function Hero() {
-  const prefersReduced = useReducedMotion();
-  const heroRef = useRef<HTMLElement>(null);
-  const markRef = useRef<SVGSVGElement>(null);
+/** `live` turns true once the opening sequence has lifted, so the scene never runs unseen. */
+export function Hero({ live }: { live: boolean }) {
+  const hero = useRef<HTMLElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const voice = useRef<VoiceInput>({ level: 0, pulse: false });
+
+  useEffect(() => {
+    if (!live) return;
+    let stop: (() => void) | null = null;
+    let gone = false;
+    import('./voiceField').then(({ startVoiceField }) => {
+      if (!gone && canvas.current && hero.current) stop = startVoiceField(canvas.current, hero.current, voice.current);
+    }, () => {}); // The page reads the same without the scene.
+    return () => {
+      gone = true;
+      stop?.();
+    };
+  }, [live]);
+
+  const speak = (level: number) => () => {
+    voice.current.level = level;
+  };
 
   return (
     <section
-      ref={heroRef}
-      className="lamp relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-24 lg:min-h-[calc(100svh-1rem)] flex items-center"
-      style={{ '--lamp-x': '50%', '--lamp-y': '42%', '--lamp-size': '1100px' } as React.CSSProperties}
+      ref={hero}
+      className="lamp relative overflow-hidden min-h-[max(100svh,40rem)] flex flex-col pt-28 lg:pt-32"
+      style={{ '--lamp-x': '50%', '--lamp-y': '44%', '--lamp-size': '1100px' } as React.CSSProperties}
     >
-      <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="flex flex-col items-center text-center space-y-7">
-          <BrandMark ref={markRef} className="h-16 w-auto" />
-          <KineticHeadline
-            as="h1"
-            lead="Voice AI for businesses in India"
-            text={'The conversation ends.\nThe work is already done.'}
-            className="font-display text-[clamp(2.75rem,7vw,6rem)] leading-[0.95] tracking-tight text-balance text-[var(--ink)]"
-          />
-
-          <motion.p
-            initial={prefersReduced ? false : { opacity: 0, filter: 'blur(4px)' }}
-            animate={{ opacity: 1, filter: 'blur(0px)' }}
-            transition={{ duration: 0.5, delay: 0.4, ease: HF_EASE_OUT }}
-            className="text-lg text-[var(--ink-secondary)] leading-relaxed text-balance max-w-[52ch]"
-          >
-            Nischitham Voice speaks with your customers, books the appointment and updates your records. You pay for the minutes you use.
-          </motion.p>
-
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.5, ease: HF_EASE_OUT }}
-            className="flex flex-wrap items-center justify-center gap-3 pt-1"
-          >
-            <a
-              href={CALL_VIDEO_URL ? '#call' : '#products'}
-              className="btn-gild inline-flex items-center justify-center h-12 px-7 rounded-[2px] text-[15px] font-medium text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors"
-            >
-              {CALL_VIDEO_URL ? 'Watch a real call' : 'See the product'}
-            </a>
-            <a
-              href={CALL_VIDEO_URL ? '#products' : '#contact'}
-              className="inline-flex items-center justify-center h-12 px-6 rounded-[2px] text-[15px] text-[var(--ink)] border border-[var(--border-strong)] hover:border-[var(--gold)] hover:bg-[var(--accent-soft)] transition-colors"
-            >
-              {CALL_VIDEO_URL ? 'See the product' : 'Contact us'}
-            </a>
-          </motion.div>
-        </div>
+      <div className="wrap relative z-10 w-full flex flex-col items-center text-center">
+        <KineticHeadline
+          as="h1"
+          lead="Voice AI for businesses in India"
+          text={'The conversation ends.\nThe work is already done.'}
+          className="text-display text-balance text-[var(--ink)]"
+        />
+        <p className="hero-in mt-7 text-body text-[var(--ink-secondary)] text-balance max-w-[52ch]" style={{ animationDelay: '0.55s' }}>
+          Nischitham Voice speaks with your customers, books the appointment and updates your records. You pay for the minutes you use.
+        </p>
+        <a
+          href={CALL_VIDEO_URL ? '#call' : '#products'}
+          onPointerEnter={speak(1)}
+          onPointerLeave={speak(0)}
+          onFocus={speak(1)}
+          onBlur={speak(0)}
+          onClick={() => {
+            voice.current.pulse = true;
+          }}
+          className="hero-in btn btn-gild mt-8"
+          style={{ animationDelay: '0.7s' }}
+        >
+          {CALL_VIDEO_URL ? 'Watch a real call' : 'See the product'}
+        </a>
       </div>
-      {/* Rendered after the content so the mark's ref is attached before the intro measures it. */}
-      <HeroPetals heroRef={heroRef} mark={markRef} />
+
+      {/* The scene has its own space below the button, so petals never cross the words. */}
+      <div className="relative flex-1 min-h-[15rem] mt-4" aria-hidden="true">
+        <canvas ref={canvas} className="absolute inset-0 w-full h-full" />
+      </div>
     </section>
   );
 }

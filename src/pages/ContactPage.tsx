@@ -42,7 +42,7 @@ function mailtoFor(f: Fields, interests: string[]) {
 }
 
 const inputClass =
-  'w-full bg-[var(--bg)] border border-[var(--border-strong)] rounded-[2px] px-4 py-3 text-[15px] text-[var(--ink)] placeholder:text-[var(--ink-muted)] transition-colors focus:outline-none focus:border-[var(--gold)] focus:ring-1 focus:ring-[var(--gold)] aria-[invalid=true]:border-[var(--danger-ink)]';
+  'w-full bg-[var(--bg)] border border-[var(--border-strong)] rounded-[2px] px-4 py-3 text-body text-[var(--ink)] placeholder:text-[var(--ink-muted)] transition-colors focus:outline-none focus:border-[var(--gold)] focus:ring-1 focus:ring-[var(--gold)] aria-[invalid=true]:border-[var(--danger-ink)]';
 
 export function ContactPage() {
   usePageMetadata(META.contact.title, META.contact.description);
@@ -123,19 +123,19 @@ export function ContactPage() {
   return (
     <div ref={root}>
       <section className="lamp relative pt-32 pb-24 md:pt-40 md:pb-32" style={{ '--lamp-x': '30%', '--lamp-y': '30%' } as React.CSSProperties}>
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16">
+        <div className="wrap grid lg:grid-cols-12 gap-12">
           {/* Left: invitation and direct details */}
           <div className="lg:col-span-5 space-y-10">
             <div className="space-y-5">
-              <h1 className="ct-in font-display text-[clamp(2.6rem,5.5vw,4.5rem)] leading-[0.98] text-[var(--ink)]">
+              <h1 className="text-heading ct-in text-[var(--ink)]">
                 Talk to us
               </h1>
-              <p className="ct-in text-lg text-[var(--ink-secondary)] leading-relaxed max-w-[44ch]">
+              <p className="ct-in text-body text-[var(--ink-secondary)] leading-relaxed max-w-[44ch]">
                 Tell us what your customers usually call about. We will show you how Nischitham would handle it.
               </p>
             </div>
 
-            <div className="ct-in space-y-3 text-[15px]">
+            <div className="ct-in space-y-3 text-body">
               <a href={`mailto:${CONTACT_EMAIL}`} className="flex items-center gap-3 text-[var(--ink)] hover:text-[var(--gold-bright)] transition-colors w-fit">
                 <Mail className="w-4 h-4 text-[var(--gold)]" aria-hidden="true" />
                 {CONTACT_EMAIL}
@@ -157,7 +157,7 @@ export function ContactPage() {
                     <circle cx="50" cy="50" r="36" fill="var(--accent-soft)" stroke="var(--border-strong)" />
                     <path d={status === 'sent' ? 'M35 51 L46 61 L66 40' : 'M50 32 V51 L62 59'} fill="none" stroke="var(--gold-bright)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
-                  <h2 className="ct-sent-line font-display text-4xl text-[var(--ink)] mb-3">
+                  <h2 className="text-heading ct-sent-line text-[var(--ink)] mb-3">
                     {status === 'sent' ? 'Message sent' : 'Your message is on its way'}
                   </h2>
                   {status === 'sent' ? (
@@ -175,7 +175,7 @@ export function ContactPage() {
                   )}
                   <Link
                     href="/"
-                    className="ct-sent-line mt-8 inline-flex items-center justify-center h-11 px-6 text-sm border border-[var(--border-strong)] hover:border-[var(--gold)] hover:bg-[var(--accent-soft)] rounded-[2px] text-[var(--ink)] transition-colors"
+                    className="ct-sent-line mt-8 btn btn-line"
                   >
                     Back to the homepage
                   </Link>
@@ -198,7 +198,7 @@ export function ContactPage() {
                   </div>
 
                   <fieldset>
-                    <legend className="block text-sm text-[var(--ink)] mb-3">What kind of business do you run?</legend>
+                    <legend className="block text-small text-[var(--ink)] mb-3">What kind of business do you run?</legend>
                     <div className="flex flex-wrap gap-2">
                       {INTERESTS.map((label) => {
                         const on = interests.includes(label);
@@ -208,7 +208,7 @@ export function ContactPage() {
                             type="button"
                             aria-pressed={on}
                             onClick={() => toggleInterest(label)}
-                            className={`inline-flex items-center gap-1.5 h-10 px-3.5 text-sm rounded-[2px] border transition-colors cursor-pointer ${
+                            className={`inline-flex items-center gap-1.5 h-10 px-3.5 text-small rounded-[2px] border transition-colors cursor-pointer ${
                               on
                                 ? 'border-[var(--gold)] bg-[var(--accent-soft)] text-[var(--ink)]'
                                 : 'border-[var(--border-strong)] text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:border-[var(--gold)]'
@@ -243,7 +243,7 @@ export function ContactPage() {
                   </div>
 
                   {(status === 'failed' || status === 'limited') && (
-                    <div role="alert" className="flex gap-3 p-4 border border-[var(--danger-border)] bg-[var(--danger-bg)] rounded-[2px] text-sm">
+                    <div role="alert" className="flex gap-3 p-4 border border-[var(--danger-border)] bg-[var(--danger-bg)] rounded-[2px] text-small">
                       <AlertCircle className="w-5 h-5 shrink-0 text-[var(--danger-ink)]" aria-hidden="true" />
                       <div className="space-y-2">
                         <p className="text-[var(--ink)]">
@@ -262,12 +262,12 @@ export function ContactPage() {
                     <button
                       type="submit"
                       disabled={status === 'sending'}
-                      className="btn-gild inline-flex items-center justify-center gap-2 h-12 px-8 text-[15px] font-medium text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] disabled:opacity-70 rounded-[2px] transition-colors cursor-pointer"
+                      className="btn btn-gild disabled:opacity-70"
                     >
                       {status === 'sending' && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
                       {status === 'sending' ? 'Sending' : 'Send message'}
                     </button>
-                    <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
+                    <p className="text-small text-[var(--ink-muted)] leading-relaxed">
                       We only use these details to reply to you. See our{' '}
                       <Link href="/privacy-policy" className="underline underline-offset-4 hover:text-[var(--ink)]">
                         privacy policy
@@ -300,13 +300,13 @@ function Field({
 }) {
   return (
     <div className="space-y-2">
-      <label htmlFor={id} className="block text-sm text-[var(--ink)]">
+      <label htmlFor={id} className="block text-small text-[var(--ink)]">
         {label}
         {required ? <span className="text-[var(--gold)]"> *</span> : <span className="text-[var(--ink-muted)]"> (optional)</span>}
       </label>
       {children}
       {error && (
-        <p id={`${id}-error`} className="text-sm text-[var(--danger-ink)]">
+        <p id={`${id}-error`} className="text-small text-[var(--danger-ink)]">
           {error}
         </p>
       )}

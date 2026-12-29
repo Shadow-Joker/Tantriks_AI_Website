@@ -91,13 +91,13 @@ export function SearchDialog({ open, onClose, onNavigate }: SearchDialogProps) {
                 placeholder="Search"
                 aria-label="Search"
                 aria-controls="search-results"
-                className="flex-1 bg-transparent outline-none text-[15px] text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
+                className="flex-1 bg-transparent outline-none text-body text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
               />
-              <kbd className="text-xs text-[var(--ink-muted)] border border-[var(--border)] px-1.5 py-0.5 rounded-[2px]">Esc</kbd>
+              <kbd className="text-small text-[var(--ink-muted)] border border-[var(--border)] px-1.5 py-0.5 rounded-[2px]">Esc</kbd>
             </div>
             <ul id="search-results" role="listbox" className="max-h-[50vh] overflow-y-auto py-2">
               {results.length === 0 && (
-                <li className="px-4 py-6 text-sm text-[var(--ink-muted)]">
+                <li className="px-4 py-6 text-small text-[var(--ink-muted)]">
                   Nothing matches “{query}”. Try “pricing” or “team”.
                 </li>
               )}
@@ -113,10 +113,10 @@ export function SearchDialog({ open, onClose, onNavigate }: SearchDialogProps) {
                   >
                     <item.icon className="w-4 h-4 text-[var(--ink-muted)] shrink-0" aria-hidden="true" />
                     <span className="flex-1 min-w-0">
-                      <span className="block text-sm text-[var(--ink)]">{item.label}</span>
-                      <span className="block text-xs text-[var(--ink-muted)] truncate">{item.description}</span>
+                      <span className="block text-small text-[var(--ink)]">{item.label}</span>
+                      <span className="block text-small text-[var(--ink-muted)] truncate">{item.description}</span>
                     </span>
-                    <span className="text-xs text-[var(--ink-muted)]">{item.category}</span>
+                    <span className="text-small text-[var(--ink-muted)]">{item.category}</span>
                     {i === index && <CornerDownLeft className="w-3.5 h-3.5 text-[var(--ink-muted)]" aria-hidden="true" />}
                   </button>
                 </li>
