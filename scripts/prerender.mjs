@@ -7,7 +7,10 @@ const SITE = 'https://www.tantriks.co.in';
 // Pages in the sitemap, with the day each one's content last changed. Update the date when
 // you change a page; the legal pages follow LEGAL_UPDATED in src/lib/site.ts.
 const UPDATED = {
-  '/': '2026-12-27',
+  '/': '2026-12-29',
+  '/voice-ai-for-clinics': '2026-12-29',
+  '/voice-ai-for-real-estate': '2026-12-29',
+  '/voice-ai-for-service-businesses': '2026-12-29',
   '/contact-us': '2026-12-25',
   '/support': '2026-12-25',
   '/privacy-policy': LEGAL_UPDATED,

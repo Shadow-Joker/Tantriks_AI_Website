@@ -6,7 +6,7 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/:page(contact-us|support|privacy-policy|terms-and-conditions|refund-cancellation|cookie-preferences|verify-email|reset-password|access-denied|maintenance|payment-failed)",
+      "source": "/:page(contact-us|support|voice-ai-for-clinics|voice-ai-for-real-estate|voice-ai-for-service-businesses|privacy-policy|terms-and-conditions|refund-cancellation|cookie-preferences|verify-email|reset-password|access-denied|maintenance|payment-failed)",
       "destination": "/:page.html"
     }
   ]

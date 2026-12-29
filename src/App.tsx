@@ -21,6 +21,7 @@ import { PricingSection } from './components/sections/PricingSection';
 import { FaqSection } from './components/sections/FaqSection';
 import { GoldRule } from './components/sections/GoldRule';
 import { META } from './lib/site';
+import { BUSINESS_PAGES } from './lib/businesses';
 
 // Sub-pages (Code-split for lightweight initial bundle)
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
@@ -32,6 +33,7 @@ const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage').then((m
 const AccessDeniedPage = lazy(() => import('./pages/AccessDeniedPage').then((m) => ({ default: m.AccessDeniedPage })));
 const MaintenancePage = lazy(() => import('./pages/MaintenancePage').then((m) => ({ default: m.MaintenancePage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+const BusinessPage = lazy(() => import('./pages/BusinessPage').then((m) => ({ default: m.BusinessPage })));
 const SupportPage = lazy(() => import('./pages/SupportPage').then((m) => ({ default: m.SupportPage })));
 const RefundCancellationPage = lazy(() => import('./pages/RefundCancellationPage').then((m) => ({ default: m.RefundCancellationPage })));
 const PaymentFailedPage = lazy(() => import('./pages/PaymentFailedPage').then((m) => ({ default: m.PaymentFailedPage })));
@@ -88,6 +90,8 @@ export default function App() {
   });
 
   const renderCurrentPage = () => {
+    const business = BUSINESS_PAGES.find((page) => page.path === pathname);
+    if (business) return <BusinessPage key={business.path} page={business} />;
     switch (pathname) {
       case '/':
         return <LandingPage introKey={introKey} />;

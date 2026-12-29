@@ -45,7 +45,7 @@ export function structuredData(site: string) {
         founder: { '@type': 'Person', name: TEAM[0].name },
         address: { '@type': 'PostalAddress', addressLocality: 'Chennai', addressCountry: 'IN' },
       },
-      { '@type': 'WebSite', url: `${site}/`, name: META.home.title, inLanguage: 'en-IN', publisher: { '@id': org } },
+      { '@type': 'WebSite', url: `${site}/`, name: COMPANY.shortName, inLanguage: 'en-IN', publisher: { '@id': org } },
       {
         '@type': 'SoftwareApplication',
         name: PRODUCT_NAME,

@@ -157,9 +157,9 @@ export const TEAM: TeamMember[] = [
 /** Page titles and descriptions for search and sharing. */
 export const META = {
   home: {
-    title: 'Nischitham Voice by Tantriks AI Solutions',
+    title: 'Voice AI for Appointment Booking in India | Nischitham Voice',
     description:
-      'Nischitham Voice handles business conversations in Indian languages, books appointments and updates your records. Built in Chennai by Tantriks AI Solutions.',
+      'Nischitham Voice speaks with your customers in English, Hindi, Tamil, Malayalam or Telugu, books the appointment and updates your records. ₹5 per minute.',
   },
   contact: {
     title: 'Contact us | Tantriks AI Solutions',

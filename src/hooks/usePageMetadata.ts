@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 export const renderedHead = { title: '', description: '' };
 
 export function usePageMetadata(title: string, description = '') {
-  const fullTitle = title.includes('Tantriks AI') ? title : `${title} | Tantriks AI`;
+  const fullTitle = /Tantriks AI|Nischitham Voice/.test(title) ? title : `${title} | Tantriks AI`;
 
   if (import.meta.env.SSR) {
     renderedHead.title = fullTitle;
