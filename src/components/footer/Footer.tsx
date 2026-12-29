@@ -36,7 +36,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-[var(--ink)] font-bold font-display text-sm mb-4">Product</h3>
+            <h2 className="text-[var(--ink)] font-bold font-display text-sm mb-4">Product</h2>
             <ul className="space-y-2.5 text-sm">
               {[
                 { name: 'What it does today', href: '/#products' },
@@ -56,7 +56,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-[var(--ink)] font-bold font-display text-sm mb-4">About</h3>
+            <h2 className="text-[var(--ink)] font-bold font-display text-sm mb-4">About</h2>
             <ul className="space-y-2.5 text-sm">
               {[
                 { name: 'About Tantriks', href: '/#about' },
@@ -74,7 +74,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-[var(--ink)] font-bold font-display text-sm mb-4">Contact</h3>
+            <h2 className="text-[var(--ink)] font-bold font-display text-sm mb-4">Contact</h2>
             <ul className="space-y-2.5 text-sm">
               {[
                 { name: 'Contact us', href: '/contact-us' },
@@ -91,7 +91,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-[var(--ink)] font-bold font-display text-sm mb-4">Legal</h3>
+            <h2 className="text-[var(--ink)] font-bold font-display text-sm mb-4">Legal</h2>
             <ul className="space-y-2.5 text-sm">
               {[
                 { name: 'Privacy Policy', href: '/privacy-policy' },

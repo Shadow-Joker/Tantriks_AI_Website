@@ -5,7 +5,14 @@ import { gsap, useGSAP } from '../../lib/gsap';
 
 const SEEN_KEY = 'tantriks_intro_seen';
 const TAGLINE = 'Nischitham Voice by Tantriks AI Solutions';
-const MAX_WAIT_MS = 7000;
+/** On a slow connection, stop waiting after this and show the page. */
+const MAX_WAIT_MS = 2500;
+/**
+ * How fast the sequence plays: `intro` up to the finished title, `exit` for the curtains.
+ * The first visit takes just under 3 seconds in all; keep it there, because nobody can
+ * read the page until it ends.
+ */
+const SPEED = { first: { intro: 2.4, exit: 1.8 }, again: { intro: 4, exit: 2.4 } };
 
 interface CinematicLoaderProps {
   /** Called the moment the curtains start to open, so the page can replay its hero intro. */
@@ -30,7 +37,7 @@ function whenPageReady(): Promise<void> {
  * the Tantriks mark rises over it like a sunrise through Art Deco rings while gold
  * dust drifts up, the wordmark is gilded by a passing light, and when the page is
  * ready the screen splits open along the horizon.
- * First visit per session plays in full; later loads play the same cut faster.
+ * First visit per session takes under 3 seconds; later loads play the same cut faster.
  */
 export function CinematicLoader({ onReveal, onDone }: CinematicLoaderProps) {
   const root = useRef<HTMLDivElement>(null);
@@ -211,12 +218,12 @@ export function CinematicLoader({ onReveal, onDone }: CinematicLoaderProps) {
         gsap.to('.cl-rays', { rotation: 360, duration: 120, repeat: -1, ease: 'none', transformOrigin: '50% 50%' });
         gsap.to('.cl-lamp-core', { scale: 1.12, opacity: 0.8, duration: 2.2, repeat: -1, yoyo: true, ease: 'sine.inOut' });
 
-        const speed = seen ? 2.2 : 1;
-        intro.timeScale(speed);
+        const speed = seen ? SPEED.again : SPEED.first;
+        intro.timeScale(speed.intro);
 
         const counter = gsap.to(progress, {
           v: 88,
-          duration: intro.duration() / speed,
+          duration: intro.duration() / speed.intro,
           ease: 'power1.inOut',
           onUpdate: renderCount,
         });
@@ -254,7 +261,7 @@ export function CinematicLoader({ onReveal, onDone }: CinematicLoaderProps) {
             .to('.cl-canvas', { opacity: 0, duration: 0.7 }, 'split')
             .to('.cl-edge', { opacity: 0, duration: 0.5 }, 'split+=0.75');
           // Skipping or a repeat visit gets a brisker exit.
-          out.timeScale(seen || skipRequested.current ? 1.7 : 1);
+          out.timeScale(skipRequested.current ? SPEED.again.exit : speed.exit);
         });
 
         const ready = whenPageReady();

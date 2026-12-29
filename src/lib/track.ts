@@ -1,14 +1,26 @@
 import { track as send } from '@vercel/analytics';
 
-type Event = 'contact_sent' | 'contact_failed' | 'phone_click' | 'email_click' | 'example_call' | 'search_no_results';
+type Event = 'contact_sent' | 'contact_failed' | 'phone_click' | 'email_click' | 'search_no_results';
+
+const CHOICE_KEY = 'tantriks_cookie_preferences';
 
 /** True unless the visitor turned analytics off on the Cookie Preferences page. */
 export function analyticsAllowed(): boolean {
   try {
-    const saved = JSON.parse(localStorage.getItem('tantriks_cookie_preferences') ?? 'null');
+    const saved = JSON.parse(localStorage.getItem(CHOICE_KEY) ?? 'null');
     return saved?.analytics !== false;
   } catch {
     return true;
+  }
+}
+
+/** Saves the visitor's choice. Returns false when the browser will not store it. */
+export function setAnalyticsAllowed(analytics: boolean): boolean {
+  try {
+    localStorage.setItem(CHOICE_KEY, JSON.stringify({ analytics }));
+    return true;
+  } catch {
+    return false;
   }
 }
 

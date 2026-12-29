@@ -3,6 +3,7 @@
  * Validates a contact-form submission and emails it to the team: through Resend when
  * RESEND_API_KEY is set, otherwise through FormSubmit (formsubmit.co), sent from here so
  * visitors' browsers and ad-blockers never talk to a third party.
+ * The Privacy Policy names FormSubmit: update it when you switch to Resend.
  *
  * Environment variables (set in Vercel → Project → Settings → Environment Variables):
  *   RESEND_API_KEY      required. API key from resend.com.
@@ -12,13 +13,26 @@
  *                       Default: Resend's test sender, which only delivers to the Resend account owner.
  */
 
-import { waitUntil } from '@vercel/functions';
+import { ipAddress, waitUntil } from '@vercel/functions';
 
 declare const process: { env: Record<string, string | undefined> };
 
 const SITE = 'https://www.tantriks.co.in';
 /** How long the visitor waits for FormSubmit before we reply and let it finish in the background. */
 const FORMSUBMIT_WAIT_MS = 8000;
+/** When to give up on FormSubmit, so a stuck delivery is logged before the function's own limit. */
+const FORMSUBMIT_GIVE_UP_MS = 50000;
+
+/** Spam limit: how many messages one internet address may send in the time window. */
+const LIMIT_COUNT = 5;
+const LIMIT_WINDOW_MS = 10 * 60 * 1000;
+/** The largest real submission is about 5,000 characters. */
+const MAX_BODY_CHARS = 20000;
+/**
+ * Recent sending times by address. Held in memory only, so the count starts again when
+ * Vercel restarts the function: it stops a burst of spam, not a determined attacker.
+ */
+const recentSends = new Map<string, number[]>();
 
 const INTERESTS = new Set(['Clinics', 'Real estate', 'Service businesses', 'Not sure yet']);
 
@@ -39,16 +53,46 @@ function escapeHtml(s: string) {
   return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
 }
 
+/** Browsers always say which site a form post came from. Scripts and other sites do not match. */
+function fromOurSite(request: Request): boolean {
+  const origin = request.headers.get('origin');
+  const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host') ?? new URL(request.url).host;
+  try {
+    return !!origin && new URL(origin).host === host;
+  } catch {
+    return false;
+  }
+}
+
+/** Counts this send and says whether the address has gone over the limit. */
+function overLimit(address: string): boolean {
+  const since = Date.now() - LIMIT_WINDOW_MS;
+  for (const [key, times] of recentSends) {
+    if (times[times.length - 1] < since) recentSends.delete(key);
+  }
+  const times = (recentSends.get(address) ?? []).filter((t) => t >= since);
+  if (times.length >= LIMIT_COUNT) return true;
+  recentSends.set(address, [...times, Date.now()]);
+  return false;
+}
+
 export async function POST(request: Request): Promise<Response> {
+  if (!fromOurSite(request)) return json(403, { error: 'Please use the contact form on our website.' });
+
   let data: Record<string, unknown>;
   try {
-    data = (await request.json()) as Record<string, unknown>;
+    const body = await request.text();
+    if (body.length > MAX_BODY_CHARS) return json(413, { error: 'The message is too long.' });
+    const parsed: unknown = JSON.parse(body);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('not an object');
+    data = parsed as Record<string, unknown>;
   } catch {
     return json(400, { error: 'Invalid request.' });
   }
 
-  // Spam trap: real visitors never fill this hidden field. Pretend success.
-  if (text(data.website, 200)) return json(200, { ok: true });
+  // Spam trap: this field is hidden from people. Answer with an error, never a false "sent",
+  // in case a browser filled it in for a real visitor.
+  if (text(data.leaveEmpty, 200)) return json(400, { error: 'The message could not be delivered.' });
 
   const name = text(data.name, 100);
   const email = text(data.email, 200);
@@ -61,6 +105,10 @@ export async function POST(request: Request): Promise<Response> {
 
   if (!name || !EMAIL_PATTERN.test(email) || message.length < 10) {
     return json(422, { error: 'Please fill in your name, a valid email and a message.' });
+  }
+
+  if (overLimit(ipAddress(request) ?? 'unknown')) {
+    return json(429, { error: 'Too many messages in a short time. Please wait a few minutes.' });
   }
 
   const rows: [string, string][] = [
@@ -106,8 +154,8 @@ export async function POST(request: Request): Promise<Response> {
 /**
  * FormSubmit can take 30-40 s to answer. Wait a few seconds so an outright refusal
  * (e.g. the inbox has not clicked FormSubmit's activation link) reaches the visitor as
- * an error with the email fallback; if it is still working after that, reply right away
- * and let the delivery finish in the background.
+ * an error with the email fallback; if it is still working after that, reply 202 ("not
+ * confirmed yet", which the page says plainly) and let the delivery finish in the background.
  */
 async function sendViaFormSubmit(
   to: string,
@@ -133,6 +181,7 @@ async function sendViaFormSubmit(
       ...fields,
       Message: message,
     }),
+    signal: AbortSignal.timeout(FORMSUBMIT_GIVE_UP_MS),
   })
     .then(async (res) => {
       const body = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };

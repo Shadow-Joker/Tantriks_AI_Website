@@ -23,7 +23,7 @@ export async function render(path: string) {
   return { html, head: { ...renderedHead } };
 }
 
-export { LEGAL_UPDATED } from './lib/site.ts';
+export { LEGAL_UPDATED, PRIVACY_UPDATED } from './lib/site.ts';
 
 /** Facts for search engines. Everything here also appears on the page. */
 export function structuredData(site: string) {

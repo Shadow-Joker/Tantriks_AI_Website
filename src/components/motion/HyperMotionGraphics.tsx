@@ -11,24 +11,46 @@ export const HF_EASE_IN_OUT = [0.65, 0, 0.35, 1] as const;
  */
 export function KineticHeadline({
   text,
+  lead,
   className = '',
   as: Tag = 'h1',
 }: {
+  /** A line break in the text starts a new line on medium and larger screens only. */
   text: string;
+  /** A short plain line above the headline, inside the same heading. */
+  lead?: string;
   className?: string;
   as?: 'h1' | 'h2';
 }) {
   const prefersReduced = useReducedMotion();
-  const words = text.split(' ');
+  const lines = text.split('\n');
+  const plain = lines.join(' ');
+  const words = lines.flatMap((line) => line.split(' ').map((word, i, all) => ({ word, endsLine: i === all.length - 1 })));
+  const lineBreak = <br className="hidden md:inline" />;
+
+  const leadLine = lead && (
+    <span className="block mb-4 text-[clamp(1.375rem,2.2vw,1.75rem)] leading-tight tracking-normal text-[var(--ink-secondary)]">{lead} </span>
+  );
 
   if (prefersReduced) {
-    return <Tag className={className}>{text}</Tag>;
+    return (
+      <Tag className={className}>
+        {leadLine}
+        {lines.map((line, i) => (
+          <Fragment key={line}>
+            {line}
+            {i < lines.length - 1 && <> {lineBreak}</>}
+          </Fragment>
+        ))}
+      </Tag>
+    );
   }
 
   return (
-    <Tag className={className} aria-label={text}>
+    <Tag className={className} aria-label={lead ? `${lead}. ${plain}` : plain}>
+      {leadLine}
       {/* Real spaces between the words, so the headline copies and reads correctly. */}
-      {words.map((word, idx) => (
+      {words.map(({ word, endsLine }, idx) => (
         <Fragment key={`${word}-${idx}`}>
         <motion.span
           initial={{ opacity: 0, filter: 'blur(6px)' }}
@@ -43,6 +65,7 @@ export function KineticHeadline({
           {word}
         </motion.span>
         {idx < words.length - 1 && ' '}
+        {idx < words.length - 1 && endsLine && lineBreak}
         </Fragment>
       ))}
     </Tag>
@@ -66,7 +89,7 @@ export function EcosystemHubGraphic({
 
   return (
     <div className="rounded-xl bg-[var(--surface-elevated)] border border-[var(--border)] p-4">
-      <svg viewBox="0 0 560 178" className="w-full h-auto" role="img" aria-label="The four stages of a Nischitham Voice conversation">
+      <svg viewBox="0 0 560 178" className="w-full h-auto" role="group" aria-label="The four stages of a Nischitham Voice conversation">
         {/* Connection paths from Hub (86, 89) to each target (310, y) */}
         {items.map((item, idx) => {
           const ty = yPositions[idx] ?? 89;

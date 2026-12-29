@@ -10,7 +10,7 @@ import { NAV_CATEGORIES } from '../../lib/navigation';
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 
 const QUICK_LINKS = [
-  { label: 'How it works', href: '#how-it-works' },
+  { label: 'How it is built', href: '#how-it-is-built' },
   { label: 'Support', href: '/support' },
   { label: 'Contact us', href: '/contact-us' },
 ];

@@ -13,7 +13,8 @@ const INTERESTS = ['Clinics', 'Real estate', 'Service businesses', 'Not sure yet
 
 type Fields = { name: string; email: string; company: string; phone: string; message: string };
 type Errors = Partial<Record<keyof Fields, string>>;
-type Status = 'idle' | 'sending' | 'sent' | 'failed';
+/** 'pending' means the message was accepted but its delivery is not confirmed yet. */
+type Status = 'idle' | 'sending' | 'sent' | 'pending' | 'limited' | 'failed';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -41,7 +42,7 @@ function mailtoFor(f: Fields, interests: string[]) {
 }
 
 const inputClass =
-  'w-full bg-[var(--bg)] border border-[var(--border-strong)] rounded-[2px] px-4 py-3 text-[15px] text-[var(--ink)] placeholder:text-[var(--faint)] transition-colors focus:outline-none focus:border-[var(--gold)] focus:ring-1 focus:ring-[var(--gold)] aria-[invalid=true]:border-[var(--danger-ink)]';
+  'w-full bg-[var(--bg)] border border-[var(--border-strong)] rounded-[2px] px-4 py-3 text-[15px] text-[var(--ink)] placeholder:text-[var(--ink-muted)] transition-colors focus:outline-none focus:border-[var(--gold)] focus:ring-1 focus:ring-[var(--gold)] aria-[invalid=true]:border-[var(--danger-ink)]';
 
 export function ContactPage() {
   usePageMetadata(META.contact.title, META.contact.description);
@@ -65,7 +66,7 @@ export function ContactPage() {
 
   useGSAP(
     () => {
-      if (status !== 'sent') return;
+      if (status !== 'sent' && status !== 'pending') return;
       // The card gets shorter once the form is replaced, so bring it back into view.
       const card = root.current?.querySelector('.ct-card');
       if (card && card.getBoundingClientRect().top < 80) {
@@ -101,20 +102,15 @@ export function ContactPage() {
       return;
     }
     setStatus('sending');
-    // Bots fill the hidden field; give them a quiet success and send nothing.
-    if (honeypot.current?.value) {
-      setStatus('sent');
-      return;
-    }
     try {
       // Our endpoint emails the enquiry (Resend, or FormSubmit until a Resend key is set).
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...fields, interests, website: '' }),
+        body: JSON.stringify({ ...fields, interests, leaveEmpty: honeypot.current?.value ?? '' }),
         signal: AbortSignal.timeout(25000),
       });
-      setStatus(res.ok ? 'sent' : 'failed');
+      setStatus(res.status === 202 ? 'pending' : res.ok ? 'sent' : res.status === 429 ? 'limited' : 'failed');
       track(res.ok ? 'contact_sent' : 'contact_failed', { interest: interests.join(', ') || 'none chosen' });
     } catch {
       track('contact_failed', { interest: interests.join(', ') || 'none chosen' });
@@ -154,17 +150,29 @@ export function ContactPage() {
           {/* Right: the form */}
           <div className="ct-in lg:col-span-7">
             <div className="ct-card gilded bg-[var(--surface)] p-6 sm:p-10">
-              {status === 'sent' ? (
+              {status === 'sent' || status === 'pending' ? (
                 <div className="py-10 flex flex-col items-center text-center" role="status">
                   <svg className="ct-seal w-24 h-24 mb-6" viewBox="0 0 100 100" aria-hidden="true">
                     <circle className="ct-seal-ring" cx="50" cy="50" r="44" fill="none" stroke="var(--gold)" strokeWidth="1.5" pathLength={1} strokeDasharray="1" />
                     <circle cx="50" cy="50" r="36" fill="var(--accent-soft)" stroke="var(--border-strong)" />
-                    <path d="M35 51 L46 61 L66 40" fill="none" stroke="var(--gold-bright)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d={status === 'sent' ? 'M35 51 L46 61 L66 40' : 'M50 32 V51 L62 59'} fill="none" stroke="var(--gold-bright)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
-                  <h2 className="ct-sent-line font-display text-4xl text-[var(--ink)] mb-3">Message sent</h2>
-                  <p className="ct-sent-line text-[var(--ink-secondary)] max-w-[40ch]">
-                    Thanks, {fields.name.trim().split(' ')[0]}. We'll reply to <span className="text-[var(--ink)]">{fields.email.trim()}</span>.
-                  </p>
+                  <h2 className="ct-sent-line font-display text-4xl text-[var(--ink)] mb-3">
+                    {status === 'sent' ? 'Message sent' : 'Your message is on its way'}
+                  </h2>
+                  {status === 'sent' ? (
+                    <p className="ct-sent-line text-[var(--ink-secondary)] max-w-[40ch]">
+                      Thanks, {fields.name.trim().split(' ')[0]}. We'll reply to <span className="text-[var(--ink)]">{fields.email.trim()}</span>.
+                    </p>
+                  ) : (
+                    <p className="ct-sent-line text-[var(--ink-secondary)] max-w-[44ch]">
+                      It is taking longer than usual, so we can't confirm that it has arrived. To be sure it reaches us, you can also{' '}
+                      <a href={mailtoFor(fields, interests)} className="text-[var(--ink)] underline underline-offset-4 hover:text-[var(--gold-bright)]">
+                        send it by email
+                      </a>
+                      .
+                    </p>
+                  )}
                   <Link
                     href="/"
                     className="ct-sent-line mt-8 inline-flex items-center justify-center h-11 px-6 text-sm border border-[var(--border-strong)] hover:border-[var(--gold)] hover:bg-[var(--accent-soft)] rounded-[2px] text-[var(--ink)] transition-colors"
@@ -230,15 +238,19 @@ export function ContactPage() {
 
                   {/* Spam trap: hidden from people, filled in by bots. */}
                   <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
-                    <label htmlFor="ct-website">Website</label>
-                    <input id="ct-website" ref={honeypot} type="text" tabIndex={-1} autoComplete="off" />
+                    <label htmlFor="ct-leave-empty">Leave this empty</label>
+                    <input id="ct-leave-empty" ref={honeypot} type="text" tabIndex={-1} autoComplete="off" />
                   </div>
 
-                  {status === 'failed' && (
+                  {(status === 'failed' || status === 'limited') && (
                     <div role="alert" className="flex gap-3 p-4 border border-[var(--danger-border)] bg-[var(--danger-bg)] rounded-[2px] text-sm">
                       <AlertCircle className="w-5 h-5 shrink-0 text-[var(--danger-ink)]" aria-hidden="true" />
                       <div className="space-y-2">
-                        <p className="text-[var(--ink)]">Your message didn't send. Your details are still here, so you can try again or send them by email.</p>
+                        <p className="text-[var(--ink)]">
+                          {status === 'limited'
+                            ? "This message didn't send, because several were sent in a short time. Your details are still here. Wait a few minutes and try again, or send them by email."
+                            : "Your message didn't send. Your details are still here, so you can try again or send them by email."}
+                        </p>
                         <a href={mailtoFor(fields, interests)} className="inline-block text-[var(--gold-bright)] underline underline-offset-4">
                           Send it by email instead
                         </a>

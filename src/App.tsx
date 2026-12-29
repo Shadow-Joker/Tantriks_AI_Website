@@ -28,15 +28,10 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ de
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage })));
 const TermsConditionsPage = lazy(() => import('./pages/TermsConditionsPage').then((m) => ({ default: m.TermsConditionsPage })));
 const CookiePreferencesPage = lazy(() => import('./pages/CookiePreferencesPage').then((m) => ({ default: m.CookiePreferencesPage })));
-const VerifyEmailPage = lazy(() => import('./pages/VerifyEmailPage').then((m) => ({ default: m.VerifyEmailPage })));
-const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage').then((m) => ({ default: m.ResetPasswordPage })));
-const AccessDeniedPage = lazy(() => import('./pages/AccessDeniedPage').then((m) => ({ default: m.AccessDeniedPage })));
-const MaintenancePage = lazy(() => import('./pages/MaintenancePage').then((m) => ({ default: m.MaintenancePage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
 const BusinessPage = lazy(() => import('./pages/BusinessPage').then((m) => ({ default: m.BusinessPage })));
 const SupportPage = lazy(() => import('./pages/SupportPage').then((m) => ({ default: m.SupportPage })));
 const RefundCancellationPage = lazy(() => import('./pages/RefundCancellationPage').then((m) => ({ default: m.RefundCancellationPage })));
-const PaymentFailedPage = lazy(() => import('./pages/PaymentFailedPage').then((m) => ({ default: m.PaymentFailedPage })));
 
 function LandingPage({ introKey }: { introKey: number }) {
   usePageMetadata(META.home.title, META.home.description);
@@ -101,22 +96,12 @@ export default function App() {
         return <TermsConditionsPage />;
       case '/cookie-preferences':
         return <CookiePreferencesPage />;
-      case '/verify-email':
-        return <VerifyEmailPage />;
-      case '/reset-password':
-        return <ResetPasswordPage />;
-      case '/access-denied':
-        return <AccessDeniedPage />;
-      case '/maintenance':
-        return <MaintenancePage />;
       case '/contact-us':
         return <ContactPage />;
       case '/support':
         return <SupportPage />;
       case '/refund-cancellation':
         return <RefundCancellationPage />;
-      case '/payment-failed':
-        return <PaymentFailedPage />;
       case '/404':
       default:
         return <NotFoundPage />;
