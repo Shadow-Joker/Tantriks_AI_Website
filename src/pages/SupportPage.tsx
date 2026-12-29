@@ -57,8 +57,8 @@ const CATEGORIES = [
 
 export function SupportPage() {
   usePageMetadata(
-    'Support',
-    'Answers about Nischitham Voice, billing and this website.'
+    'Support and Questions | Nischitham Voice',
+    'Answers about Nischitham Voice: languages, what it connects to, billing, refunds and how to contact support.'
   );
 
   const [searchQuery, setSearchQuery] = useState('');

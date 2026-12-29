@@ -40,7 +40,9 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm">
               {[
                 { name: 'What it does today', href: '/#products' },
-                { name: 'Who it is for', href: '/#solutions' },
+                { name: 'For clinics', href: '/voice-ai-for-clinics' },
+                { name: 'For real estate', href: '/voice-ai-for-real-estate' },
+                { name: 'For service businesses', href: '/voice-ai-for-service-businesses' },
                 { name: 'How it is built', href: '/#how-it-is-built' },
                 { name: 'Pricing', href: '/#pricing' },
               ].map((item) => (

@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Stethoscope, Building2, Wrench, type LucideIcon } from 'lucide-react';
 import { gsap, useGSAP } from '../../lib/gsap';
+import { Link } from '../../router/Link';
 
 interface Solution {
   id: string;
+  page: string;
   label: string;
   icon: LucideIcon;
   tasks: string[];
@@ -14,6 +16,7 @@ interface Solution {
 const SOLUTIONS: Solution[] = [
   {
     id: 'clinics',
+    page: '/voice-ai-for-clinics',
     label: 'Clinics',
     icon: Stethoscope,
     tasks: ['Appointment booking', 'Updated records'],
@@ -26,6 +29,7 @@ const SOLUTIONS: Solution[] = [
   },
   {
     id: 'realestate',
+    page: '/voice-ai-for-real-estate',
     label: 'Real estate',
     icon: Building2,
     tasks: ['Enquiries', 'Site-visit bookings'],
@@ -38,6 +42,7 @@ const SOLUTIONS: Solution[] = [
   },
   {
     id: 'services',
+    page: '/voice-ai-for-service-businesses',
     label: 'Service businesses',
     icon: Wrench,
     tasks: ['Bookings', 'Updated records'],
@@ -64,7 +69,6 @@ export function SolutionsSection() {
     window.addEventListener('tantriks:anchor', onAnchor);
     return () => window.removeEventListener('tantriks:anchor', onAnchor);
   }, []);
-  const sol = SOLUTIONS[active];
 
   // Replay the call transcript each time the industry changes.
   useGSAP(
@@ -72,9 +76,9 @@ export function SolutionsSection() {
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         const tl = gsap.timeline();
-        tl.from('.so-detail > *', { opacity: 0, y: 12, duration: 0.45, stagger: 0.06, ease: 'power3.out' });
-        tl.from('.so-line', { opacity: 0, y: 10, duration: 0.4, stagger: 0.55, ease: 'power3.out' }, 0.15);
-        tl.from('.so-wave span', { scaleY: 0.2, duration: 0.3, stagger: { each: 0.04, repeat: 5, yoyo: true }, transformOrigin: '50% 50%' }, 0);
+        tl.from('.so-panel:not([hidden]) .so-detail > *', { opacity: 0, y: 12, duration: 0.45, stagger: 0.06, ease: 'power3.out' });
+        tl.from('.so-panel:not([hidden]) .so-line', { opacity: 0, y: 10, duration: 0.4, stagger: 0.55, ease: 'power3.out' }, 0.15);
+        tl.from('.so-panel:not([hidden]) .so-wave span', { scaleY: 0.2, duration: 0.3, stagger: { each: 0.04, repeat: 5, yoyo: true }, transformOrigin: '50% 50%' }, 0);
       });
     },
     { scope: root, dependencies: [active], revertOnUpdate: true }
@@ -101,7 +105,7 @@ export function SolutionsSection() {
                   type="button"
                   role="tab"
                   aria-selected={on}
-                  aria-controls="solution-panel"
+                  aria-controls={`solution-panel-${s.id}`}
                   onClick={() => setActive(i)}
                   className={`min-w-0 flex items-center gap-2.5 lg:gap-3 px-3 lg:px-4 py-3 lg:py-3.5 text-left border rounded-[2px] cursor-pointer transition-colors ${
                     on
@@ -116,7 +120,15 @@ export function SolutionsSection() {
             })}
           </div>
 
-          <div id="solution-panel" role="tabpanel" className="lg:col-span-8 gilded grid md:grid-cols-2 gap-px bg-[var(--border)]">
+          {/* Every example stays in the page, so search engines can read them all. */}
+          {SOLUTIONS.map((sol, i) => (
+          <div
+              key={sol.id}
+              id={`solution-panel-${sol.id}`}
+              role="tabpanel"
+              aria-labelledby={`solution-${sol.id}`}
+              hidden={i !== active}
+              className="so-panel lg:col-span-8 gilded grid md:grid-cols-2 gap-px bg-[var(--border)]">
             <div className="so-detail bg-[var(--surface)] p-7 flex flex-col">
               <sol.icon className="w-6 h-6 text-[var(--gold)] mb-5" aria-hidden="true" />
               <h3 className="font-display text-3xl text-[var(--ink)] mb-3">{sol.label}</h3>
@@ -128,6 +140,9 @@ export function SolutionsSection() {
                   </li>
                 ))}
               </ul>
+              <Link href={sol.page} className="mt-6 w-fit text-sm text-[var(--ink)] underline underline-offset-4 decoration-[var(--gold)] hover:text-[var(--gold-bright)] transition-colors">
+                More about {sol.label.toLowerCase()}
+              </Link>
             </div>
 
             <div className="bg-[var(--surface-elevated)] p-7 flex flex-col">
@@ -137,15 +152,15 @@ export function SolutionsSection() {
                   Example conversation
                 </span>
                 <span className="so-wave flex items-center gap-[3px] h-5" aria-hidden="true">
-                  {[0.4, 0.8, 1, 0.6, 0.9, 0.5, 0.7].map((h, i) => (
-                    <span key={i} className="w-[3px] bg-[var(--gold)]" style={{ height: `${h * 100}%` }} />
+                  {[0.4, 0.8, 1, 0.6, 0.9, 0.5, 0.7].map((h, n) => (
+                    <span key={n} className="w-[3px] bg-[var(--gold)]" style={{ height: `${h * 100}%` }} />
                   ))}
                 </span>
               </div>
               <ol className="space-y-3">
-                {sol.call.map((line, i) => (
+                {sol.call.map((line, n) => (
                   <li
-                    key={`${sol.id}-${i}`}
+                    key={`${sol.id}-${n}`}
                     className={`so-line text-sm leading-snug ${
                       line.who === 'system'
                         ? 'font-mono text-xs text-[var(--ink-muted)] border-t border-dashed border-[var(--border-strong)] pt-3'
@@ -163,6 +178,7 @@ export function SolutionsSection() {
               </ol>
             </div>
           </div>
+          ))}
         </div>
       </div>
     </section>
