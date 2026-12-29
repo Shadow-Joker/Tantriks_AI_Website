@@ -85,14 +85,12 @@ export function SolutionsSection() {
   );
 
   return (
-    <section ref={root} id="solutions" className="lamp relative py-24 md:py-32 bg-[var(--bg-alt)]" style={{ '--lamp-x': '70%' } as React.CSSProperties}>
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.02] tracking-tight text-[var(--ink)] max-w-[18ch] mb-4">
-          Who it is for
-        </h2>
-        <p className="text-base sm:text-lg text-[var(--ink-secondary)] max-w-[60ch] mb-12">
-          Pick a business type to read an example conversation
-        </p>
+    <section ref={root} id="solutions" className="lamp relative py-20 md:py-28 bg-[var(--bg-alt)]" style={{ '--lamp-x': '70%' } as React.CSSProperties}>
+      <div className="wrap">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-12">
+          <h2 className="lg:col-span-7 text-heading text-[var(--ink)]">Who it is for</h2>
+          <p className="lg:col-span-5 text-body text-[var(--ink-secondary)]">Pick a business type to read an example conversation</p>
+        </div>
 
         <div className="grid lg:grid-cols-12 gap-6">
           <div role="tablist" aria-label="Business types" className="lg:col-span-4 grid grid-cols-1 sm:grid-cols-3 lg:flex lg:flex-col gap-2 lg:gap-1">
@@ -114,7 +112,7 @@ export function SolutionsSection() {
                   }`}
                 >
                   <s.icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span className="text-[15px] leading-tight lg:whitespace-nowrap">{s.label}</span>
+                  <span className="text-body leading-tight lg:whitespace-nowrap">{s.label}</span>
                 </button>
               );
             })}
@@ -131,24 +129,24 @@ export function SolutionsSection() {
               className="so-panel lg:col-span-8 gilded grid md:grid-cols-2 gap-px bg-[var(--border)]">
             <div className="so-detail bg-[var(--surface)] p-7 flex flex-col">
               <sol.icon className="w-6 h-6 text-[var(--gold)] mb-5" aria-hidden="true" />
-              <h3 className="font-display text-3xl text-[var(--ink)] mb-3">{sol.label}</h3>
+              <h3 className="text-title text-[var(--ink)] mb-3">{sol.label}</h3>
               <ul className="space-y-2.5 mt-auto">
                 {sol.tasks.map((t) => (
-                  <li key={t} className="flex gap-3 text-sm text-[var(--ink)]">
+                  <li key={t} className="flex gap-3 text-small text-[var(--ink)]">
                     <span className="mt-2.5 w-3 h-px bg-[var(--gold)] shrink-0" aria-hidden="true" />
                     {t}
                   </li>
                 ))}
               </ul>
-              <Link href={sol.page} className="mt-6 w-fit text-sm text-[var(--ink)] underline underline-offset-4 decoration-[var(--gold)] hover:text-[var(--gold-bright)] transition-colors">
+              <Link href={sol.page} className="mt-6 w-fit text-small text-[var(--ink)] underline underline-offset-4 decoration-[var(--gold)] hover:text-[var(--gold-bright)] transition-colors">
                 More about {sol.label.toLowerCase()}
               </Link>
             </div>
 
             <div className="bg-[var(--surface-elevated)] p-7 flex flex-col">
               <div className="flex items-center justify-between mb-6">
-                <span className="flex items-center gap-2 text-xs text-[var(--ink-muted)]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--live)]" />
+                <span className="flex items-center gap-2 text-small text-[var(--ink-muted)]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--gold)]" />
                   Example conversation
                 </span>
                 <span className="so-wave flex items-center gap-[3px] h-5" aria-hidden="true">
@@ -161,16 +159,16 @@ export function SolutionsSection() {
                 {sol.call.map((line, n) => (
                   <li
                     key={`${sol.id}-${n}`}
-                    className={`so-line text-sm leading-snug ${
+                    className={`so-line text-body leading-snug ${
                       line.who === 'system'
-                        ? 'font-mono text-xs text-[var(--ink-muted)] border-t border-dashed border-[var(--border-strong)] pt-3'
+                        ? 'font-mono text-small text-[var(--ink-muted)] border-t border-dashed border-[var(--border-strong)] pt-3'
                         : line.who === 'agent'
                           ? 'text-[var(--ink)] pl-4 border-l-2 border-[var(--gold)]'
                           : 'text-[var(--ink-secondary)] pl-4 border-l-2 border-[var(--border-strong)]'
                     }`}
                   >
                     {line.who !== 'system' && (
-                      <span className="block text-[11px] text-[var(--ink-muted)] mb-0.5">{line.who === 'agent' ? 'Nischitham Voice' : 'Caller'}</span>
+                      <span className="block text-small text-[var(--ink-muted)] mb-0.5">{line.who === 'agent' ? 'Nischitham Voice' : 'Caller'}</span>
                     )}
                     {line.text}
                   </li>

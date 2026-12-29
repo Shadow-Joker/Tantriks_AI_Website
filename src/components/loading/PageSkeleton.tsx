@@ -22,7 +22,7 @@ export function PageSkeleton() {
         role="status"
       >
         <span className="sr-only">Loading legal document...</span>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="wrap">
           <Skeleton className="h-4 w-28 rounded mb-6" />
           <div className="max-w-3xl mb-12 space-y-4">
             <Skeleton className="h-5 w-36 rounded-md" />

@@ -85,13 +85,13 @@ export function ProductCards() {
   );
 
   return (
-    <section ref={root} id="products" className="lamp relative py-24 md:py-32">
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-8 items-end mb-14">
-          <h2 className="lg:col-span-7 font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.02] tracking-tight text-[var(--ink)]">
+    <section ref={root} id="products" className="lamp relative py-20 md:py-28">
+      <div className="wrap">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-12">
+          <h2 className="text-heading lg:col-span-7 text-[var(--ink)]">
             What it does today
           </h2>
-          <p className="lg:col-span-5 text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed max-w-[52ch]">
+          <p className="lg:col-span-5 text-body text-[var(--ink-secondary)] leading-relaxed max-w-[52ch]">
             Every customer uses the same platform, set up with their own business details.
           </p>
         </div>
@@ -116,11 +116,11 @@ export function ProductCards() {
                 <ProductVisual kind={p.visual} />
               </div>
               <div className="relative flex flex-col flex-1 p-6">
-                <h3 className="font-display text-2xl text-[var(--ink)] mb-2">{p.name}</h3>
-                <p className="text-[15px] text-[var(--ink-secondary)] leading-relaxed mb-5">{p.body}</p>
+                <h3 className="text-title text-[var(--ink)] mb-2">{p.name}</h3>
+                <p className="text-body text-[var(--ink-secondary)] leading-relaxed mb-5">{p.body}</p>
                 <a
                   href={p.link.href}
-                  className="mt-auto inline-flex items-center gap-1.5 text-sm text-[var(--ink)] self-start border-b border-[var(--border-strong)] hover:border-[var(--ink)] pb-0.5"
+                  className="mt-auto inline-flex items-center gap-1.5 text-small text-[var(--ink)] self-start border-b border-[var(--border-strong)] hover:border-[var(--ink)] pb-0.5"
                 >
                   {p.link.label}
                   <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -187,7 +187,7 @@ function ProductVisual({ kind }: { kind: Visual }) {
                     <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="var(--gold)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </span>
-                <span className="text-xs text-[var(--ink)]">{t}</span>
+                <span className="text-small text-[var(--ink)]">{t}</span>
               </li>
             ))}
           </ul>
@@ -203,15 +203,11 @@ function ProductVisual({ kind }: { kind: Visual }) {
               ['ta', 'தமிழ்'],
               ['ml', 'മലയാളം'],
               ['te', 'తెలుగు'],
-            ].map(([lang, label], i) => (
+            ].map(([lang, label]) => (
               <span
                 key={lang}
                 lang={lang}
-                className={`sp-bubble text-sm px-3 py-1.5 rounded-[2px] border ${
-                  i % 2
-                    ? 'bg-[var(--gold)] text-[var(--accent-ink)] border-[var(--gold)]'
-                    : 'bg-[var(--surface)] text-[var(--ink)] border-[var(--border-strong)]'
-                }`}
+                className="sp-bubble text-small px-3 py-1.5 rounded-[2px] border bg-[var(--surface)] text-[var(--ink)] border-[var(--gold)]"
               >
                 {label}
               </span>

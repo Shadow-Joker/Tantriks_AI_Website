@@ -5,10 +5,10 @@ import { motion, useReducedMotion } from 'motion/react';
 export const HF_EASE_OUT = [0.16, 1, 0.3, 1] as const;
 export const HF_EASE_IN_OUT = [0.65, 0, 0.35, 1] as const;
 
-/**
- * Kinetic word-by-word deblur entrance per HyperFrames motion.md:
- * blur(6px) -> 0 and opacity 0 -> 1, 65ms stagger, no position jump; dead still once landed.
- */
+/** Splits a word into letters. "Th" stays together because the typeface joins those two. */
+const letters = (word: string) => word.match(/Th|./gu) ?? [];
+
+/** A headline whose letters arrive one after another (see .letter in index.css). */
 export function KineticHeadline({
   text,
   lead,
@@ -22,50 +22,31 @@ export function KineticHeadline({
   className?: string;
   as?: 'h1' | 'h2';
 }) {
-  const prefersReduced = useReducedMotion();
+  // The saved HTML keeps the headline in one piece, so search engines read whole words.
+  const split = !useReducedMotion() && !import.meta.env.SSR;
   const lines = text.split('\n');
-  const plain = lines.join(' ');
-  const words = lines.flatMap((line) => line.split(' ').map((word, i, all) => ({ word, endsLine: i === all.length - 1 })));
-  const lineBreak = <br className="hidden md:inline" />;
-
-  const leadLine = lead && (
-    <span className="block mb-4 text-[clamp(1.375rem,2.2vw,1.75rem)] leading-tight tracking-normal text-[var(--ink-secondary)]">{lead} </span>
-  );
-
-  if (prefersReduced) {
-    return (
-      <Tag className={className}>
-        {leadLine}
-        {lines.map((line, i) => (
-          <Fragment key={line}>
-            {line}
-            {i < lines.length - 1 && <> {lineBreak}</>}
-          </Fragment>
-        ))}
-      </Tag>
-    );
-  }
+  let index = 0;
 
   return (
-    <Tag className={className} aria-label={lead ? `${lead}. ${plain}` : plain}>
-      {leadLine}
-      {/* Real spaces between the words, so the headline copies and reads correctly. */}
-      {words.map(({ word, endsLine }, idx) => (
-        <Fragment key={`${word}-${idx}`}>
-        <motion.span
-          initial={{ opacity: 0, filter: 'blur(6px)' }}
-          animate={{ opacity: 1, filter: 'blur(0px)' }}
-          transition={{
-            duration: 0.28,
-            delay: idx * 0.055,
-            ease: HF_EASE_OUT,
-          }}
-          className="inline-block"
-        >
-          {word}
-        </motion.span>
-        {idx < words.length - 1 && ' '}
-        {idx < words.length - 1 && endsLine && lineBreak}
+    <Tag className={className} aria-label={split ? [lead, lines.join(' ')].filter(Boolean).join('. ') : undefined}>
+      {lead && <span className="block mb-4 text-title text-[var(--ink-secondary)]">{lead} </span>}
+      {lines.map((line, i) => (
+        <Fragment key={line}>
+          {split
+            ? line.split(' ').map((word, w) => (
+                <Fragment key={`${word}-${w}`}>
+                  {w > 0 && ' '}
+                  <span className="whitespace-nowrap">
+                    {letters(word).map((letter, l) => (
+                      <span key={l} className="letter" style={{ '--i': index++ } as React.CSSProperties}>
+                        {letter}
+                      </span>
+                    ))}
+                  </span>
+                </Fragment>
+              ))
+            : line}
+          {i < lines.length - 1 && <> <br className="hidden md:inline" /></>}
         </Fragment>
       ))}
     </Tag>
@@ -144,7 +125,7 @@ export function EcosystemHubGraphic({
                   y={ty - 16}
                   width={234}
                   height={32}
-                  rx={16}
+                  rx={2}
                   fill={isSelected ? 'var(--accent)' : 'var(--surface)'}
                   stroke={isSelected ? 'var(--accent)' : 'var(--border-strong)'}
                   strokeWidth={1}
@@ -170,17 +151,18 @@ export function EcosystemHubGraphic({
           y={63}
           width={132}
           height={52}
-          rx={12}
-          fill="var(--accent)"
+          rx={2}
+          fill="var(--surface)"
+          stroke="var(--accent)"
+          strokeWidth={1.25}
         />
         <text
           x={76}
           y={85}
           textAnchor="middle"
-          fontSize="11"
-          fontFamily="var(--font-mono)"
-          fill="var(--accent-ink)"
-          opacity={0.85}
+          fontSize="12"
+          fontFamily="var(--font-body)"
+          fill="var(--ink-secondary)"
         >
           Nischitham
         </text>
@@ -191,7 +173,7 @@ export function EcosystemHubGraphic({
           fontSize="13"
           fontWeight="700"
           fontFamily="var(--font-display)"
-          fill="var(--accent-ink)"
+          fill="var(--ink)"
         >
           Voice
         </text>

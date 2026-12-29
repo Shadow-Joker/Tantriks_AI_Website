@@ -10,12 +10,12 @@ export function FaqSection() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-24 md:py-32">
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10">
-        <h2 className="lg:col-span-4 font-display text-4xl sm:text-5xl leading-[1.05] tracking-tight text-[var(--ink)]">
+    <section id="faq" className="py-20 md:py-28">
+      <div className="wrap grid lg:grid-cols-12 gap-8 lg:gap-12">
+        <h2 className="text-heading lg:col-span-5 text-[var(--ink)]">
           Questions
         </h2>
-        <ul className="lg:col-span-8 border-t border-[var(--border-strong)]">
+        <ul className="lg:col-span-7 border-t border-[var(--border-strong)]">
           {FAQS.map((item, i) => {
             const isOpen = open === i;
             return (
@@ -26,7 +26,7 @@ export function FaqSection() {
                   onClick={() => setOpen(isOpen ? null : i)}
                   className="w-full flex items-center justify-between gap-6 py-5 text-left cursor-pointer"
                 >
-                  <span className="text-lg text-[var(--ink)]">{item.q}</span>
+                  <span className="text-body text-[var(--ink)]">{item.q}</span>
                   <Plus
                     className={`w-5 h-5 shrink-0 text-[var(--ink-muted)] transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`}
                     aria-hidden="true"
@@ -40,7 +40,7 @@ export function FaqSection() {
                   inert={!isOpen}
                   className="overflow-hidden"
                 >
-                  <p className="pb-6 pr-10 text-[15px] text-[var(--ink-secondary)] leading-relaxed max-w-[70ch]">{item.a}</p>
+                  <p className="pb-6 pr-10 text-body text-[var(--ink-secondary)] leading-relaxed max-w-[70ch]">{item.a}</p>
                 </motion.div>
               </li>
             );

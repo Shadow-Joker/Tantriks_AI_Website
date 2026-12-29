@@ -91,7 +91,7 @@ export function SupportPage() {
         <div className="mb-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-mono text-[var(--accent)] hover:underline underline-offset-4 transition-colors min-h-[44px]"
+            className="inline-flex items-center gap-2 text-small font-mono text-[var(--accent)] hover:underline underline-offset-4 transition-colors min-h-[44px]"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Back to Home</span>
@@ -100,13 +100,13 @@ export function SupportPage() {
 
         {/* Hero Section */}
         <div className="max-w-2xl mb-10">
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent)] mb-3">
+          <p className="text-small text-[var(--ink-muted)] mb-3">
             Support
           </p>
-          <h1 className="text-4xl sm:text-5xl font-bold font-display tracking-tight text-[var(--ink)] mb-4">
+          <h1 className="text-heading text-[var(--ink)] mb-4">
             How can we help?
           </h1>
-          <p className="text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed">
+          <p className="text-body text-[var(--ink-secondary)] leading-relaxed">
             Answers about Nischitham Voice, billing and this website.
           </p>
 
@@ -124,7 +124,7 @@ export function SupportPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search"
-              className="w-full h-12 pl-12 pr-11 rounded-xl bg-[var(--surface)] border border-[var(--border-strong)] text-base text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
+              className="w-full h-12 pl-12 pr-11 rounded-xl bg-[var(--surface)] border border-[var(--border-strong)] text-body text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
             />
             {searchQuery && (
               <button
@@ -150,7 +150,7 @@ export function SupportPage() {
                 type="button"
                 onClick={() => setSelectedCategory(cat.name)}
                 aria-pressed={isSelected}
-                className={`inline-flex items-center gap-2 px-4 min-h-[44px] rounded-[2px] text-xs font-semibold transition-colors cursor-pointer border ${
+                className={`inline-flex items-center gap-2 px-4 min-h-[44px] rounded-[2px] text-small font-semibold transition-colors cursor-pointer border ${
                   isSelected
                     ? 'bg-[var(--accent)] text-[var(--accent-ink)] border-[var(--accent)]'
                     : 'bg-[var(--surface)] text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] border-[var(--border-strong)]'
@@ -167,7 +167,7 @@ export function SupportPage() {
         <div className="space-y-3 mb-14">
           {filteredFaqs.length === 0 ? (
             <div className="p-10 text-center gilded bg-[var(--surface)]">
-              <p className="text-sm font-mono text-[var(--ink-muted)] mb-3">
+              <p className="text-small font-mono text-[var(--ink-muted)] mb-3">
                 No matching answers found for &ldquo;{searchQuery}&rdquo;.
               </p>
               <button
@@ -176,7 +176,7 @@ export function SupportPage() {
                   setSearchQuery('');
                   setSelectedCategory('All Categories');
                 }}
-                className="text-sm font-semibold text-[var(--accent)] underline underline-offset-4 cursor-pointer min-h-[44px] px-3"
+                className="text-small font-semibold text-[var(--accent)] underline underline-offset-4 cursor-pointer min-h-[44px] px-3"
               >
                 Clear search filters
               </button>
@@ -198,10 +198,10 @@ export function SupportPage() {
                     className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 cursor-pointer hover:bg-[var(--bg-alt)] transition-colors"
                   >
                     <div className="space-y-1">
-                      <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--accent)] font-semibold block">
+                      <span className="text-small text-[var(--ink-muted)] block">
                         {faq.category}
                       </span>
-                      <h2 className="text-base sm:text-lg font-bold font-display text-[var(--ink)]">
+                      <h2 className="text-title text-[var(--ink)]">
                         {faq.question}
                       </h2>
                     </div>
@@ -216,7 +216,7 @@ export function SupportPage() {
                     <div
                       id={panelId}
                       hidden={!isOpen}
-                      className="px-5 sm:px-6 pb-6 pt-4 text-[15px] text-[var(--ink-secondary)] leading-relaxed border-t border-[var(--border)] bg-[var(--bg)]"
+                      className="px-5 sm:px-6 pb-6 pt-4 text-body text-[var(--ink-secondary)] leading-relaxed border-t border-[var(--border)] bg-[var(--bg)]"
                     >
                       {faq.answer}
                     </div>
@@ -229,16 +229,16 @@ export function SupportPage() {
         {/* Bottom CTA Card */}
         <div className="p-8 sm:p-10 rounded-2xl bg-[var(--bg-alt)] border border-[var(--border-strong)] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
-            <h2 className="text-2xl font-bold font-display text-[var(--ink)] mb-1.5">
+            <h2 className="text-title text-[var(--ink)] mb-1.5">
               Still need help?
             </h2>
-            <p className="text-sm sm:text-base text-[var(--ink-muted)] max-w-lg">
+            <p className="text-body text-[var(--ink-muted)] max-w-lg">
               Talk to the Tantriks AI team.
             </p>
           </div>
           <a
             href="mailto:info@tantriks.co.in"
-            className="btn-gild inline-flex items-center justify-center gap-2 h-12 px-6 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors shrink-0"
+            className="btn btn-gild shrink-0"
           >
             <Mail className="w-4 h-4" aria-hidden="true" />
             <span>Contact Support</span>

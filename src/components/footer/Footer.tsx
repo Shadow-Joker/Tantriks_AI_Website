@@ -6,19 +6,19 @@ import { SocialLinks } from './SocialLinks';
 
 export function Footer() {
   return (
-    <footer className="relative z-10 border-t border-[var(--border)] bg-[var(--bg-alt)] py-16 text-[var(--ink-muted)] text-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer className="relative z-10 border-t border-[var(--border)] bg-[var(--bg-alt)] py-16 text-[var(--ink-muted)] text-small">
+      <div className="wrap">
         <div className="grid grid-cols-2 md:grid-cols-6 gap-8 mb-12">
           <div className="col-span-2">
             <div className="flex items-center gap-2.5 mb-3">
               <BrandLogo size={40} />
             </div>
 
-            <p className="text-sm text-[var(--ink-muted)] leading-relaxed max-w-sm mb-6">
+            <p className="text-small text-[var(--ink-muted)] leading-relaxed max-w-sm mb-6">
               Nischitham Voice is a product of {COMPANY.legalName}.
             </p>
 
-            <div className="space-y-2.5 text-sm text-[var(--ink-secondary)]">
+            <div className="space-y-2.5 text-small text-[var(--ink-secondary)]">
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[var(--accent)] shrink-0" aria-hidden="true" />
                 <a href="mailto:info@tantriks.co.in" className="hover:text-[var(--accent)] underline underline-offset-4 transition-colors">
@@ -36,8 +36,8 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="text-[var(--ink)] font-bold font-display text-sm mb-4">Product</h2>
-            <ul className="space-y-2.5 text-sm">
+            <h2 className="text-body text-[var(--ink)] mb-4">Product</h2>
+            <ul className="space-y-2.5 text-small">
               {[
                 { name: 'What it does today', href: '/#products' },
                 { name: 'For clinics', href: '/voice-ai-for-clinics' },
@@ -56,8 +56,8 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="text-[var(--ink)] font-bold font-display text-sm mb-4">About</h2>
-            <ul className="space-y-2.5 text-sm">
+            <h2 className="text-body text-[var(--ink)] mb-4">About</h2>
+            <ul className="space-y-2.5 text-small">
               {[
                 { name: 'About Tantriks', href: '/#about' },
                 { name: 'Team', href: '/#team' },
@@ -74,8 +74,8 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="text-[var(--ink)] font-bold font-display text-sm mb-4">Contact</h2>
-            <ul className="space-y-2.5 text-sm">
+            <h2 className="text-body text-[var(--ink)] mb-4">Contact</h2>
+            <ul className="space-y-2.5 text-small">
               {[
                 { name: 'Contact us', href: '/contact-us' },
                 { name: 'Support', href: '/support' },
@@ -91,8 +91,8 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="text-[var(--ink)] font-bold font-display text-sm mb-4">Legal</h2>
-            <ul className="space-y-2.5 text-sm">
+            <h2 className="text-body text-[var(--ink)] mb-4">Legal</h2>
+            <ul className="space-y-2.5 text-small">
               {[
                 { name: 'Privacy Policy', href: '/privacy-policy' },
                 { name: 'Terms & Conditions', href: '/terms-and-conditions' },
@@ -109,7 +109,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-4 text-[var(--ink-muted)] text-xs">
+        <div className="pt-8 border-t border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-4 text-[var(--ink-muted)] text-small">
           <div>
             &copy; 2026 {COMPANY.legalName}. All rights reserved.
           </div>

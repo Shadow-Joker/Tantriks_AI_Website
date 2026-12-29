@@ -111,7 +111,7 @@ export function DialCard() {
   return (
     <div ref={root} className="gilded bg-[var(--surface)] p-6 sm:p-8 lg:p-10">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[var(--border)]">
-        <h3 className="text-2xl sm:text-3xl font-bold font-display text-[var(--ink)]">One voice, many jobs</h3>
+        <h3 className="text-title text-[var(--ink)]">One voice, many jobs</h3>
         <div role="group" aria-label="Compare" className="grid grid-cols-2 sm:inline-flex p-1 rounded-[2px] bg-[var(--bg-alt)] border border-[var(--border)]">
           {[false, true].map((on) => (
             <button
@@ -122,7 +122,7 @@ export function DialCard() {
                 touched.current = true;
                 setConnected(on);
               }}
-              className={`px-3 sm:px-4 min-h-[44px] sm:min-h-[38px] rounded-[2px] text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+              className={`px-1.5 sm:px-4 min-h-[44px] sm:min-h-[38px] rounded-[2px] text-small font-semibold transition-colors cursor-pointer ${
                 connected === on ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
               }`}
             >
@@ -214,7 +214,7 @@ export function DialCard() {
         </svg>
 
         <div className="lg:col-span-5">
-          <p aria-live="polite" className="font-display text-[1.7rem] sm:text-4xl leading-[1.2] text-[var(--ink)] min-h-[6.2rem] sm:min-h-[8.7rem] lg:min-h-[13rem] lg:flex lg:items-center text-balance">
+          <p aria-live="polite" className="text-title font-display leading-[1.2] text-[var(--ink)] min-h-[7.2rem] sm:min-h-[5.5rem] lg:min-h-[9rem] lg:flex lg:items-center text-balance">
             <span>
               {connected
                 ? `For ${BUSINESSES[b].one}, Nischitham ${JOBS[j].does}${JOBS[j].label === 'Records' ? ' after a call' : ''} in ${LANGUAGES[l].name}.`
@@ -227,7 +227,7 @@ export function DialCard() {
               touched.current = true;
               next();
             }}
-            className="mt-6 inline-flex items-center gap-2.5 min-h-[44px] px-5 border border-[var(--gold)] rounded-[2px] text-sm font-semibold text-[var(--ink)] hover:bg-[var(--accent-soft)] transition-colors cursor-pointer"
+            className="btn btn-line mt-6"
           >
             <RotateCw className="w-4 h-4" aria-hidden="true" />
             Turn the dial

@@ -33,7 +33,7 @@ const BusinessPage = lazy(() => import('./pages/BusinessPage').then((m) => ({ de
 const SupportPage = lazy(() => import('./pages/SupportPage').then((m) => ({ default: m.SupportPage })));
 const RefundCancellationPage = lazy(() => import('./pages/RefundCancellationPage').then((m) => ({ default: m.RefundCancellationPage })));
 
-function LandingPage({ introKey }: { introKey: number }) {
+function LandingPage({ introKey, live }: { introKey: number; live: boolean }) {
   usePageMetadata(META.home.title, META.home.description);
 
   return (
@@ -41,7 +41,7 @@ function LandingPage({ introKey }: { introKey: number }) {
       {/* Order follows the menu: Product, Pricing, About, Contact */}
       <div id="explore">
         {/* Remounted when the loader opens so the hero intro plays in view. */}
-        <Hero key={introKey} />
+        <Hero key={introKey} live={live} />
         <CallVideoSection />
         <ScreenshotsSection />
         <ProblemChaosToStructure />
@@ -89,7 +89,7 @@ export default function App() {
     if (business) return <BusinessPage key={business.path} page={business} />;
     switch (pathname) {
       case '/':
-        return <LandingPage introKey={introKey} />;
+        return <LandingPage introKey={introKey} live={!loading || introKey > 0} />;
       case '/privacy-policy':
         return <PrivacyPolicyPage />;
       case '/terms-and-conditions':

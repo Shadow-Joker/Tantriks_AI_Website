@@ -22,22 +22,22 @@ export function NotFoundPage() {
   return (
     <div className="pt-28 pb-20 md:pt-36 md:pb-28 bg-[var(--bg)] text-[var(--ink)] min-h-screen flex flex-col justify-center">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center">
-        <div className="text-7xl sm:text-9xl font-bold font-mono tracking-tighter text-[var(--accent)] mb-4 select-none">
+        <div className="text-title font-bold font-mono tracking-tighter text-[var(--accent)] mb-4 select-none">
           404
         </div>
 
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold font-display tracking-tight text-[var(--ink)] mb-4">
+        <h1 className="text-heading text-[var(--ink)] mb-4">
           This page doesn&apos;t exist
         </h1>
 
-        <p className="text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed max-w-lg mx-auto mb-10">
+        <p className="text-body text-[var(--ink-secondary)] leading-relaxed max-w-lg mx-auto mb-10">
           It may have moved or been removed.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
             href="/"
-            className="btn-gild w-full sm:w-auto inline-flex items-center justify-center gap-2 h-12 px-7 rounded-[2px] text-sm font-semibold text-[var(--accent-ink)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors"
+            className="btn btn-gild w-full sm:w-auto"
           >
             <Home className="w-4 h-4" aria-hidden="true" />
             <span>Back to the homepage</span>
@@ -46,7 +46,7 @@ export function NotFoundPage() {
           <button
             type="button"
             onClick={handleGoBack}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-12 px-7 rounded-[2px] text-sm font-semibold text-[var(--ink)] bg-[var(--surface)] hover:bg-[var(--surface-subtle)] border border-[var(--border-strong)] transition-colors cursor-pointer"
+            className="btn btn-line w-full sm:w-auto"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Go Back</span>
