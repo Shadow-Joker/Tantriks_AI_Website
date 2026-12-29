@@ -1,7 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import {
   AudioLines,
-  Route,
   Workflow,
   Stethoscope,
   Building2,
@@ -49,8 +48,7 @@ export const NAV_CATEGORIES: NavCategory[] = [
         heading: '',
         links: [
           { label: 'What it does today', description: 'Appointments, records and languages', href: '#products', icon: AudioLines },
-          { label: 'How it works', description: 'Listens, acts, records', href: '#how-it-works', icon: Route },
-          { label: 'How it is built', description: 'Runs on Google Cloud', href: '#how-it-is-built', icon: Workflow },
+          { label: 'How it is built', description: 'Listens, understands, acts and replies', href: '#how-it-is-built', icon: Workflow },
           { label: 'Clinics', description: 'Appointment booking and records', href: '/voice-ai-for-clinics', icon: Stethoscope },
           { label: 'Real estate', description: 'Enquiries and site-visit bookings', href: '/voice-ai-for-real-estate', icon: Building2 },
           { label: 'Service businesses', description: 'Bookings and customer records', href: '/voice-ai-for-service-businesses', icon: Wrench },

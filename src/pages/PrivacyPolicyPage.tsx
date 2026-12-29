@@ -1,5 +1,5 @@
 import { usePageMetadata } from '../hooks/usePageMetadata';
-import { legalUpdatedText } from '../lib/site';
+import { legalUpdatedText, PRIVACY_UPDATED } from '../lib/site';
 import { LegalPageLayout, type LegalSection } from '../components/legal/LegalPageLayout';
 import { Link } from '../router/Link';
 
@@ -41,6 +41,9 @@ export function PrivacyPolicyPage() {
           <p>
             From this website: limited technical information such as browser type, device type and the pages visited. We also count actions such as pressing the phone link or sending the contact form. If a search finds nothing, we may keep the words searched for. These counts do not include your name, contact details or message.
           </p>
+          <p>
+            When you send the contact form, we use your internet (IP) address for a short time to limit spam.
+          </p>
         </>
       ),
     },
@@ -71,10 +74,13 @@ export function PrivacyPolicyPage() {
           </p>
           <ul className="list-disc pl-5 space-y-1">
             <li>with the business you spoke with, including through the CRM or spreadsheet it has connected;</li>
-            <li>with companies that help us run the service and this website. Nischitham Voice runs on Google Cloud and uses Google&rsquo;s speech and language models, and other companies host this website and deliver contact form messages;</li>
+            <li>with companies that help us run the service and this website. Nischitham Voice runs on Google Cloud and uses Google&rsquo;s speech and language models. Vercel hosts this website and counts visits, and FormSubmit delivers contact form messages;</li>
             <li>when the law, a court or a government authority requires it;</li>
             <li>when needed to protect the rights or safety of our customers, the public or us.</li>
           </ul>
+          <p>
+            Some of these companies may store or handle information outside India.
+          </p>
         </>
       ),
     },
@@ -106,7 +112,7 @@ export function PrivacyPolicyPage() {
       content: (
         <>
           <p>
-            We use cookies and similar technologies to keep the website working, remember your preferences and understand how it is used. You can change your choices on the <Link href="/cookie-preferences" className="text-[var(--accent)] underline underline-offset-4 font-semibold">Cookie Preferences</Link> page.
+            This website does not set cookies. It saves a few settings in your browser, such as your choice of light or dark theme. We count visits with Vercel Web Analytics, which does not use cookies either. You can turn this counting off on the <Link href="/cookie-preferences" className="text-[var(--accent)] underline underline-offset-4 font-semibold">Cookie Preferences</Link> page.
           </p>
         </>
       ),
@@ -174,7 +180,7 @@ export function PrivacyPolicyPage() {
   return (
     <LegalPageLayout
       title="Privacy Policy"
-      lastUpdated={legalUpdatedText()}
+      lastUpdated={legalUpdatedText(PRIVACY_UPDATED)}
       intro="What information Tantriks AI Solutions Private Limited collects through Nischitham Voice and this website, and how we use it."
       sections={sections}
     />

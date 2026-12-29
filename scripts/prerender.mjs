@@ -1,25 +1,25 @@
 // Writes real HTML for every page after the build, so search engines and AI
 // assistants that do not run JavaScript can read the site. Also writes the sitemap.
 import { readFile, writeFile } from 'node:fs/promises';
-import { LEGAL_UPDATED, render, structuredData } from '../node_modules/.prerender/entry-server.js';
+import { LEGAL_UPDATED, PRIVACY_UPDATED, render, structuredData } from '../node_modules/.prerender/entry-server.js';
 
 const SITE = 'https://www.tantriks.co.in';
 // Pages in the sitemap, with the day each one's content last changed. Update the date when
-// you change a page; the legal pages follow LEGAL_UPDATED in src/lib/site.ts.
+// you change a page; the legal pages follow the dates in src/lib/site.ts.
 const UPDATED = {
   '/': '2026-12-29',
   '/voice-ai-for-clinics': '2026-12-29',
   '/voice-ai-for-real-estate': '2026-12-29',
   '/voice-ai-for-service-businesses': '2026-12-29',
   '/contact-us': '2026-12-25',
-  '/support': '2026-12-25',
-  '/privacy-policy': LEGAL_UPDATED,
+  '/support': '2026-12-29',
+  '/privacy-policy': PRIVACY_UPDATED,
   '/terms-and-conditions': LEGAL_UPDATED,
   '/refund-cancellation': LEGAL_UPDATED,
-  '/cookie-preferences': '2026-12-19',
+  '/cookie-preferences': '2026-12-29',
 };
 const PUBLIC = Object.keys(UPDATED);
-const HIDDEN = ['/verify-email', '/reset-password', '/access-denied', '/maintenance', '/payment-failed', '/404'];
+const HIDDEN = ['/404'];
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const template = await readFile('dist/index.html', 'utf8');

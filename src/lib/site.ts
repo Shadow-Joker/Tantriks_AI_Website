@@ -55,10 +55,12 @@ export const SCREENSHOTS: Screenshot[] = [
   { src: '', alt: '', caption: '' },
 ];
 
-/** "Last Updated" on the Terms, Privacy and Refund pages. Set to the day they are published. */
+/** "Last Updated" on the Terms and Refund pages. Set to the day a change to them is published. */
 export const LEGAL_UPDATED = '2026-12-27';
-export function legalUpdatedText(): string {
-  return new Date(LEGAL_UPDATED).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+/** The same for the Privacy page, which changes on its own when the site's tools change. */
+export const PRIVACY_UPDATED = '2026-12-29';
+export function legalUpdatedText(day: string = LEGAL_UPDATED): string {
+  return new Date(day).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 }
 
 /**
@@ -79,12 +81,6 @@ export const PHONE_LINE_ABILITIES = [
 export function doesToday(): string[] {
   return PHONE_LINES_TESTED ? [...DOES_TODAY, ...PHONE_LINE_ABILITIES] : DOES_TODAY;
 }
-
-export const HOW_IT_WORKS = [
-  { title: 'It listens', body: 'The customer speaks normally, in their own language.' },
-  { title: 'It acts', body: 'Nischitham checks what is needed and books the appointment.' },
-  { title: 'It records', body: 'The details go into your CRM or spreadsheet, so nobody has to type them in later.' },
-];
 
 export const PRICE = {
   heading: '₹5 per minute',

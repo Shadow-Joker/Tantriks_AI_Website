@@ -1,12 +1,32 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["bom1"],
   "functions": {
     "api/contact.ts": { "maxDuration": 60 }
   },
   "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ],
   "rewrites": [
     {
-      "source": "/:page(contact-us|support|voice-ai-for-clinics|voice-ai-for-real-estate|voice-ai-for-service-businesses|privacy-policy|terms-and-conditions|refund-cancellation|cookie-preferences|verify-email|reset-password|access-denied|maintenance|payment-failed)",
+      "source": "/:page(contact-us|support|voice-ai-for-clinics|voice-ai-for-real-estate|voice-ai-for-service-businesses|privacy-policy|terms-and-conditions|refund-cancellation|cookie-preferences)",
       "destination": "/:page.html"
     }
   ]

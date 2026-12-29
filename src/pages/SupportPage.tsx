@@ -37,8 +37,8 @@ const FAQ_DATA: FAQItem[] = [
   {
     id: 'faq-cookies',
     category: 'Support',
-    question: 'How do I manage my cookie preferences?',
-    answer: 'You can change your cookie settings at any time on the Cookie Preferences page (/cookie-preferences).',
+    question: 'Does this website use cookies?',
+    answer: 'No. It saves a few settings in your browser and counts visits without cookies. You can turn the counting off at any time on the Cookie Preferences page (/cookie-preferences).',
   },
   {
     id: 'faq-refunds',
